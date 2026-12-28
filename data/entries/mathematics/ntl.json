@@ -1,0 +1,41 @@
+{
+  "id": "ntl",
+  "name": "NTL",
+  "kind": "external_library",
+  "domain": "mathematics",
+  "languages": [
+    "C++"
+  ],
+  "iface": [
+    "cpp_lib"
+  ],
+  "license": "LGPL-2.1-or-later",
+  "visibility": "public",
+  "spec": {
+    "op": "ZZ, ZZ_p, GF(p^k), R[X], R^(m x n), LLL/BKZ lattice reduction",
+    "in": "a,b:ZZ | f,g in R[X] | B in Z^(m x n)",
+    "out": "a op b | gcd/factor/resultant | B'",
+    "cost": "ZZ mul O(n log n) T; poly mul FFT",
+    "props": [
+      "!ct",
+      "det",
+      "exact",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "NTL/LLL.h",
+    "symbol": "LLL"
+  },
+  "build_or_install": "./configure && make && make install (deps: GMP; optional gf2x, GMP)",
+  "tags": [
+    "number-theory",
+    "polynomial",
+    "finite-field",
+    "lattice",
+    "lll",
+    "linear-algebra"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/libntl/ntl"
+}

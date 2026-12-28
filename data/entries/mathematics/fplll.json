@@ -1,0 +1,43 @@
+{
+  "id": "fplll",
+  "name": "fplll",
+  "kind": "external_library",
+  "domain": "mathematics",
+  "languages": [
+    "C++"
+  ],
+  "iface": [
+    "cpp_lib",
+    "cli_pipe"
+  ],
+  "license": "LGPL-2.1-or-later",
+  "visibility": "public",
+  "spec": {
+    "op": "B in Z^(m x n) -> B' (LLL | BKZ-beta | HKZ | SVP enumeration)",
+    "in": "B:Z[m][n], delta:f64, eta:f64 | beta:int",
+    "out": "B':Z[m][n] | v_short:Z[n]",
+    "cost": "LLL poly T; BKZ-beta 2^O(beta) T",
+    "props": [
+      "!ct",
+      "det",
+      "approx",
+      "lib",
+      "cli"
+    ]
+  },
+  "entry": {
+    "header": "fplll.h",
+    "symbol": "lll_reduction"
+  },
+  "build_or_install": "apt install libfplll-dev fplll-tools | ./configure && make && make install (deps: GMP, MPFR)",
+  "tags": [
+    "lattice",
+    "lll",
+    "bkz",
+    "svp",
+    "basis-reduction",
+    "cryptanalysis"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/fplll/fplll"
+}

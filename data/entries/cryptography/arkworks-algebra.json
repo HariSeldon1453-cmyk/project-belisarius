@@ -1,0 +1,41 @@
+{
+  "id": "arkworks-algebra",
+  "name": "arkworks-algebra",
+  "kind": "external_library",
+  "domain": "cryptography",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "F_p, F_{p^k}, E(F_q), pairing e: G1 x G2 -> GT, FFT/NTT over F",
+    "in": "a,b in F | P in G1, Q in G2 | f:F[X]",
+    "out": "a op b | e(P,Q) | FFT(f)",
+    "cost": "field mul O(k^2) T; FFT O(n log n) T",
+    "props": [
+      "lib",
+      "no_std",
+      "parallel",
+      "exact"
+    ]
+  },
+  "entry": {
+    "header": "ark-ff / ark-ec / ark-poly (crates)",
+    "symbol": "Field"
+  },
+  "build_or_install": "cargo add ark-ff ark-ec ark-poly",
+  "tags": [
+    "finite-field",
+    "elliptic-curve",
+    "pairing",
+    "fft",
+    "zk",
+    "snark"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/arkworks-rs/algebra"
+}

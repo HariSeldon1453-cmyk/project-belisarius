@@ -1,0 +1,38 @@
+{
+  "id": "hyperfine",
+  "name": "hyperfine",
+  "kind": "external_tool",
+  "domain": "systems_tooling",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "cli_pipe"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "cmd[1..k] -> {mean, stddev, min, max, rel}",
+    "in": "cmd[1..k]:string, --warmup N, --runs N, --export-json path",
+    "out": "table | json:{results[{command, mean, stddev, min, max, times[]}]}",
+    "cost": "O(runs * t_cmd) T",
+    "props": [
+      "cli",
+      "rand"
+    ]
+  },
+  "entry": {
+    "binary": "hyperfine",
+    "cmd": "hyperfine --warmup 3 './bench_a' './bench_b'"
+  },
+  "build_or_install": "cargo install hyperfine | apt install hyperfine",
+  "tags": [
+    "benchmark",
+    "timing",
+    "cli",
+    "performance",
+    "comparison"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/sharkdp/hyperfine"
+}

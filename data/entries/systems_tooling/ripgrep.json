@@ -1,0 +1,40 @@
+{
+  "id": "ripgrep",
+  "name": "ripgrep",
+  "kind": "external_tool",
+  "domain": "systems_tooling",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "cli_pipe"
+  ],
+  "license": "MIT OR Unlicense",
+  "visibility": "public",
+  "spec": {
+    "op": "regex x path -> matches (gitignore-aware, recursive)",
+    "in": "pattern:regex, path|stdin, flags (-i, -g glob, -t type, --json)",
+    "out": "matches:stream | json:stream",
+    "cost": "O(n) T (avg, finite automata)",
+    "props": [
+      "det",
+      "cli",
+      "simd",
+      "parallel"
+    ]
+  },
+  "entry": {
+    "binary": "rg",
+    "cmd": "rg --json 'pattern' path/"
+  },
+  "build_or_install": "cargo install ripgrep | apt install ripgrep",
+  "tags": [
+    "search",
+    "regex",
+    "grep",
+    "text",
+    "cli"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/BurntSushi/ripgrep"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "z3",
+  "name": "Z3",
+  "kind": "external_tool",
+  "domain": "formal_methods",
+  "languages": [
+    "C++"
+  ],
+  "iface": [
+    "cli_pipe",
+    "smtlib2",
+    "cpp_lib",
+    "c_abi",
+    "python_pkg"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "SMT-LIB2 -> SAT(model)|UNSAT(core)|UNKNOWN (theories: QF_BV, LIA, LRA, NIA, arrays, UF)",
+    "in": "file.smt2 | stdin (SMT-LIB2)",
+    "out": "sat+model | unsat(+core) | unknown",
+    "cost": "NP-hard (SAT) .. undecidable (NIA) T",
+    "props": [
+      "det",
+      "cli",
+      "lib"
+    ]
+  },
+  "entry": {
+    "binary": "z3",
+    "cmd": "z3 -smt2 file.smt2"
+  },
+  "build_or_install": "pip install z3-solver | cmake -S . -B build && cmake --build build",
+  "tags": [
+    "smt",
+    "sat",
+    "solver",
+    "theorem-prover",
+    "smt-lib",
+    "verification",
+    "model"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/Z3Prover/z3"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "igraph",
+  "name": "igraph",
+  "kind": "external_library",
+  "domain": "graphs",
+  "languages": [
+    "C"
+  ],
+  "iface": [
+    "c_abi"
+  ],
+  "license": "GPL-2.0-or-later",
+  "visibility": "public",
+  "spec": {
+    "op": "G=(V,E) -> {shortest paths, max flow, centrality, communities, isomorphism, layouts}",
+    "in": "G:igraph_t, s,t in V, weights:f64[|E|]",
+    "out": "paths | flow:f64 | scores:f64[|V|] | membership:int[|V|]",
+    "cost": "BFS/DFS O(|V|+|E|) T; Dijkstra O((|V|+|E|) log |V|) T",
+    "props": [
+      "det",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "igraph/igraph.h",
+    "symbol": "igraph_distances_dijkstra"
+  },
+  "build_or_install": "apt install libigraph-dev | cmake -S . -B build && cmake --build build",
+  "tags": [
+    "graph",
+    "shortest-path",
+    "max-flow",
+    "centrality",
+    "community",
+    "network"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/igraph/igraph"
+}

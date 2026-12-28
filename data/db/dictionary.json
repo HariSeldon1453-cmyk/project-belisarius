@@ -1,0 +1,562 @@
+{
+  "count": 13,
+  "entries": [
+    {
+      "build_or_install": "cargo add ark-ff ark-ec ark-poly",
+      "domain": "cryptography",
+      "entry": {
+        "header": "ark-ff / ark-ec / ark-poly (crates)",
+        "symbol": "Field"
+      },
+      "id": "arkworks-algebra",
+      "iface": [
+        "rust_crate"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "name": "arkworks-algebra",
+      "repo_url": "https://github.com/arkworks-rs/algebra",
+      "spec": {
+        "cost": "field mul O(k^2) T; FFT O(n log n) T",
+        "in": "a,b in F | P in G1, Q in G2 | f:F[X]",
+        "op": "F_p, F_{p^k}, E(F_q), pairing e: G1 x G2 -> GT, FFT/NTT over F",
+        "out": "a op b | e(P,Q) | FFT(f)",
+        "props": [
+          "lib",
+          "no_std",
+          "parallel",
+          "exact"
+        ]
+      },
+      "tags": [
+        "finite-field",
+        "elliptic-curve",
+        "pairing",
+        "fft",
+        "zk",
+        "snark"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install libflint-dev | ./bootstrap.sh && ./configure && make && make install (deps: GMP, MPFR)",
+      "domain": "mathematics",
+      "entry": {
+        "header": "flint/flint.h",
+        "symbol": "nmod_poly_mul"
+      },
+      "id": "flint",
+      "iface": [
+        "c_abi"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "LGPL-3.0-or-later",
+      "name": "FLINT",
+      "repo_url": "https://github.com/flintlib/flint",
+      "spec": {
+        "cost": "poly-mul O(n log n) T (FFT/NTT)",
+        "in": "f,g in R[X] | A in R^(m x n) | n:Z",
+        "op": "(Z, Q, Z/nZ, F_q)[X], matrices, NTT, LLL/HNF/SNF; Arb: ball arithmetic over R/C",
+        "out": "f op g | det/rank/HNF | factor(n)",
+        "props": [
+          "!ct",
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "tags": [
+        "number-theory",
+        "polynomial",
+        "finite-field",
+        "matrix",
+        "ntt",
+        "lll",
+        "arb",
+        "lattice"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install libfplll-dev fplll-tools | ./configure && make && make install (deps: GMP, MPFR)",
+      "domain": "mathematics",
+      "entry": {
+        "header": "fplll.h",
+        "symbol": "lll_reduction"
+      },
+      "id": "fplll",
+      "iface": [
+        "cpp_lib",
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C++"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "LGPL-2.1-or-later",
+      "name": "fplll",
+      "repo_url": "https://github.com/fplll/fplll",
+      "spec": {
+        "cost": "LLL poly T; BKZ-beta 2^O(beta) T",
+        "in": "B:Z[m][n], delta:f64, eta:f64 | beta:int",
+        "op": "B in Z^(m x n) -> B' (LLL | BKZ-beta | HKZ | SVP enumeration)",
+        "out": "B':Z[m][n] | v_short:Z[n]",
+        "props": [
+          "!ct",
+          "det",
+          "approx",
+          "lib",
+          "cli"
+        ]
+      },
+      "tags": [
+        "lattice",
+        "lll",
+        "bkz",
+        "svp",
+        "basis-reduction",
+        "cryptanalysis"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cmake -S . -B build && cmake --build build | pip install highspy",
+      "domain": "optimization",
+      "entry": {
+        "header": "Highs.h",
+        "symbol": "Highs::run"
+      },
+      "id": "highs",
+      "iface": [
+        "cpp_lib",
+        "c_abi",
+        "python_pkg",
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C++",
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "name": "HiGHS",
+      "repo_url": "https://github.com/ERGO-Code/HiGHS",
+      "spec": {
+        "cost": "LP: simplex/IPM poly T (avg); MIP: exp T (B&B)",
+        "in": "c:f64[n], A:sparse, l,u:f64[m], bounds:f64[n], integrality",
+        "op": "min c^T x s.t. l<=Ax<=u, x_I in Z (LP|MIP|QP)",
+        "out": "status, x*:f64[n], obj:f64, duals",
+        "props": [
+          "det",
+          "approx",
+          "lib",
+          "cli",
+          "parallel"
+        ]
+      },
+      "tags": [
+        "lp",
+        "mip",
+        "qp",
+        "linear-programming",
+        "mixed-integer",
+        "simplex",
+        "solver",
+        "optimization"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo install hyperfine | apt install hyperfine",
+      "domain": "systems_tooling",
+      "entry": {
+        "binary": "hyperfine",
+        "cmd": "hyperfine --warmup 3 './bench_a' './bench_b'"
+      },
+      "id": "hyperfine",
+      "iface": [
+        "cli_pipe"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "name": "hyperfine",
+      "repo_url": "https://github.com/sharkdp/hyperfine",
+      "spec": {
+        "cost": "O(runs * t_cmd) T",
+        "in": "cmd[1..k]:string, --warmup N, --runs N, --export-json path",
+        "op": "cmd[1..k] -> {mean, stddev, min, max, rel}",
+        "out": "table | json:{results[{command, mean, stddev, min, max, times[]}]}",
+        "props": [
+          "cli",
+          "rand"
+        ]
+      },
+      "tags": [
+        "benchmark",
+        "timing",
+        "cli",
+        "performance",
+        "comparison"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install libigraph-dev | cmake -S . -B build && cmake --build build",
+      "domain": "graphs",
+      "entry": {
+        "header": "igraph/igraph.h",
+        "symbol": "igraph_distances_dijkstra"
+      },
+      "id": "igraph",
+      "iface": [
+        "c_abi"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "GPL-2.0-or-later",
+      "name": "igraph",
+      "repo_url": "https://github.com/igraph/igraph",
+      "spec": {
+        "cost": "BFS/DFS O(|V|+|E|) T; Dijkstra O((|V|+|E|) log |V|) T",
+        "in": "G:igraph_t, s,t in V, weights:f64[|E|]",
+        "op": "G=(V,E) -> {shortest paths, max flow, centrality, communities, isomorphism, layouts}",
+        "out": "paths | flow:f64 | scores:f64[|V|] | membership:int[|V|]",
+        "props": [
+          "det",
+          "lib"
+        ]
+      },
+      "tags": [
+        "graph",
+        "shortest-path",
+        "max-flow",
+        "centrality",
+        "community",
+        "network"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "make (see BUILDING.md); C90, no libc required",
+      "domain": "cryptography",
+      "entry": {
+        "header": "mldsa_native.h",
+        "symbol": "crypto_sign_signature"
+      },
+      "id": "mldsa-native",
+      "iface": [
+        "c_abi"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C",
+        "Assembly"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "name": "mldsa-native",
+      "refs": [
+        "FIPS 204"
+      ],
+      "repo_url": "https://github.com/pq-code-package/mldsa-native",
+      "spec": {
+        "cost": "O(k l n log n) T (NTT n=256)",
+        "in": "seed:u8[32] | sk, M:bytes, ctx:u8[<=255] | pk, M, sig",
+        "op": "(pk, sk) <- KeyGen(); sig <- Sign(sk, M, ctx); {0,1} <- Verify(pk, M, sig, ctx) [ML-DSA-44/65/87]",
+        "out": "pk:bytes, sk:bytes | sig:bytes | bool",
+        "props": [
+          "ct",
+          "det",
+          "lib",
+          "no_std",
+          "simd",
+          "vectors"
+        ]
+      },
+      "tags": [
+        "ml-dsa",
+        "dilithium",
+        "fips204",
+        "post-quantum",
+        "lattice",
+        "signature",
+        "ntt"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "./configure && make && make install (deps: GMP; optional gf2x, GMP)",
+      "domain": "mathematics",
+      "entry": {
+        "header": "NTL/LLL.h",
+        "symbol": "LLL"
+      },
+      "id": "ntl",
+      "iface": [
+        "cpp_lib"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C++"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "LGPL-2.1-or-later",
+      "name": "NTL",
+      "repo_url": "https://github.com/libntl/ntl",
+      "spec": {
+        "cost": "ZZ mul O(n log n) T; poly mul FFT",
+        "in": "a,b:ZZ | f,g in R[X] | B in Z^(m x n)",
+        "op": "ZZ, ZZ_p, GF(p^k), R[X], R^(m x n), LLL/BKZ lattice reduction",
+        "out": "a op b | gcd/factor/resultant | B'",
+        "props": [
+          "!ct",
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "tags": [
+        "number-theory",
+        "polynomial",
+        "finite-field",
+        "lattice",
+        "lll",
+        "linear-algebra"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo test --release --offline",
+      "domain": "cryptography",
+      "entry": {
+        "header": "crate threshold-mldsa-mithril",
+        "symbol": "threshold_sign"
+      },
+      "id": "project-olympus",
+      "iface": [
+        "rust_crate"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "name": "Project Olympus",
+      "refs": [
+        "FIPS 204"
+      ],
+      "repo_url": "https://github.com/HariSeldon1453-cmyk/project-olympus",
+      "spec": {
+        "cost": "O(k l n log n) T per party (NTT n=256, q=8380417)",
+        "in": "seed | shares:{sk_i}, quorum:Q, M:bytes | pk, M, sig",
+        "op": "ML-DSA (FIPS 204) + RSS threshold: (pk, {sk_i}) <- TKeyGen(t,n); sig <- TSign(Q, M), |Q|>=t; Verify(pk, M, sig)",
+        "out": "pk, {sk_i} | sig:bytes | bool",
+        "props": [
+          "lib",
+          "no_std",
+          "vectors"
+        ]
+      },
+      "tags": [
+        "ml-dsa",
+        "threshold",
+        "rss",
+        "replicated-secret-sharing",
+        "post-quantum",
+        "lattice",
+        "fips204",
+        "ntt"
+      ],
+      "visibility": "private"
+    },
+    {
+      "build_or_install": "cargo install ripgrep | apt install ripgrep",
+      "domain": "systems_tooling",
+      "entry": {
+        "binary": "rg",
+        "cmd": "rg --json 'pattern' path/"
+      },
+      "id": "ripgrep",
+      "iface": [
+        "cli_pipe"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Unlicense",
+      "name": "ripgrep",
+      "repo_url": "https://github.com/BurntSushi/ripgrep",
+      "spec": {
+        "cost": "O(n) T (avg, finite automata)",
+        "in": "pattern:regex, path|stdin, flags (-i, -g glob, -t type, --json)",
+        "op": "regex x path -> matches (gitignore-aware, recursive)",
+        "out": "matches:stream | json:stream",
+        "props": [
+          "det",
+          "cli",
+          "simd",
+          "parallel"
+        ]
+      },
+      "tags": [
+        "search",
+        "regex",
+        "grep",
+        "text",
+        "cli"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "git clone https://github.com/C2SP/wycheproof && cd wycheproof/testvectors_v1",
+      "domain": "cryptography",
+      "entry": {
+        "binary": "wycheproof",
+        "cmd": "testvectors_v1/mldsa_44_verify_test.json"
+      },
+      "id": "wycheproof",
+      "iface": [
+        "json_vectors"
+      ],
+      "kind": "dataset_vectors",
+      "languages": [
+        "JSON",
+        "Java",
+        "Go"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0",
+      "name": "Wycheproof",
+      "repo_url": "https://github.com/C2SP/wycheproof",
+      "spec": {
+        "cost": "O(|vectors|) T",
+        "in": "testvectors_v1/<alg>_test.json",
+        "op": "alg x testvectors_v1/*.json -> {(tcId, input, expected: valid|invalid|acceptable)}",
+        "out": "testGroups[{tests[{tcId, flags, result}]}]",
+        "props": [
+          "det",
+          "vectors"
+        ]
+      },
+      "tags": [
+        "test-vectors",
+        "cryptography",
+        "validation",
+        "ecdsa",
+        "aes-gcm",
+        "ml-dsa",
+        "edge-cases"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install z3-solver | cmake -S . -B build && cmake --build build",
+      "domain": "formal_methods",
+      "entry": {
+        "binary": "z3",
+        "cmd": "z3 -smt2 file.smt2"
+      },
+      "id": "z3",
+      "iface": [
+        "cli_pipe",
+        "smtlib2",
+        "cpp_lib",
+        "c_abi",
+        "python_pkg"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "C++"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "name": "Z3",
+      "repo_url": "https://github.com/Z3Prover/z3",
+      "spec": {
+        "cost": "NP-hard (SAT) .. undecidable (NIA) T",
+        "in": "file.smt2 | stdin (SMT-LIB2)",
+        "op": "SMT-LIB2 -> SAT(model)|UNSAT(core)|UNKNOWN (theories: QF_BV, LIA, LRA, NIA, arrays, UF)",
+        "out": "sat+model | unsat(+core) | unknown",
+        "props": [
+          "det",
+          "cli",
+          "lib"
+        ]
+      },
+      "tags": [
+        "smt",
+        "sat",
+        "solver",
+        "theorem-prover",
+        "smt-lib",
+        "verification",
+        "model"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "make && make install | apt install libzstd-dev zstd",
+      "domain": "dsp_compression",
+      "entry": {
+        "header": "zstd.h",
+        "symbol": "ZSTD_compress"
+      },
+      "id": "zstd",
+      "iface": [
+        "c_abi",
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "BSD-3-Clause OR GPL-2.0-only",
+      "name": "Zstandard",
+      "repo_url": "https://github.com/facebook/zstd",
+      "spec": {
+        "cost": "compress ~O(n) T; decompress ~O(n) T",
+        "in": "src:u8[n], level:int | frame:u8[m]",
+        "op": "bytes -> bytes (LZ77+FSE+Huffman, lvl 1..22); inverse: bytes -> bytes",
+        "out": "frame:u8[m] | src:u8[n]",
+        "props": [
+          "det",
+          "lib",
+          "cli",
+          "simd"
+        ]
+      },
+      "tags": [
+        "compression",
+        "lz77",
+        "fse",
+        "huffman",
+        "lossless",
+        "zstd"
+      ],
+      "visibility": "public"
+    }
+  ],
+  "schema_version": "1",
+  "source_digest": "f0866e5863fd6ee041c4c1b738984c7c664b15d24dda0d3b9fcb11abc538f838"
+}

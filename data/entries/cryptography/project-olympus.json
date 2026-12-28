@@ -1,0 +1,45 @@
+{
+  "id": "project-olympus",
+  "name": "Project Olympus",
+  "kind": "external_library",
+  "domain": "cryptography",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "visibility": "private",
+  "spec": {
+    "op": "ML-DSA (FIPS 204) + RSS threshold: (pk, {sk_i}) <- TKeyGen(t,n); sig <- TSign(Q, M), |Q|>=t; Verify(pk, M, sig)",
+    "in": "seed | shares:{sk_i}, quorum:Q, M:bytes | pk, M, sig",
+    "out": "pk, {sk_i} | sig:bytes | bool",
+    "cost": "O(k l n log n) T per party (NTT n=256, q=8380417)",
+    "props": [
+      "lib",
+      "no_std",
+      "vectors"
+    ]
+  },
+  "entry": {
+    "header": "crate threshold-mldsa-mithril",
+    "symbol": "threshold_sign"
+  },
+  "build_or_install": "cargo test --release --offline",
+  "tags": [
+    "ml-dsa",
+    "threshold",
+    "rss",
+    "replicated-secret-sharing",
+    "post-quantum",
+    "lattice",
+    "fips204",
+    "ntt"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/HariSeldon1453-cmyk/project-olympus",
+  "refs": [
+    "FIPS 204"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "highs",
+  "name": "HiGHS",
+  "kind": "external_library",
+  "domain": "optimization",
+  "languages": [
+    "C++",
+    "C"
+  ],
+  "iface": [
+    "cpp_lib",
+    "c_abi",
+    "python_pkg",
+    "cli_pipe"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "min c^T x s.t. l<=Ax<=u, x_I in Z (LP|MIP|QP)",
+    "in": "c:f64[n], A:sparse, l,u:f64[m], bounds:f64[n], integrality",
+    "out": "status, x*:f64[n], obj:f64, duals",
+    "cost": "LP: simplex/IPM poly T (avg); MIP: exp T (B&B)",
+    "props": [
+      "det",
+      "approx",
+      "lib",
+      "cli",
+      "parallel"
+    ]
+  },
+  "entry": {
+    "header": "Highs.h",
+    "symbol": "Highs::run"
+  },
+  "build_or_install": "cmake -S . -B build && cmake --build build | pip install highspy",
+  "tags": [
+    "lp",
+    "mip",
+    "qp",
+    "linear-programming",
+    "mixed-integer",
+    "simplex",
+    "solver",
+    "optimization"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/ERGO-Code/HiGHS"
+}

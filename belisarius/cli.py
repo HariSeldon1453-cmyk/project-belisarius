@@ -1,0 +1,263 @@
+"""Thin CLI entrypoint: argument parsing, path resolution, output formatting."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+from . import validator
+from .search import SearchEngine
+from .storage import ReadOnlyViolation, SQLiteStorage, StorageError, digest_sources
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+class Paths:
+    def __init__(self, data_dir: Path, db: Path):
+        self.data_dir = data_dir
+        self.entries_dir = data_dir / "entries"
+        self.db = db
+        self.dictionary = db.parent / "dictionary.json"
+        self.ddl = REPO_ROOT / "schema" / "belisarius.sql"
+        self.schema = REPO_ROOT / "schema" / "entry.schema.json"
+
+
+def resolve_paths(args) -> Paths:
+    data_dir = args.data_dir or os.environ.get("BELISARIUS_DATA_DIR") or str(REPO_ROOT / "data")
+    data_dir = Path(data_dir).expanduser().resolve()
+    db = args.db or os.environ.get("BELISARIUS_DB") or str(data_dir / "db" / "belisarius.sqlite")
+    return Paths(data_dir, Path(db).expanduser().resolve())
+
+
+def make_engine(p: Paths) -> tuple[SQLiteStorage, SearchEngine]:
+    st = SQLiteStorage(p.db, p.ddl, p.dictionary)
+    return st, SearchEngine(st)
+
+
+def _emit(obj, as_json: bool, text: str) -> None:
+    if as_json:
+        print(json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=True))
+    else:
+        print(text)
+
+
+def collect_valid(p: Paths) -> tuple[list[tuple[str, dict]], list[str]]:
+    loaded, errs = validator.load_entries(p.entries_dir)
+    records: list[tuple[str, dict]] = []
+    seen: dict[str, str] = {}
+    for path, e in loaded:
+        rel = str(path.relative_to(p.data_dir))
+        verrs = validator.validate_entry(e, rel)
+        verrs += validator.check_layout(path, e, p.entries_dir)
+        if isinstance(e, dict):
+            eid = e.get("id")
+            if isinstance(eid, str):
+                if eid in seen:
+                    verrs.append(f"{rel}: duplicate id '{eid}' (also {seen[eid]})")
+                else:
+                    seen[eid] = rel
+        errs.extend(verrs)
+        if not verrs and isinstance(e, dict):
+            records.append((rel, e))
+    return records, errs
+
+
+def source_digest(p: Paths) -> str:
+    return digest_sources(p.entries_dir, [p.ddl])
+
+
+def cmd_build(args, p: Paths) -> int:
+    records, errs = collect_valid(p)
+    if errs:
+        for e in errs:
+            print(f"error: {e}", file=sys.stderr)
+        return 1
+    st, _ = make_engine(p)
+    st.build(records, source_digest(p))
+    _emit({"built": len(records), "db": str(p.db), "dictionary": str(p.dictionary)},
+          args.json, f"build: ok entries={len(records)} db={p.db}")
+    return 0
+
+
+def _filters(args) -> dict:
+    return dict(
+        domain=getattr(args, "domain", None), lang=getattr(args, "lang", None),
+        kind=getattr(args, "kind", None), prop=getattr(args, "prop", None),
+        iface=getattr(args, "iface", None),
+        license=getattr(args, "license", None),
+    )
+
+
+def cmd_search(args, p: Paths) -> int:
+    _, eng = make_engine(p)
+    res = eng.search(args.query, **_filters(args))
+    _emit(res, args.json, "\n".join(eng.compact(e) for e in res) if res else "(no matches)")
+    return 0
+
+
+def cmd_list(args, p: Paths) -> int:
+    _, eng = make_engine(p)
+    res = eng.list(**_filters(args))
+    _emit(res, args.json, "\n".join(eng.compact(e) for e in res) if res else "(no matches)")
+    return 0
+
+
+def cmd_get(args, p: Paths) -> int:
+    _, eng = make_engine(p)
+    e = eng.get(args.id)
+    if e is None:
+        print(f"error: id not found: {args.id}", file=sys.stderr)
+        return 1
+    _emit(e, args.json, eng.compact_full(e))
+    return 0
+
+
+def cmd_stats(args, p: Paths) -> int:
+    _, eng = make_engine(p)
+    s = eng.stats()
+    lines = [f"total: {s['total']}"]
+    for key in ("by_domain", "by_kind", "by_language", "by_iface", "by_prop"):
+        lines.append(f"{key}: " + " ".join(f"{k}={v}" for k, v in s[key].items()))
+    _emit(s, args.json, "\n".join(lines))
+    return 0
+
+
+def cmd_add(args, p: Paths) -> int:
+    src = Path(args.path)
+    try:
+        e = json.loads(src.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as ex:
+        print(f"error: cannot read {src}: {ex}", file=sys.stderr)
+        return 1
+    errs = validator.validate_entry(e, str(src))
+    if errs:
+        for x in errs:
+            print(f"error: {x}", file=sys.stderr)
+        return 1
+    dest = p.entries_dir / e["domain"] / f"{e['id']}.json"
+    for existing in p.entries_dir.rglob(f"{e['id']}.json") if p.entries_dir.is_dir() else []:
+        if existing.resolve() != dest.resolve():
+            print(f"error: duplicate id '{e['id']}' at {existing}", file=sys.stderr)
+            return 1
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dest)
+    rc = cmd_build(argparse.Namespace(json=args.json), p)
+    if rc == 0 and not args.json:
+        print(f"add: ok {dest.relative_to(p.data_dir)}")
+    return rc
+
+
+def cmd_check(args, p: Paths) -> int:
+    records, errs = collect_valid(p)
+    st, _ = make_engine(p)
+    if not st.exists():
+        errs.append(f"db missing: {p.db} (run: belisarius build)")
+    else:
+        try:
+            meta = st.meta()
+            if meta.get("source_digest") != source_digest(p):
+                errs.append("db stale: source entries/DDL changed since last build")
+            if meta.get("entry_count") != str(len(records)):
+                errs.append(f"db entry_count={meta.get('entry_count')} != sources={len(records)}")
+            ids_db = {r["id"] for r in st.query_sql("SELECT id FROM entries")[1] and
+                      [{"id": x[0]} for x in st.query_sql("SELECT id FROM entries")[1]]}
+            ids_src = {e["id"] for _, e in records}
+            if ids_db != ids_src:
+                errs.append("db ids != source ids")
+            fts_n = st.query_sql("SELECT count(*) FROM entries_fts")[1][0][0]
+            if fts_n != len(records):
+                errs.append(f"fts rows={fts_n} != sources={len(records)}")
+        except StorageError as ex:
+            errs.append(f"db error: {ex}")
+        if not p.dictionary.is_file():
+            errs.append(f"dictionary missing: {p.dictionary}")
+        else:
+            try:
+                d = json.loads(p.dictionary.read_text(encoding="utf-8"))
+                if d.get("source_digest") != source_digest(p):
+                    errs.append("dictionary stale")
+            except json.JSONDecodeError:
+                errs.append("dictionary invalid JSON")
+    url_results = []
+    if args.verify_urls:
+        url_results, uerrs = validator.verify_urls([(e["id"], e) for _, e in records])
+        errs.extend(uerrs)
+    out = {
+        "ok": not errs,
+        "entries": len(records),
+        "errors": errs,
+        "urls": [{"id": i, "url": u, "http": c} for i, u, c in url_results],
+    }
+    if args.json:
+        print(json.dumps(out, indent=2, sort_keys=True))
+    else:
+        for i, u, c in url_results:
+            print(f"url: {i} {u} HTTP {c}")
+        for e in errs:
+            print(f"error: {e}")
+        print(f"check: {'ok' if not errs else 'fail'} entries={len(records)} errors={len(errs)}"
+              + (f" urls_checked={len(url_results)}" if args.verify_urls else ""))
+    return 0 if not errs else 1
+
+
+def cmd_sql(args, p: Paths) -> int:
+    _, eng = make_engine(p)
+    try:
+        cols, rows = eng.sql(args.statement)
+    except ReadOnlyViolation as ex:
+        print(f"error: {ex}", file=sys.stderr)
+        return 3
+    if args.json:
+        print(json.dumps([dict(zip(cols, r)) for r in rows], indent=2, sort_keys=True, ensure_ascii=True))
+    else:
+        print(" | ".join(cols))
+        for r in rows:
+            print(" | ".join("" if v is None else str(v) for v in r))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--json", action="store_true", help="machine-readable JSON output")
+
+    ap = argparse.ArgumentParser(prog="belisarius", description="Project Belisarius dictionary CLI")
+    ap.add_argument("--data-dir", help="data dir containing entries/ (env BELISARIUS_DATA_DIR)")
+    ap.add_argument("--db", help="SQLite db path (env BELISARIUS_DB)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sp = sub.add_parser("build", parents=[common]); sp.set_defaults(fn=cmd_build)
+
+    def add_filters(x):
+        x.add_argument("--domain")
+        x.add_argument("--lang")
+        x.add_argument("--kind", choices=validator.KINDS)
+        x.add_argument("--prop", choices=validator.PROPS)
+        x.add_argument("--license")
+        x.add_argument("--iface", choices=validator.IFACES)
+
+    sp = sub.add_parser("search", parents=[common]); sp.add_argument("query"); add_filters(sp); sp.set_defaults(fn=cmd_search)
+    sp = sub.add_parser("list", parents=[common]); add_filters(sp); sp.set_defaults(fn=cmd_list)
+    sp = sub.add_parser("get", parents=[common]); sp.add_argument("id"); sp.set_defaults(fn=cmd_get)
+    sp = sub.add_parser("stats", parents=[common]); sp.set_defaults(fn=cmd_stats)
+    sp = sub.add_parser("add", parents=[common]); sp.add_argument("path"); sp.set_defaults(fn=cmd_add)
+    sp = sub.add_parser("check", parents=[common]); sp.add_argument("--verify-urls", action="store_true"); sp.set_defaults(fn=cmd_check)
+    sp = sub.add_parser("sql", parents=[common]); sp.add_argument("statement"); sp.set_defaults(fn=cmd_sql)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    p = resolve_paths(args)
+    try:
+        return args.fn(args, p)
+    except StorageError as ex:
+        print(f"error: {ex}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

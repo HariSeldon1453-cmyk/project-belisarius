@@ -1,0 +1,48 @@
+{
+  "id": "mldsa-native",
+  "name": "mldsa-native",
+  "kind": "external_library",
+  "domain": "cryptography",
+  "languages": [
+    "C",
+    "Assembly"
+  ],
+  "iface": [
+    "c_abi"
+  ],
+  "license": "Apache-2.0 OR ISC OR MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "(pk, sk) <- KeyGen(); sig <- Sign(sk, M, ctx); {0,1} <- Verify(pk, M, sig, ctx) [ML-DSA-44/65/87]",
+    "in": "seed:u8[32] | sk, M:bytes, ctx:u8[<=255] | pk, M, sig",
+    "out": "pk:bytes, sk:bytes | sig:bytes | bool",
+    "cost": "O(k l n log n) T (NTT n=256)",
+    "props": [
+      "ct",
+      "det",
+      "lib",
+      "no_std",
+      "simd",
+      "vectors"
+    ]
+  },
+  "entry": {
+    "header": "mldsa_native.h",
+    "symbol": "crypto_sign_signature"
+  },
+  "build_or_install": "make (see BUILDING.md); C90, no libc required",
+  "tags": [
+    "ml-dsa",
+    "dilithium",
+    "fips204",
+    "post-quantum",
+    "lattice",
+    "signature",
+    "ntt"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/pq-code-package/mldsa-native",
+  "refs": [
+    "FIPS 204"
+  ]
+}

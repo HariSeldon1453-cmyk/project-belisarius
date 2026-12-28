@@ -1,0 +1,42 @@
+{
+  "id": "wycheproof",
+  "name": "Wycheproof",
+  "kind": "dataset_vectors",
+  "domain": "cryptography",
+  "languages": [
+    "JSON",
+    "Java",
+    "Go"
+  ],
+  "iface": [
+    "json_vectors"
+  ],
+  "license": "Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "alg x testvectors_v1/*.json -> {(tcId, input, expected: valid|invalid|acceptable)}",
+    "in": "testvectors_v1/<alg>_test.json",
+    "out": "testGroups[{tests[{tcId, flags, result}]}]",
+    "cost": "O(|vectors|) T",
+    "props": [
+      "det",
+      "vectors"
+    ]
+  },
+  "entry": {
+    "binary": "wycheproof",
+    "cmd": "testvectors_v1/mldsa_44_verify_test.json"
+  },
+  "build_or_install": "git clone https://github.com/C2SP/wycheproof && cd wycheproof/testvectors_v1",
+  "tags": [
+    "test-vectors",
+    "cryptography",
+    "validation",
+    "ecdsa",
+    "aes-gcm",
+    "ml-dsa",
+    "edge-cases"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/C2SP/wycheproof"
+}

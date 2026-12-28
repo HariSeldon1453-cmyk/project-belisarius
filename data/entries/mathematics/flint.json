@@ -1,0 +1,43 @@
+{
+  "id": "flint",
+  "name": "FLINT",
+  "kind": "external_library",
+  "domain": "mathematics",
+  "languages": [
+    "C"
+  ],
+  "iface": [
+    "c_abi"
+  ],
+  "license": "LGPL-3.0-or-later",
+  "visibility": "public",
+  "spec": {
+    "op": "(Z, Q, Z/nZ, F_q)[X], matrices, NTT, LLL/HNF/SNF; Arb: ball arithmetic over R/C",
+    "in": "f,g in R[X] | A in R^(m x n) | n:Z",
+    "out": "f op g | det/rank/HNF | factor(n)",
+    "cost": "poly-mul O(n log n) T (FFT/NTT)",
+    "props": [
+      "!ct",
+      "det",
+      "exact",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "flint/flint.h",
+    "symbol": "nmod_poly_mul"
+  },
+  "build_or_install": "apt install libflint-dev | ./bootstrap.sh && ./configure && make && make install (deps: GMP, MPFR)",
+  "tags": [
+    "number-theory",
+    "polynomial",
+    "finite-field",
+    "matrix",
+    "ntt",
+    "lll",
+    "arb",
+    "lattice"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/flintlib/flint"
+}
