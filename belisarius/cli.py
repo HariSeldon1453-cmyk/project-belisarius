@@ -89,6 +89,8 @@ def _filters(args) -> dict:
         kind=getattr(args, "kind", None), prop=getattr(args, "prop", None),
         iface=getattr(args, "iface", None),
         license=getattr(args, "license", None),
+        source_tier=getattr(args, "source_tier", None),
+        status=getattr(args, "status", None),
     )
 
 
@@ -238,6 +240,8 @@ def build_parser() -> argparse.ArgumentParser:
         x.add_argument("--prop", choices=validator.PROPS)
         x.add_argument("--license")
         x.add_argument("--iface", choices=validator.IFACES)
+        x.add_argument("--source-tier", choices=validator.SOURCE_TIERS)
+        x.add_argument("--status", choices=validator.STATUSES)
 
     sp = sub.add_parser("search", parents=[common]); sp.add_argument("query"); add_filters(sp); sp.set_defaults(fn=cmd_search)
     sp = sub.add_parser("list", parents=[common]); add_filters(sp); sp.set_defaults(fn=cmd_list)

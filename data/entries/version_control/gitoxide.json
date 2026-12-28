@@ -1,0 +1,49 @@
+{
+  "id": "gitoxide",
+  "name": "gitoxide",
+  "kind": "external_library",
+  "domain": "version_control",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate",
+    "cli_pipe"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "Tree_lhs x Tree_rhs -> Change[]{add|delete|modify|rename|copy}",
+    "in": "lhs:TreeRefIter, rhs:TreeRefIter, objects:FindObjectOrHeader, options:Options",
+    "out": "callback(ChangeRef) -> Action; Result<Option<rewrites::Outcome>>",
+    "cost": "O(|T_lhs|+|T_rhs|) T + rewrite detection",
+    "props": [
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "gix_diff::tree_with_rewrites",
+    "symbol": "diff"
+  },
+  "core_path": "gix-diff/src/tree_with_rewrites/function.rs",
+  "core_symbol": "diff",
+  "source_tier": "tier1_canonical",
+  "build_or_install": "cargo add gix-diff",
+  "tags": [
+    "code-map",
+    "stage2",
+    "git",
+    "diff",
+    "tree-diff",
+    "churn",
+    "rename"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/GitoxideLabs/gitoxide",
+  "status": "candidate",
+  "version_pin": "v0.62.0",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage2_churn, secondary_rust_alt",
+  "io_contract": "(TreeRefIter, TreeRefIter, Options) -> ChangeRef[]",
+  "verified_by": "direct_read"
+}

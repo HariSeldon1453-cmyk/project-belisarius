@@ -1,0 +1,48 @@
+{
+  "id": "pydriller",
+  "name": "PyDriller",
+  "kind": "external_library",
+  "domain": "version_control",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "git repo x filters -> Commit[]{ModifiedFile[]{path, added_lines, deleted_lines, diff}}",
+    "in": "path_to_repo:str|URL, since?, to?, filepath?, branches?",
+    "out": "Generator<Commit>",
+    "cost": "O(|commits| * diff_cost) T",
+    "props": [
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "pydriller",
+    "symbol": "Repository.traverse_commits"
+  },
+  "core_path": "pydriller/repository.py",
+  "core_symbol": "Repository.traverse_commits",
+  "source_tier": "tier2_ecosystem",
+  "build_or_install": "pip install PyDriller",
+  "tags": [
+    "code-map",
+    "stage2",
+    "git",
+    "history",
+    "churn",
+    "commits",
+    "mining"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/ishepard/pydriller",
+  "status": "candidate",
+  "version_pin": "2.12",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage2_churn",
+  "io_contract": "Repository -> Generator<Commit>",
+  "verified_by": "direct_read"
+}

@@ -89,6 +89,12 @@ class SQLiteStorage(StorageBackend):
         if filters.get("kind"):
             where.append(f"{alias}.kind = ?")
             args.append(filters["kind"])
+        if filters.get("source_tier"):
+            where.append(f"{alias}.source_tier = ?")
+            args.append(filters["source_tier"])
+        if filters.get("status"):
+            where.append(f"{alias}.status = ?")
+            args.append(filters["status"])
         if filters.get("license"):
             where.append(f"instr(lower({alias}.license), lower(?)) > 0")
             args.append(filters["license"])
@@ -118,13 +124,16 @@ class SQLiteStorage(StorageBackend):
                 spec = e["spec"]
                 con.execute(
                     "INSERT INTO entries (id,name,kind,domain,license,visibility,spec_op,spec_in,spec_out,spec_cost,"
-                    "entry_json,build_or_install,repo_url,last_verified,source_path,raw_json)"
-                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "entry_json,build_or_install,repo_url,last_verified,source_path,raw_json,core_path,core_symbol,source_tier,status,version_pin,license_checked_at,role,io_contract,verified_by)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         e["id"], e["name"], e["kind"], e["domain"], e["license"], e["visibility"],
                         spec["op"], spec["in"], spec["out"], spec["cost"],
                         json.dumps(e["entry"], sort_keys=True), e["build_or_install"], e.get("repo_url"),
                         e["last_verified"], source_path, json.dumps(e, sort_keys=True, ensure_ascii=True),
+                        e.get("core_path"), e.get("core_symbol"), e.get("source_tier"),
+                        e.get("status"), e.get("version_pin"), e.get("license_checked_at"),
+                        e.get("role"), e.get("io_contract"), e.get("verified_by"),
                     ),
                 )
                 con.executemany("INSERT INTO entry_languages VALUES (?,?)", [(e["id"], x) for x in e["languages"]])
@@ -137,12 +146,14 @@ class SQLiteStorage(StorageBackend):
                     syms.append(esym)
                 con.executemany("INSERT INTO entry_symbols VALUES (?,?)", [(e["id"], x) for x in syms])
                 con.execute(
-                    "INSERT INTO entries_fts (id,name,domain,kind,languages,spec_op,spec_in,spec_out,spec_cost,props,iface,tags,symbols,entry_text)"
-                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO entries_fts (id,name,domain,kind,languages,spec_op,spec_in,spec_out,spec_cost,props,iface,tags,symbols,entry_text,core_path,core_symbol,source_tier,role,io_contract)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         e["id"], e["name"], e["domain"], e["kind"], " ".join(e["languages"]),
                         spec["op"], spec["in"], spec["out"], spec["cost"], " ".join(spec["props"]), " ".join(e["iface"]),
                         " ".join(e["tags"]), " ".join(syms), " ".join(str(v) for v in e["entry"].values()),
+                        e.get("core_path", ""), e.get("core_symbol", ""), e.get("source_tier", ""),
+                        e.get("role", ""), e.get("io_contract", ""),
                     ),
                 )
             con.executemany(

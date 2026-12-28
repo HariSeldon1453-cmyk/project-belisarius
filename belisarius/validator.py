@@ -4,6 +4,7 @@ optional repo_url liveness."""
 from __future__ import annotations
 
 import json
+from datetime import date
 import os
 import re
 import subprocess
@@ -21,7 +22,11 @@ REQUIRED = [
     "spec", "entry", "build_or_install", "tags", "last_verified",
     "iface", "repo_url",
 ]
-OPTIONAL = ["symbols", "refs"]
+OPTIONAL = ["symbols", "refs", "core_path", "core_symbol", "source_tier",
+            "status", "version_pin", "license_checked_at", "role", "io_contract", "verified_by"]
+STATUSES = ["candidate", "verified", "rejected"]
+VERIFIED_BY = ["direct_read", "agent_relay"]
+SOURCE_TIERS = ["tier1_canonical", "tier2_ecosystem", "tier3_specialized"]
 FORBIDDEN_KEYS = {"summary", "description", "desc", "prose", "overview", "notes", "about"}
 SPEC_REQUIRED = ["op", "in", "out", "cost", "props"]
 SPEC_MAX = {"op": 160, "in": 160, "out": 160, "cost": 120}
@@ -30,6 +35,8 @@ ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DOMAIN_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 SYMBOL_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+CORE_PATH_RE = re.compile('^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))[^\\s\\\\]+$')
+CORE_SYMBOL_RE = re.compile('^[A-Za-z_][A-Za-z0-9_]*(?:(?:::|\\.)[A-Za-z_][A-Za-z0-9_]*)*(?:,\\s*[A-Za-z_][A-Za-z0-9_]*(?:(?:::|\\.)[A-Za-z_][A-Za-z0-9_]*)*)*$')
 
 
 def _is_str(v) -> bool:
@@ -105,6 +112,36 @@ def validate_entry(e, source: str = "<entry>") -> list[str]:
                 errs.append(f"{p}: duplicate {arr}")
             elif rx and any(not rx.match(x) for x in v):
                 errs.append(f"{p}: invalid identifier in {arr}")
+
+    for k, rx in (("core_path", CORE_PATH_RE), ("core_symbol", CORE_SYMBOL_RE)):
+        if k in e and not (_is_str(e[k]) and rx.fullmatch(e[k])):
+            errs.append(f"{p}: invalid {k}")
+    if "source_tier" in e and e["source_tier"] not in SOURCE_TIERS:
+        errs.append(f"{p}: invalid source_tier '{e['source_tier']}'")
+
+    for k, allowed in (("status", STATUSES), ("verified_by", VERIFIED_BY)):
+        if k in e and e[k] not in allowed:
+            errs.append(f"{p}: invalid {k} '{e[k]}'")
+    patterns = {
+        "version_pin": (r"\S+", None),
+        "role": (r"[a-z][a-z0-9_.-]*(?:, [a-z][a-z0-9_.-]*)*", 160),
+        "io_contract": (r"[^\r\n]+ -> [^\r\n]+", 240),
+    }
+    for k, (pattern, mx) in patterns.items():
+        if k in e:
+            v = e[k]
+            if not (_is_str(v) and re.fullmatch(pattern, v) and (mx is None or len(v) <= mx)):
+                errs.append(f"{p}: invalid {k}")
+    if "license_checked_at" in e:
+        v = e["license_checked_at"]
+        valid = isinstance(v, str) and DATE_RE.fullmatch(v)
+        if valid:
+            try:
+                date.fromisoformat(v)
+            except ValueError:
+                valid = False
+        if not valid:
+            errs.append(f"{p}: license_checked_at must be YYYY-MM-DD")
 
     spec = e.get("spec")
     if "spec" in e:

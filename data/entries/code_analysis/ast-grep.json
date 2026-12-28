@@ -1,0 +1,52 @@
+{
+  "id": "ast-grep",
+  "name": "ast-grep",
+  "kind": "external_library",
+  "domain": "code_analysis",
+  "languages": [
+    "Rust",
+    "Python"
+  ],
+  "iface": [
+    "rust_crate",
+    "python_pkg",
+    "cli_pipe"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "AST x structural pattern -> NodeMatch[]; NodeMatch x rewrite -> source'",
+    "in": "source:str, language, pattern:str|Matcher",
+    "out": "Iterator<NodeMatch>, metavariables:{name -> Node}",
+    "cost": "O(|AST| * |pattern|) T (typical)",
+    "props": [
+      "lib",
+      "cli"
+    ]
+  },
+  "entry": {
+    "header": "ast_grep_core",
+    "symbol": "Node::find_all"
+  },
+  "core_path": "crates/core/src/node.rs",
+  "core_symbol": "Node::find_all",
+  "source_tier": "tier1_canonical",
+  "build_or_install": "pip install ast-grep-py | cargo add ast-grep-core",
+  "tags": [
+    "code-map",
+    "stage1",
+    "ast",
+    "ast-grep-py",
+    "pattern-matching",
+    "tree-sitter",
+    "refactoring"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/ast-grep/ast-grep",
+  "status": "candidate",
+  "version_pin": "0.51.4",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage1_ast",
+  "io_contract": "(AST, Matcher) -> Iterator<NodeMatch>",
+  "verified_by": "direct_read"
+}

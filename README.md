@@ -18,7 +18,11 @@ paths      := --data-dir | BELISARIUS_DATA_DIR ; --db | BELISARIUS_DB
 ```text
 entry   := {id, name, kind, domain, languages[], iface[], license, visibility,
             spec, entry, build_or_install, tags[], last_verified, repo_url,
-            symbols[]?, refs[]?}
+            symbols[]?, refs[]?, core_path?, core_symbol?, source_tier?,
+            status?, version_pin?, license_checked_at?, role?, io_contract?, verified_by?}
+status  := candidate | verified | rejected
+verified_by := direct_read | agent_relay
+source_tier := tier1_canonical | tier2_ecosystem | tier3_specialized
 kind    := external_library | external_tool | dataset_vectors
 spec    := {op, in, out, cost, props[]}
 op      := symbolic transform, len <= 160, e.g. "min c^T x s.t. l<=Ax<=u, x_I in Z (LP|MIP|QP)"
@@ -50,7 +54,7 @@ simd | parallel | no_std | cli | lib | vectors
 
 ```text
 belisarius build
-belisarius search <query> [--domain D] [--lang L] [--kind K] [--iface I] [--prop P] [--license LIC] [--json]
+belisarius search <query> [--domain D] [--lang L] [--kind K] [--iface I] [--prop P] [--license LIC] [--source-tier T] [--status S] [--json]
 belisarius list [--domain D] [--lang L] [--kind K] [--iface I] [--prop P] [--license LIC] [--json]
 belisarius get <id> [--json]
 belisarius stats [--json]

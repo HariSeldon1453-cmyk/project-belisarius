@@ -10,9 +10,10 @@ class SearchEngine:
         self.storage = storage
 
     @staticmethod
-    def filters(domain=None, lang=None, kind=None, prop=None, license=None, iface=None) -> dict:
+    def filters(domain=None, lang=None, kind=None, prop=None, license=None, iface=None, source_tier=None, status=None) -> dict:
         return {k: v for k, v in {
             "domain": domain, "lang": lang, "kind": kind, "prop": prop, "license": license, "iface": iface,
+            "source_tier": source_tier, "status": status,
         }.items() if v}
 
     def search(self, query: str, **flt) -> list[dict]:
@@ -61,7 +62,8 @@ class SearchEngine:
             f"tags: {','.join(e['tags'])}",
             f"last_verified: {e['last_verified']}",
         ]
-        for k in ("repo_url", "symbols", "refs"):
+        for k in ("repo_url", "core_path", "core_symbol", "source_tier", "status", "version_pin",
+              "license_checked_at", "role", "io_contract", "verified_by", "symbols", "refs"):
             if k in e:
                 v = e[k]
                 lines.append(f"{k}: {','.join(v) if isinstance(v, list) else v}")

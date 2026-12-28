@@ -1,0 +1,50 @@
+{
+  "id": "py-tree-sitter",
+  "name": "py-tree-sitter",
+  "kind": "external_library",
+  "domain": "code_analysis",
+  "languages": [
+    "Python",
+    "C"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "source:bytes x Language -> AST; AST x S-expr Query -> captures[]",
+    "in": "source:bytes, language:Language, old_tree?:Tree, query:S-expr",
+    "out": "Tree, Node[], captures:{name -> Node[]}",
+    "cost": "O(n) T (typical); incremental O(delta) T (typical)",
+    "props": [
+      "det",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "tree_sitter",
+    "symbol": "Parser"
+  },
+  "core_path": "tree_sitter/__init__.pyi",
+  "core_symbol": "Parser, Query",
+  "source_tier": "tier1_canonical",
+  "build_or_install": "pip install tree-sitter",
+  "tags": [
+    "code-map",
+    "stage1",
+    "tree-sitter",
+    "ast",
+    "parser",
+    "s-expression",
+    "incremental"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/tree-sitter/py-tree-sitter",
+  "status": "candidate",
+  "version_pin": "v0.27.0",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage1_ast",
+  "io_contract": "(bytes, Language, S-expr?) -> (Tree, Node[])",
+  "verified_by": "direct_read"
+}

@@ -190,6 +190,61 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "core_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))[^\\s\\\\]+$"
+    },
+    "core_symbol": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:(?:::|\\.)[A-Za-z_][A-Za-z0-9_]*)*(?:,\\s*[A-Za-z_][A-Za-z0-9_]*(?:(?:::|\\.)[A-Za-z_][A-Za-z0-9_]*)*)*$"
+    },
+    "source_tier": {
+      "type": "string",
+      "enum": [
+        "tier1_canonical",
+        "tier2_ecosystem",
+        "tier3_specialized"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "verified",
+        "rejected"
+      ]
+    },
+    "version_pin": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S+$"
+    },
+    "license_checked_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9_.-]*(?:, [a-z][a-z0-9_.-]*)*$"
+    },
+    "io_contract": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[^\\r\\n]+ -> [^\\r\\n]+$"
+    },
+    "verified_by": {
+      "type": "string",
+      "enum": [
+        "direct_read",
+        "agent_relay"
+      ]
     }
   },
   "allOf": [

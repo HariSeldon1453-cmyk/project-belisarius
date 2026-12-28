@@ -1,0 +1,49 @@
+{
+  "id": "kneed",
+  "name": "kneed",
+  "kind": "external_library",
+  "domain": "optimization",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "BSD-3-Clause",
+  "visibility": "public",
+  "spec": {
+    "op": "(x_i,y_i) -> argmax_i |y_norm(i)-x_norm(i)| (Kneedle); knee | elbow | None",
+    "in": "x:f64[n], y:f64[n], S:f64=1.0, curve:concave|convex, direction:increasing|decreasing",
+    "out": "knee:f64|None, knee_y:f64|None",
+    "cost": "O(n) T; O(n) S",
+    "props": [
+      "approx",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "kneed",
+    "symbol": "KneeLocator"
+  },
+  "core_path": "kneed/knee_locator.py",
+  "core_symbol": "KneeLocator",
+  "source_tier": "tier3_specialized",
+  "build_or_install": "pip install kneed",
+  "tags": [
+    "code-map",
+    "stage4",
+    "pareto",
+    "knee",
+    "kneedle",
+    "elbow",
+    "optimization"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/arvkevi/kneed",
+  "status": "candidate",
+  "version_pin": "v0.9.0",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage4_pareto",
+  "io_contract": "(f64[n], f64[n]) -> f64|None",
+  "verified_by": "direct_read"
+}

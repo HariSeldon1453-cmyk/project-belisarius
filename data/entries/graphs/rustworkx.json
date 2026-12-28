@@ -1,0 +1,49 @@
+{
+  "id": "rustworkx",
+  "name": "rustworkx",
+  "kind": "external_library",
+  "domain": "graphs",
+  "languages": [
+    "Rust",
+    "Python"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "r <- (1-alpha)*p + alpha*M^T r; G -> {PageRank, centrality}",
+    "in": "G:PyDiGraph, alpha:f64=0.85, weight_fn?, personalization?, tol:f64, max_iter:int",
+    "out": "scores:{node_index -> f64}",
+    "cost": "O(k*(|V|+|E|)) T; O(|V|) S",
+    "props": [
+      "approx",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "rustworkx",
+    "symbol": "pagerank"
+  },
+  "core_path": "src/link_analysis.rs",
+  "core_symbol": "pagerank",
+  "source_tier": "tier2_ecosystem",
+  "build_or_install": "pip install rustworkx",
+  "tags": [
+    "code-map",
+    "stage2",
+    "graph",
+    "pagerank",
+    "centrality",
+    "ranking"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/Qiskit/rustworkx",
+  "status": "candidate",
+  "version_pin": "0.18.1",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage2_centrality",
+  "io_contract": "(PyDiGraph, alpha:f64) -> {node_index -> f64}",
+  "verified_by": "direct_read"
+}

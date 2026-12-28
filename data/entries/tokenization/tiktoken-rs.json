@@ -1,0 +1,50 @@
+{
+  "id": "tiktoken-rs",
+  "name": "tiktoken-rs",
+  "kind": "external_library",
+  "domain": "tokenization",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "{cl100k_base|o200k_base} -> CoreBPE; text <-> token_ids:u32[]; L = |encode(text)|",
+    "in": "text:&str | tokens:&[u32]",
+    "out": "Result<CoreBPE>; Vec<u32>; L:usize",
+    "cost": "O(n log n) T (typical merge); O(n) S",
+    "props": [
+      "det",
+      "exact",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "tiktoken_rs",
+    "symbol": "cl100k_base"
+  },
+  "core_path": "tiktoken-rs/src/tiktoken_ext/openai_public.rs",
+  "core_symbol": "cl100k_base, o200k_base",
+  "source_tier": "tier2_ecosystem",
+  "build_or_install": "cargo add tiktoken-rs",
+  "tags": [
+    "code-map",
+    "stage3",
+    "tokenizer",
+    "bpe",
+    "token-count",
+    "budget",
+    "tiktoken"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/zurawiki/tiktoken-rs",
+  "status": "candidate",
+  "version_pin": "v0.12.1",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage3_tokenizer, secondary_rust_alt",
+  "io_contract": "() -> Result<CoreBPE>; &str -> Vec<u32>",
+  "verified_by": "direct_read"
+}

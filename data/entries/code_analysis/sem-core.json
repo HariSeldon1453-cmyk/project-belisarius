@@ -1,0 +1,56 @@
+{
+  "id": "sem-core",
+  "name": "sem-core",
+  "kind": "external_library",
+  "domain": "code_analysis",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "files[multi-language] -> EntityGraph=(entities, refs); git history -> entity hotspots + co-change pairs",
+    "in": "root:Path, file_paths:String[], registry:ParserRegistry | GitBridge, max_commits:usize",
+    "out": "(EntityGraph, SemanticEntity[]) | HistoryAnalytics",
+    "cost": "O(n + |V| + |E|) T (typical); history O(max_commits * n) T",
+    "props": [
+      "det",
+      "lib",
+      "parallel"
+    ]
+  },
+  "entry": {
+    "header": "sem_core",
+    "symbol": "EntityGraph::build"
+  },
+  "core_path": "crates/sem-core/src/parser/graph.rs",
+  "core_symbol": "EntityGraph::build, compute_history_analytics",
+  "source_tier": "tier2_ecosystem",
+  "build_or_install": "cargo add sem-core",
+  "tags": [
+    "code-map",
+    "stage1",
+    "stage2",
+    "tree-sitter",
+    "dependency-graph",
+    "entities",
+    "git",
+    "churn",
+    "hotspot",
+    "co-change"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/Ataraxy-Labs/sem",
+  "refs": [
+    "https://github.com/Ataraxy-Labs/sem/blob/099315b0edbf26d9214cf15f1d2fb88946d8a1d1/crates/sem-core/src/parser/hotspot.rs#L100"
+  ],
+  "status": "candidate",
+  "version_pin": "099315b",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage1_ast, codemap.stage2_churn, secondary_rust_alt",
+  "io_contract": "(Path, String[], ParserRegistry) -> (EntityGraph, SemanticEntity[]); GitBridge -> HistoryAnalytics",
+  "verified_by": "direct_read"
+}

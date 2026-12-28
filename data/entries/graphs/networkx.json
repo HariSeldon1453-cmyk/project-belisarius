@@ -1,0 +1,49 @@
+{
+  "id": "networkx",
+  "name": "NetworkX",
+  "kind": "external_library",
+  "domain": "graphs",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "BSD-3-Clause",
+  "visibility": "public",
+  "spec": {
+    "op": "x <- alpha*A^T*x + (1-alpha)*p; G -> {shortest paths, centrality, components, communities}",
+    "in": "G:Graph|DiGraph, alpha:f64=0.85, weight:str, personalization?, tol:f64, max_iter:int",
+    "out": "scores:{node -> f64} | paths | components",
+    "cost": "PageRank O(k*(|V|+|E|)) T; O(|V|+|E|) S",
+    "props": [
+      "approx",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "networkx",
+    "symbol": "pagerank"
+  },
+  "core_path": "networkx/algorithms/link_analysis/pagerank_alg.py",
+  "core_symbol": "pagerank",
+  "source_tier": "tier1_canonical",
+  "build_or_install": "pip install networkx",
+  "tags": [
+    "code-map",
+    "stage2",
+    "graph",
+    "pagerank",
+    "centrality",
+    "network",
+    "shortest-path"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/networkx/networkx",
+  "status": "candidate",
+  "version_pin": "networkx-3.7",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage2_centrality",
+  "io_contract": "(Graph|DiGraph, alpha:f64) -> {node -> f64}",
+  "verified_by": "direct_read"
+}

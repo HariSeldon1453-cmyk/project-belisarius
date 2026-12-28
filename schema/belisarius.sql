@@ -22,7 +22,16 @@ CREATE TABLE entries (
   repo_url         TEXT,
   last_verified    TEXT NOT NULL,
   source_path      TEXT NOT NULL UNIQUE,
-  raw_json         TEXT NOT NULL
+  raw_json         TEXT NOT NULL,
+  core_path        TEXT CHECK (core_path IS NULL OR length(core_path) > 0),
+  core_symbol      TEXT CHECK (core_symbol IS NULL OR length(core_symbol) > 0),
+  source_tier      TEXT CHECK (source_tier IS NULL OR source_tier IN ('tier1_canonical','tier2_ecosystem','tier3_specialized')),
+  status           TEXT CHECK (status IS NULL OR status IN ('candidate','verified','rejected')),
+  version_pin      TEXT CHECK (version_pin IS NULL OR length(version_pin) > 0),
+  license_checked_at TEXT CHECK (license_checked_at IS NULL OR license_checked_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  role             TEXT CHECK (role IS NULL OR length(role) > 0),
+  io_contract      TEXT CHECK (io_contract IS NULL OR length(io_contract) > 0),
+  verified_by      TEXT CHECK (verified_by IS NULL OR verified_by IN ('direct_read','agent_relay'))
 );
 
 CREATE TABLE entry_languages (
@@ -70,6 +79,11 @@ CREATE VIRTUAL TABLE entries_fts USING fts5(
   tags,
   symbols,
   entry_text,
+  core_path,
+  core_symbol,
+  source_tier,
+  role,
+  io_contract,
   tokenize = 'unicode61'
 );
 
@@ -81,3 +95,5 @@ CREATE INDEX idx_iface_iface ON entry_iface(iface);
 CREATE INDEX idx_props_prop ON entry_props(prop);
 CREATE INDEX idx_tags_tag ON entry_tags(tag);
 CREATE INDEX idx_symbols_symbol ON entry_symbols(symbol);
+CREATE INDEX idx_entries_source_tier ON entries(source_tier);
+CREATE INDEX idx_entries_status ON entries(status);

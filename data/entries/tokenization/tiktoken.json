@@ -1,0 +1,51 @@
+{
+  "id": "tiktoken",
+  "name": "tiktoken",
+  "kind": "external_library",
+  "domain": "tokenization",
+  "languages": [
+    "Python",
+    "Rust"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "text <-> token_ids:int[] (BPE); L = |encode(text)|",
+    "in": "encoding_name:str; text:str | tokens:int[]",
+    "out": "Encoding; token_ids:int[]; L:int",
+    "cost": "O(n log n) T (typical merge); O(n) S",
+    "props": [
+      "det",
+      "exact",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "tiktoken",
+    "symbol": "get_encoding"
+  },
+  "core_path": "tiktoken/registry.py",
+  "core_symbol": "get_encoding",
+  "source_tier": "tier1_canonical",
+  "build_or_install": "pip install tiktoken",
+  "tags": [
+    "code-map",
+    "stage3",
+    "tokenizer",
+    "bpe",
+    "token-count",
+    "budget",
+    "tiktoken"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/openai/tiktoken",
+  "status": "candidate",
+  "version_pin": "0.14.0",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage3_tokenizer",
+  "io_contract": "str -> Encoding; str -> int[]",
+  "verified_by": "direct_read"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "lizard",
+  "name": "lizard",
+  "kind": "external_library",
+  "domain": "code_analysis",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg",
+    "cli_pipe"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "source files -> {fn -> (CC=E-N+2P, NLOC, token_count, params)}",
+    "in": "paths:str[], exclude_pattern?:str[], threads:int, exts?, lans?, use_gitignore:bool",
+    "out": "Iterator<FileInformation{function_list[], nloc, token_count}>",
+    "cost": "O(n) T (typical)",
+    "props": [
+      "lib",
+      "cli",
+      "parallel"
+    ]
+  },
+  "entry": {
+    "header": "lizard_core.analysis",
+    "symbol": "analyze"
+  },
+  "core_path": "lizard_core/analysis.py",
+  "core_symbol": "analyze",
+  "source_tier": "tier2_ecosystem",
+  "build_or_install": "pip install lizard",
+  "tags": [
+    "code-map",
+    "stage2",
+    "complexity",
+    "cyclomatic-complexity",
+    "nloc",
+    "metrics",
+    "static-analysis"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/terryyin/lizard",
+  "status": "candidate",
+  "version_pin": "1.26.2",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage2_complexity",
+  "io_contract": "str[] -> Iterator<FileInformation>",
+  "verified_by": "direct_read"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "pymoo",
+  "name": "pymoo",
+  "kind": "external_library",
+  "domain": "optimization",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "F:R^(n x m) -> [P1, P2, ...]; Pi = {x | !exists y in remaining: y dominates x}",
+    "in": "F:f64[n][m], epsilon?, method:str, dominator?",
+    "out": "fronts:int[][] | ranks:int[n]",
+    "cost": "fast non-dominated sort O(m*n^2) T; O(n^2) S",
+    "props": [
+      "exact",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "pymoo.util.nds.non_dominated_sorting",
+    "symbol": "NonDominatedSorting"
+  },
+  "core_path": "pymoo/util/nds/non_dominated_sorting.py",
+  "core_symbol": "NonDominatedSorting",
+  "source_tier": "tier1_canonical",
+  "build_or_install": "pip install pymoo",
+  "tags": [
+    "code-map",
+    "stage4",
+    "pareto",
+    "multi-objective",
+    "non-dominated-sorting",
+    "optimization"
+  ],
+  "last_verified": "2026-12-29",
+  "repo_url": "https://github.com/the-dual-space/pymoo",
+  "status": "candidate",
+  "version_pin": "0.6.2.1",
+  "license_checked_at": "2026-12-29",
+  "role": "codemap.stage4_pareto",
+  "io_contract": "f64[n][m] -> int[][]",
+  "verified_by": "direct_read"
+}

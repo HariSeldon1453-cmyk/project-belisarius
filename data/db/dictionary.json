@@ -1,5 +1,5 @@
 {
-  "count": 13,
+  "count": 26,
   "entries": [
     {
       "build_or_install": "cargo add ark-ff ark-ec ark-poly",
@@ -40,6 +40,58 @@
         "zk",
         "snark"
       ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install ast-grep-py | cargo add ast-grep-core",
+      "core_path": "crates/core/src/node.rs",
+      "core_symbol": "Node::find_all",
+      "domain": "code_analysis",
+      "entry": {
+        "header": "ast_grep_core",
+        "symbol": "Node::find_all"
+      },
+      "id": "ast-grep",
+      "iface": [
+        "rust_crate",
+        "python_pkg",
+        "cli_pipe"
+      ],
+      "io_contract": "(AST, Matcher) -> Iterator<NodeMatch>",
+      "kind": "external_library",
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "ast-grep",
+      "repo_url": "https://github.com/ast-grep/ast-grep",
+      "role": "codemap.stage1_ast",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "O(|AST| * |pattern|) T (typical)",
+        "in": "source:str, language, pattern:str|Matcher",
+        "op": "AST x structural pattern -> NodeMatch[]; NodeMatch x rewrite -> source'",
+        "out": "Iterator<NodeMatch>, metavariables:{name -> Node}",
+        "props": [
+          "lib",
+          "cli"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage1",
+        "ast",
+        "ast-grep-py",
+        "pattern-matching",
+        "tree-sitter",
+        "refactoring"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "0.51.4",
       "visibility": "public"
     },
     {
@@ -126,6 +178,55 @@
         "basis-reduction",
         "cryptanalysis"
       ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add gix-diff",
+      "core_path": "gix-diff/src/tree_with_rewrites/function.rs",
+      "core_symbol": "diff",
+      "domain": "version_control",
+      "entry": {
+        "header": "gix_diff::tree_with_rewrites",
+        "symbol": "diff"
+      },
+      "id": "gitoxide",
+      "iface": [
+        "rust_crate",
+        "cli_pipe"
+      ],
+      "io_contract": "(TreeRefIter, TreeRefIter, Options) -> ChangeRef[]",
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "gitoxide",
+      "repo_url": "https://github.com/GitoxideLabs/gitoxide",
+      "role": "codemap.stage2_churn, secondary_rust_alt",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "O(|T_lhs|+|T_rhs|) T + rewrite detection",
+        "in": "lhs:TreeRefIter, rhs:TreeRefIter, objects:FindObjectOrHeader, options:Options",
+        "op": "Tree_lhs x Tree_rhs -> Change[]{add|delete|modify|rename|copy}",
+        "out": "callback(ChangeRef) -> Action; Result<Option<rewrites::Outcome>>",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "git",
+        "diff",
+        "tree-diff",
+        "churn",
+        "rename"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "v0.62.0",
       "visibility": "public"
     },
     {
@@ -254,6 +355,106 @@
       "visibility": "public"
     },
     {
+      "build_or_install": "pip install kneed",
+      "core_path": "kneed/knee_locator.py",
+      "core_symbol": "KneeLocator",
+      "domain": "optimization",
+      "entry": {
+        "header": "kneed",
+        "symbol": "KneeLocator"
+      },
+      "id": "kneed",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(f64[n], f64[n]) -> f64|None",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "BSD-3-Clause",
+      "license_checked_at": "2026-12-29",
+      "name": "kneed",
+      "repo_url": "https://github.com/arvkevi/kneed",
+      "role": "codemap.stage4_pareto",
+      "source_tier": "tier3_specialized",
+      "spec": {
+        "cost": "O(n) T; O(n) S",
+        "in": "x:f64[n], y:f64[n], S:f64=1.0, curve:concave|convex, direction:increasing|decreasing",
+        "op": "(x_i,y_i) -> argmax_i |y_norm(i)-x_norm(i)| (Kneedle); knee | elbow | None",
+        "out": "knee:f64|None, knee_y:f64|None",
+        "props": [
+          "approx",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage4",
+        "pareto",
+        "knee",
+        "kneedle",
+        "elbow",
+        "optimization"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "v0.9.0",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install lizard",
+      "core_path": "lizard_core/analysis.py",
+      "core_symbol": "analyze",
+      "domain": "code_analysis",
+      "entry": {
+        "header": "lizard_core.analysis",
+        "symbol": "analyze"
+      },
+      "id": "lizard",
+      "iface": [
+        "python_pkg",
+        "cli_pipe"
+      ],
+      "io_contract": "str[] -> Iterator<FileInformation>",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "lizard",
+      "repo_url": "https://github.com/terryyin/lizard",
+      "role": "codemap.stage2_complexity",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(n) T (typical)",
+        "in": "paths:str[], exclude_pattern?:str[], threads:int, exts?, lans?, use_gitignore:bool",
+        "op": "source files -> {fn -> (CC=E-N+2P, NLOC, token_count, params)}",
+        "out": "Iterator<FileInformation{function_list[], nloc, token_count}>",
+        "props": [
+          "lib",
+          "cli",
+          "parallel"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "complexity",
+        "cyclomatic-complexity",
+        "nloc",
+        "metrics",
+        "static-analysis"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "1.26.2",
+      "visibility": "public"
+    },
+    {
       "build_or_install": "make (see BUILDING.md); C90, no libc required",
       "domain": "cryptography",
       "entry": {
@@ -302,6 +503,55 @@
       "visibility": "public"
     },
     {
+      "build_or_install": "pip install networkx",
+      "core_path": "networkx/algorithms/link_analysis/pagerank_alg.py",
+      "core_symbol": "pagerank",
+      "domain": "graphs",
+      "entry": {
+        "header": "networkx",
+        "symbol": "pagerank"
+      },
+      "id": "networkx",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(Graph|DiGraph, alpha:f64) -> {node -> f64}",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "BSD-3-Clause",
+      "license_checked_at": "2026-12-29",
+      "name": "NetworkX",
+      "repo_url": "https://github.com/networkx/networkx",
+      "role": "codemap.stage2_centrality",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "PageRank O(k*(|V|+|E|)) T; O(|V|+|E|) S",
+        "in": "G:Graph|DiGraph, alpha:f64=0.85, weight:str, personalization?, tol:f64, max_iter:int",
+        "op": "x <- alpha*A^T*x + (1-alpha)*p; G -> {shortest paths, centrality, components, communities}",
+        "out": "scores:{node -> f64} | paths | components",
+        "props": [
+          "approx",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "graph",
+        "pagerank",
+        "centrality",
+        "network",
+        "shortest-path"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "networkx-3.7",
+      "visibility": "public"
+    },
+    {
       "build_or_install": "./configure && make && make install (deps: GMP; optional gf2x, GMP)",
       "domain": "mathematics",
       "entry": {
@@ -340,6 +590,55 @@
         "lll",
         "linear-algebra"
       ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install paretoset",
+      "core_path": "paretoset/user_interface.py",
+      "core_symbol": "paretoset, paretorank",
+      "domain": "optimization",
+      "entry": {
+        "header": "paretoset",
+        "symbol": "paretoset"
+      },
+      "id": "paretoset",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(ndarray[n,m]|DataFrame) -> bool[n]|int[n]",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "paretoset",
+      "repo_url": "https://github.com/tommyod/paretoset",
+      "role": "codemap.stage4_pareto",
+      "source_tier": "tier3_specialized",
+      "spec": {
+        "cost": "O(m*n^2) T (pairwise); O(n) S (mask)",
+        "in": "costs:ndarray[n,m]|DataFrame, sense:min|max|diff[m], distinct:bool, use_numba:bool",
+        "op": "F:R^(n x m) x sense[m] -> mask[n]{non-dominated} | rank[n]",
+        "out": "mask:bool[n] | rank:int[n]",
+        "props": [
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage4",
+        "pareto",
+        "numpy",
+        "multi-objective",
+        "vectorized",
+        "ranking"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "6f28030",
       "visibility": "public"
     },
     {
@@ -388,6 +687,152 @@
       "visibility": "private"
     },
     {
+      "build_or_install": "pip install tree-sitter",
+      "core_path": "tree_sitter/__init__.pyi",
+      "core_symbol": "Parser, Query",
+      "domain": "code_analysis",
+      "entry": {
+        "header": "tree_sitter",
+        "symbol": "Parser"
+      },
+      "id": "py-tree-sitter",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(bytes, Language, S-expr?) -> (Tree, Node[])",
+      "kind": "external_library",
+      "languages": [
+        "Python",
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "py-tree-sitter",
+      "repo_url": "https://github.com/tree-sitter/py-tree-sitter",
+      "role": "codemap.stage1_ast",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "O(n) T (typical); incremental O(delta) T (typical)",
+        "in": "source:bytes, language:Language, old_tree?:Tree, query:S-expr",
+        "op": "source:bytes x Language -> AST; AST x S-expr Query -> captures[]",
+        "out": "Tree, Node[], captures:{name -> Node[]}",
+        "props": [
+          "det",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage1",
+        "tree-sitter",
+        "ast",
+        "parser",
+        "s-expression",
+        "incremental"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "v0.27.0",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install PyDriller",
+      "core_path": "pydriller/repository.py",
+      "core_symbol": "Repository.traverse_commits",
+      "domain": "version_control",
+      "entry": {
+        "header": "pydriller",
+        "symbol": "Repository.traverse_commits"
+      },
+      "id": "pydriller",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "Repository -> Generator<Commit>",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "PyDriller",
+      "repo_url": "https://github.com/ishepard/pydriller",
+      "role": "codemap.stage2_churn",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(|commits| * diff_cost) T",
+        "in": "path_to_repo:str|URL, since?, to?, filepath?, branches?",
+        "op": "git repo x filters -> Commit[]{ModifiedFile[]{path, added_lines, deleted_lines, diff}}",
+        "out": "Generator<Commit>",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "git",
+        "history",
+        "churn",
+        "commits",
+        "mining"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "2.12",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install pymoo",
+      "core_path": "pymoo/util/nds/non_dominated_sorting.py",
+      "core_symbol": "NonDominatedSorting",
+      "domain": "optimization",
+      "entry": {
+        "header": "pymoo.util.nds.non_dominated_sorting",
+        "symbol": "NonDominatedSorting"
+      },
+      "id": "pymoo",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "f64[n][m] -> int[][]",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "pymoo",
+      "repo_url": "https://github.com/the-dual-space/pymoo",
+      "role": "codemap.stage4_pareto",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "fast non-dominated sort O(m*n^2) T; O(n^2) S",
+        "in": "F:f64[n][m], epsilon?, method:str, dominator?",
+        "op": "F:R^(n x m) -> [P1, P2, ...]; Pi = {x | !exists y in remaining: y dominates x}",
+        "out": "fronts:int[][] | ranks:int[n]",
+        "props": [
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage4",
+        "pareto",
+        "multi-objective",
+        "non-dominated-sorting",
+        "optimization"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "0.6.2.1",
+      "visibility": "public"
+    },
+    {
       "build_or_install": "cargo install ripgrep | apt install ripgrep",
       "domain": "systems_tooling",
       "entry": {
@@ -425,6 +870,212 @@
         "text",
         "cli"
       ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install rustworkx",
+      "core_path": "src/link_analysis.rs",
+      "core_symbol": "pagerank",
+      "domain": "graphs",
+      "entry": {
+        "header": "rustworkx",
+        "symbol": "pagerank"
+      },
+      "id": "rustworkx",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(PyDiGraph, alpha:f64) -> {node_index -> f64}",
+      "kind": "external_library",
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "rustworkx",
+      "repo_url": "https://github.com/Qiskit/rustworkx",
+      "role": "codemap.stage2_centrality",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(k*(|V|+|E|)) T; O(|V|) S",
+        "in": "G:PyDiGraph, alpha:f64=0.85, weight_fn?, personalization?, tol:f64, max_iter:int",
+        "op": "r <- (1-alpha)*p + alpha*M^T r; G -> {PageRank, centrality}",
+        "out": "scores:{node_index -> f64}",
+        "props": [
+          "approx",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "graph",
+        "pagerank",
+        "centrality",
+        "ranking"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "0.18.1",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add sem-core",
+      "core_path": "crates/sem-core/src/parser/graph.rs",
+      "core_symbol": "EntityGraph::build, compute_history_analytics",
+      "domain": "code_analysis",
+      "entry": {
+        "header": "sem_core",
+        "symbol": "EntityGraph::build"
+      },
+      "id": "sem-core",
+      "iface": [
+        "rust_crate"
+      ],
+      "io_contract": "(Path, String[], ParserRegistry) -> (EntityGraph, SemanticEntity[]); GitBridge -> HistoryAnalytics",
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "sem-core",
+      "refs": [
+        "https://github.com/Ataraxy-Labs/sem/blob/099315b0edbf26d9214cf15f1d2fb88946d8a1d1/crates/sem-core/src/parser/hotspot.rs#L100"
+      ],
+      "repo_url": "https://github.com/Ataraxy-Labs/sem",
+      "role": "codemap.stage1_ast, codemap.stage2_churn, secondary_rust_alt",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(n + |V| + |E|) T (typical); history O(max_commits * n) T",
+        "in": "root:Path, file_paths:String[], registry:ParserRegistry | GitBridge, max_commits:usize",
+        "op": "files[multi-language] -> EntityGraph=(entities, refs); git history -> entity hotspots + co-change pairs",
+        "out": "(EntityGraph, SemanticEntity[]) | HistoryAnalytics",
+        "props": [
+          "det",
+          "lib",
+          "parallel"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage1",
+        "stage2",
+        "tree-sitter",
+        "dependency-graph",
+        "entities",
+        "git",
+        "churn",
+        "hotspot",
+        "co-change"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "099315b",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install tiktoken",
+      "core_path": "tiktoken/registry.py",
+      "core_symbol": "get_encoding",
+      "domain": "tokenization",
+      "entry": {
+        "header": "tiktoken",
+        "symbol": "get_encoding"
+      },
+      "id": "tiktoken",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "str -> Encoding; str -> int[]",
+      "kind": "external_library",
+      "languages": [
+        "Python",
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "tiktoken",
+      "repo_url": "https://github.com/openai/tiktoken",
+      "role": "codemap.stage3_tokenizer",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "O(n log n) T (typical merge); O(n) S",
+        "in": "encoding_name:str; text:str | tokens:int[]",
+        "op": "text <-> token_ids:int[] (BPE); L = |encode(text)|",
+        "out": "Encoding; token_ids:int[]; L:int",
+        "props": [
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage3",
+        "tokenizer",
+        "bpe",
+        "token-count",
+        "budget",
+        "tiktoken"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "0.14.0",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add tiktoken-rs",
+      "core_path": "tiktoken-rs/src/tiktoken_ext/openai_public.rs",
+      "core_symbol": "cl100k_base, o200k_base",
+      "domain": "tokenization",
+      "entry": {
+        "header": "tiktoken_rs",
+        "symbol": "cl100k_base"
+      },
+      "id": "tiktoken-rs",
+      "iface": [
+        "rust_crate"
+      ],
+      "io_contract": "() -> Result<CoreBPE>; &str -> Vec<u32>",
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "tiktoken-rs",
+      "repo_url": "https://github.com/zurawiki/tiktoken-rs",
+      "role": "codemap.stage3_tokenizer, secondary_rust_alt",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(n log n) T (typical merge); O(n) S",
+        "in": "text:&str | tokens:&[u32]",
+        "op": "{cl100k_base|o200k_base} -> CoreBPE; text <-> token_ids:u32[]; L = |encode(text)|",
+        "out": "Result<CoreBPE>; Vec<u32>; L:usize",
+        "props": [
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage3",
+        "tokenizer",
+        "bpe",
+        "token-count",
+        "budget",
+        "tiktoken"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "v0.12.1",
       "visibility": "public"
     },
     {
@@ -558,5 +1209,5 @@
     }
   ],
   "schema_version": "1",
-  "source_digest": "f0866e5863fd6ee041c4c1b738984c7c664b15d24dda0d3b9fcb11abc538f838"
+  "source_digest": "18d75158289ce20376eeffa4c5bcce9059521ecfcec34696a65d6736c21bcf70"
 }
