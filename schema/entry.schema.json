@@ -211,9 +211,12 @@
     },
     "status": {
       "type": "string",
+      "description": "Dictionary API-drift status: does the pinned upstream API/license/symbol still match the recorded source? Strictly separate from Archimedes workflow run health.",
       "enum": [
         "candidate",
         "verified",
+        "degraded",
+        "quarantined",
         "rejected"
       ]
     },

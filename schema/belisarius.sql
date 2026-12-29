@@ -26,7 +26,9 @@ CREATE TABLE entries (
   core_path        TEXT CHECK (core_path IS NULL OR length(core_path) > 0),
   core_symbol      TEXT CHECK (core_symbol IS NULL OR length(core_symbol) > 0),
   source_tier      TEXT CHECK (source_tier IS NULL OR source_tier IN ('tier1_canonical','tier2_ecosystem','tier3_specialized')),
-  status           TEXT CHECK (status IS NULL OR status IN ('candidate','verified','rejected')),
+  -- status: dictionary API-drift status (pinned upstream API/license/symbol still matches source?).
+  -- Strictly separate from Archimedes workflow run health.
+  status           TEXT CHECK (status IS NULL OR status IN ('candidate','verified','degraded','quarantined','rejected')),
   version_pin      TEXT CHECK (version_pin IS NULL OR length(version_pin) > 0),
   license_checked_at TEXT CHECK (license_checked_at IS NULL OR license_checked_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
   role             TEXT CHECK (role IS NULL OR length(role) > 0),

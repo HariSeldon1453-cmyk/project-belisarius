@@ -24,7 +24,9 @@ REQUIRED = [
 ]
 OPTIONAL = ["symbols", "refs", "core_path", "core_symbol", "source_tier",
             "status", "version_pin", "license_checked_at", "role", "io_contract", "verified_by"]
-STATUSES = ["candidate", "verified", "rejected"]
+# Dictionary API-drift status: does the pinned upstream API/license/symbol still match source?
+# Strictly separate from Archimedes workflow run health.
+STATUSES = ["candidate", "verified", "degraded", "quarantined", "rejected"]
 VERIFIED_BY = ["direct_read", "agent_relay"]
 SOURCE_TIERS = ["tier1_canonical", "tier2_ecosystem", "tier3_specialized"]
 FORBIDDEN_KEYS = {"summary", "description", "desc", "prose", "overview", "notes", "about"}

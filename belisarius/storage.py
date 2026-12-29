@@ -13,6 +13,12 @@ from pathlib import Path
 
 SCHEMA_VERSION = "1"
 
+# Dictionary API-drift status stored in entries.status:
+# candidate | verified | degraded | quarantined | rejected.
+# This is whether the pinned upstream API/license/symbol still matches source,
+# and is strictly separate from Archimedes workflow run health.
+DICTIONARY_STATUSES = ("candidate", "verified", "degraded", "quarantined", "rejected")
+
 
 class StorageError(Exception):
     pass

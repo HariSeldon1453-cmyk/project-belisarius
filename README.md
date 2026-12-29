@@ -20,7 +20,8 @@ entry   := {id, name, kind, domain, languages[], iface[], license, visibility,
             spec, entry, build_or_install, tags[], last_verified, repo_url,
             symbols[]?, refs[]?, core_path?, core_symbol?, source_tier?,
             status?, version_pin?, license_checked_at?, role?, io_contract?, verified_by?}
-status  := candidate | verified | rejected
+status  := candidate | verified | degraded | quarantined | rejected
+           # dictionary API-drift status; separate from Archimedes run health
 verified_by := direct_read | agent_relay
 source_tier := tier1_canonical | tier2_ecosystem | tier3_specialized
 kind    := external_library | external_tool | dataset_vectors
@@ -60,6 +61,8 @@ belisarius get <id> [--json]
 belisarius stats [--json]
 belisarius add <entry.json>
 belisarius check [--verify-urls] [--json]
+belisarius status-transition --status S --check pass|fail [--consecutive-failures N] [--direct-read] [--human-override --to S] [--json]
+belisarius audit-status ...   (alias of status-transition; does not rewrite entries)
 belisarius sql "<SELECT|WITH ...>" [--json]      (mode=ro + PRAGMA query_only; mutations rejected)
 ```
 

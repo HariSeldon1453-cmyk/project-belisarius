@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import validator
 from .search import SearchEngine
+from .lifecycle import LifecycleError, next_status
 from .storage import ReadOnlyViolation, SQLiteStorage, StorageError, digest_sources
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -222,6 +223,49 @@ def cmd_sql(args, p: Paths) -> int:
     return 0
 
 
+
+def cmd_status_transition(args, p: Paths) -> int:
+    """Compute the next dictionary API-drift status. Does not rewrite entries."""
+    current = args.status
+    if args.id:
+        records, errs = collect_valid(p)
+        if errs:
+            for e in errs:
+                print(f"error: {e}", file=sys.stderr)
+            return 1
+        found = None
+        for _, e in records:
+            if e["id"] == args.id:
+                found = e
+                break
+        if found is None:
+            print(f"error: id not found: {args.id}", file=sys.stderr)
+            return 1
+        current = found.get("status")
+    try:
+        result = next_status(
+            current,
+            args.check,
+            consecutive_failures=args.consecutive_failures,
+            direct_read=args.direct_read,
+            human_override=args.human_override,
+            human_status=args.to,
+        )
+    except LifecycleError as ex:
+        print(f"error: {ex}", file=sys.stderr)
+        return 1
+    result["id"] = args.id
+    result["dictionary_status_meaning"] = (
+        "dictionary API-drift status; separate from Archimedes workflow run health"
+    )
+    _emit(
+        result,
+        args.json,
+        f"status-transition: {result['from']} -> {result['to']} ({result['reason']})",
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--json", action="store_true", help="machine-readable JSON output")
@@ -250,6 +294,20 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("add", parents=[common]); sp.add_argument("path"); sp.set_defaults(fn=cmd_add)
     sp = sub.add_parser("check", parents=[common]); sp.add_argument("--verify-urls", action="store_true"); sp.set_defaults(fn=cmd_check)
     sp = sub.add_parser("sql", parents=[common]); sp.add_argument("statement"); sp.set_defaults(fn=cmd_sql)
+
+    def add_transition(name, help_text):
+        sp = sub.add_parser(name, parents=[common], help=help_text)
+        sp.add_argument("--id", help="read current dictionary status from this entry id")
+        sp.add_argument("--status", choices=validator.STATUSES, help="current dictionary status if --id is omitted")
+        sp.add_argument("--check", choices=["pass", "fail"], required=True)
+        sp.add_argument("--consecutive-failures", type=int, default=None)
+        sp.add_argument("--direct-read", action="store_true")
+        sp.add_argument("--human-override", action="store_true")
+        sp.add_argument("--to", choices=validator.STATUSES, default=None)
+        sp.set_defaults(fn=cmd_status_transition)
+
+    add_transition("status-transition", "compute next dictionary API-drift status (no entry rewrite)")
+    add_transition("audit-status", "alias of status-transition")
     return ap
 
 
