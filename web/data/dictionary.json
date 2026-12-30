@@ -1,0 +1,1213 @@
+{
+  "count": 26,
+  "entries": [
+    {
+      "build_or_install": "cargo add ark-ff ark-ec ark-poly",
+      "domain": "cryptography",
+      "entry": {
+        "header": "ark-ff / ark-ec / ark-poly (crates)",
+        "symbol": "Field"
+      },
+      "id": "arkworks-algebra",
+      "iface": [
+        "rust_crate"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "name": "arkworks-algebra",
+      "repo_url": "https://github.com/arkworks-rs/algebra",
+      "spec": {
+        "cost": "field mul O(k^2) T; FFT O(n log n) T",
+        "in": "a,b in F | P in G1, Q in G2 | f:F[X]",
+        "op": "F_p, F_{p^k}, E(F_q), pairing e: G1 x G2 -> GT, FFT/NTT over F",
+        "out": "a op b | e(P,Q) | FFT(f)",
+        "props": [
+          "lib",
+          "no_std",
+          "parallel",
+          "exact"
+        ]
+      },
+      "tags": [
+        "finite-field",
+        "elliptic-curve",
+        "pairing",
+        "fft",
+        "zk",
+        "snark"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install ast-grep-py | cargo add ast-grep-core",
+      "core_path": "crates/core/src/node.rs",
+      "core_symbol": "Node::find_all",
+      "domain": "code_analysis",
+      "entry": {
+        "header": "ast_grep_core",
+        "symbol": "Node::find_all"
+      },
+      "id": "ast-grep",
+      "iface": [
+        "rust_crate",
+        "python_pkg",
+        "cli_pipe"
+      ],
+      "io_contract": "(AST, Matcher) -> Iterator<NodeMatch>",
+      "kind": "external_library",
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "ast-grep",
+      "repo_url": "https://github.com/ast-grep/ast-grep",
+      "role": "codemap.stage1_ast",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "O(|AST| * |pattern|) T (typical)",
+        "in": "source:str, language, pattern:str|Matcher",
+        "op": "AST x structural pattern -> NodeMatch[]; NodeMatch x rewrite -> source'",
+        "out": "Iterator<NodeMatch>, metavariables:{name -> Node}",
+        "props": [
+          "lib",
+          "cli"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage1",
+        "ast",
+        "ast-grep-py",
+        "pattern-matching",
+        "tree-sitter",
+        "refactoring"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "0.51.4",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install libflint-dev | ./bootstrap.sh && ./configure && make && make install (deps: GMP, MPFR)",
+      "domain": "mathematics",
+      "entry": {
+        "header": "flint/flint.h",
+        "symbol": "nmod_poly_mul"
+      },
+      "id": "flint",
+      "iface": [
+        "c_abi"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "LGPL-3.0-or-later",
+      "name": "FLINT",
+      "repo_url": "https://github.com/flintlib/flint",
+      "spec": {
+        "cost": "poly-mul O(n log n) T (FFT/NTT)",
+        "in": "f,g in R[X] | A in R^(m x n) | n:Z",
+        "op": "(Z, Q, Z/nZ, F_q)[X], matrices, NTT, LLL/HNF/SNF; Arb: ball arithmetic over R/C",
+        "out": "f op g | det/rank/HNF | factor(n)",
+        "props": [
+          "!ct",
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "tags": [
+        "number-theory",
+        "polynomial",
+        "finite-field",
+        "matrix",
+        "ntt",
+        "lll",
+        "arb",
+        "lattice"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install libfplll-dev fplll-tools | ./configure && make && make install (deps: GMP, MPFR)",
+      "domain": "mathematics",
+      "entry": {
+        "header": "fplll.h",
+        "symbol": "lll_reduction"
+      },
+      "id": "fplll",
+      "iface": [
+        "cpp_lib",
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C++"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "LGPL-2.1-or-later",
+      "name": "fplll",
+      "repo_url": "https://github.com/fplll/fplll",
+      "spec": {
+        "cost": "LLL poly T; BKZ-beta 2^O(beta) T",
+        "in": "B:Z[m][n], delta:f64, eta:f64 | beta:int",
+        "op": "B in Z^(m x n) -> B' (LLL | BKZ-beta | HKZ | SVP enumeration)",
+        "out": "B':Z[m][n] | v_short:Z[n]",
+        "props": [
+          "!ct",
+          "det",
+          "approx",
+          "lib",
+          "cli"
+        ]
+      },
+      "tags": [
+        "lattice",
+        "lll",
+        "bkz",
+        "svp",
+        "basis-reduction",
+        "cryptanalysis"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add gix-diff",
+      "core_path": "gix-diff/src/tree_with_rewrites/function.rs",
+      "core_symbol": "diff",
+      "domain": "version_control",
+      "entry": {
+        "header": "gix_diff::tree_with_rewrites",
+        "symbol": "diff"
+      },
+      "id": "gitoxide",
+      "iface": [
+        "rust_crate",
+        "cli_pipe"
+      ],
+      "io_contract": "(TreeRefIter, TreeRefIter, Options) -> ChangeRef[]",
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "gitoxide",
+      "repo_url": "https://github.com/GitoxideLabs/gitoxide",
+      "role": "codemap.stage2_churn, secondary_rust_alt",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "O(|T_lhs|+|T_rhs|) T + rewrite detection",
+        "in": "lhs:TreeRefIter, rhs:TreeRefIter, objects:FindObjectOrHeader, options:Options",
+        "op": "Tree_lhs x Tree_rhs -> Change[]{add|delete|modify|rename|copy}",
+        "out": "callback(ChangeRef) -> Action; Result<Option<rewrites::Outcome>>",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "git",
+        "diff",
+        "tree-diff",
+        "churn",
+        "rename"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "v0.62.0",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cmake -S . -B build && cmake --build build | pip install highspy",
+      "domain": "optimization",
+      "entry": {
+        "header": "Highs.h",
+        "symbol": "Highs::run"
+      },
+      "id": "highs",
+      "iface": [
+        "cpp_lib",
+        "c_abi",
+        "python_pkg",
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C++",
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "name": "HiGHS",
+      "repo_url": "https://github.com/ERGO-Code/HiGHS",
+      "spec": {
+        "cost": "LP: simplex/IPM poly T (avg); MIP: exp T (B&B)",
+        "in": "c:f64[n], A:sparse, l,u:f64[m], bounds:f64[n], integrality",
+        "op": "min c^T x s.t. l<=Ax<=u, x_I in Z (LP|MIP|QP)",
+        "out": "status, x*:f64[n], obj:f64, duals",
+        "props": [
+          "det",
+          "approx",
+          "lib",
+          "cli",
+          "parallel"
+        ]
+      },
+      "tags": [
+        "lp",
+        "mip",
+        "qp",
+        "linear-programming",
+        "mixed-integer",
+        "simplex",
+        "solver",
+        "optimization"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo install hyperfine | apt install hyperfine",
+      "domain": "systems_tooling",
+      "entry": {
+        "binary": "hyperfine",
+        "cmd": "hyperfine --warmup 3 './bench_a' './bench_b'"
+      },
+      "id": "hyperfine",
+      "iface": [
+        "cli_pipe"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "name": "hyperfine",
+      "repo_url": "https://github.com/sharkdp/hyperfine",
+      "spec": {
+        "cost": "O(runs * t_cmd) T",
+        "in": "cmd[1..k]:string, --warmup N, --runs N, --export-json path",
+        "op": "cmd[1..k] -> {mean, stddev, min, max, rel}",
+        "out": "table | json:{results[{command, mean, stddev, min, max, times[]}]}",
+        "props": [
+          "cli",
+          "rand"
+        ]
+      },
+      "tags": [
+        "benchmark",
+        "timing",
+        "cli",
+        "performance",
+        "comparison"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install libigraph-dev | cmake -S . -B build && cmake --build build",
+      "domain": "graphs",
+      "entry": {
+        "header": "igraph/igraph.h",
+        "symbol": "igraph_distances_dijkstra"
+      },
+      "id": "igraph",
+      "iface": [
+        "c_abi"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "GPL-2.0-or-later",
+      "name": "igraph",
+      "repo_url": "https://github.com/igraph/igraph",
+      "spec": {
+        "cost": "BFS/DFS O(|V|+|E|) T; Dijkstra O((|V|+|E|) log |V|) T",
+        "in": "G:igraph_t, s,t in V, weights:f64[|E|]",
+        "op": "G=(V,E) -> {shortest paths, max flow, centrality, communities, isomorphism, layouts}",
+        "out": "paths | flow:f64 | scores:f64[|V|] | membership:int[|V|]",
+        "props": [
+          "det",
+          "lib"
+        ]
+      },
+      "tags": [
+        "graph",
+        "shortest-path",
+        "max-flow",
+        "centrality",
+        "community",
+        "network"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install kneed",
+      "core_path": "kneed/knee_locator.py",
+      "core_symbol": "KneeLocator",
+      "domain": "optimization",
+      "entry": {
+        "header": "kneed",
+        "symbol": "KneeLocator"
+      },
+      "id": "kneed",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(f64[n], f64[n]) -> f64|None",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "BSD-3-Clause",
+      "license_checked_at": "2026-12-29",
+      "name": "kneed",
+      "repo_url": "https://github.com/arvkevi/kneed",
+      "role": "codemap.stage4_pareto",
+      "source_tier": "tier3_specialized",
+      "spec": {
+        "cost": "O(n) T; O(n) S",
+        "in": "x:f64[n], y:f64[n], S:f64=1.0, curve:concave|convex, direction:increasing|decreasing",
+        "op": "(x_i,y_i) -> argmax_i |y_norm(i)-x_norm(i)| (Kneedle); knee | elbow | None",
+        "out": "knee:f64|None, knee_y:f64|None",
+        "props": [
+          "approx",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage4",
+        "pareto",
+        "knee",
+        "kneedle",
+        "elbow",
+        "optimization"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "v0.9.0",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install lizard",
+      "core_path": "lizard_core/analysis.py",
+      "core_symbol": "analyze",
+      "domain": "code_analysis",
+      "entry": {
+        "header": "lizard_core.analysis",
+        "symbol": "analyze"
+      },
+      "id": "lizard",
+      "iface": [
+        "python_pkg",
+        "cli_pipe"
+      ],
+      "io_contract": "str[] -> Iterator<FileInformation>",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "lizard",
+      "repo_url": "https://github.com/terryyin/lizard",
+      "role": "codemap.stage2_complexity",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(n) T (typical)",
+        "in": "paths:str[], exclude_pattern?:str[], threads:int, exts?, lans?, use_gitignore:bool",
+        "op": "source files -> {fn -> (CC=E-N+2P, NLOC, token_count, params)}",
+        "out": "Iterator<FileInformation{function_list[], nloc, token_count}>",
+        "props": [
+          "lib",
+          "cli",
+          "parallel"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "complexity",
+        "cyclomatic-complexity",
+        "nloc",
+        "metrics",
+        "static-analysis"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "1.26.2",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "make (see BUILDING.md); C90, no libc required",
+      "domain": "cryptography",
+      "entry": {
+        "header": "mldsa_native.h",
+        "symbol": "crypto_sign_signature"
+      },
+      "id": "mldsa-native",
+      "iface": [
+        "c_abi"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C",
+        "Assembly"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0 OR ISC OR MIT",
+      "name": "mldsa-native",
+      "refs": [
+        "FIPS 204"
+      ],
+      "repo_url": "https://github.com/pq-code-package/mldsa-native",
+      "spec": {
+        "cost": "O(k l n log n) T (NTT n=256)",
+        "in": "seed:u8[32] | sk, M:bytes, ctx:u8[<=255] | pk, M, sig",
+        "op": "(pk, sk) <- KeyGen(); sig <- Sign(sk, M, ctx); {0,1} <- Verify(pk, M, sig, ctx) [ML-DSA-44/65/87]",
+        "out": "pk:bytes, sk:bytes | sig:bytes | bool",
+        "props": [
+          "ct",
+          "det",
+          "lib",
+          "no_std",
+          "simd",
+          "vectors"
+        ]
+      },
+      "tags": [
+        "ml-dsa",
+        "dilithium",
+        "fips204",
+        "post-quantum",
+        "lattice",
+        "signature",
+        "ntt"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install networkx",
+      "core_path": "networkx/algorithms/link_analysis/pagerank_alg.py",
+      "core_symbol": "pagerank",
+      "domain": "graphs",
+      "entry": {
+        "header": "networkx",
+        "symbol": "pagerank"
+      },
+      "id": "networkx",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(Graph|DiGraph, alpha:f64) -> {node -> f64}",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "BSD-3-Clause",
+      "license_checked_at": "2026-12-29",
+      "name": "NetworkX",
+      "repo_url": "https://github.com/networkx/networkx",
+      "role": "codemap.stage2_centrality",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "PageRank O(k*(|V|+|E|)) T; O(|V|+|E|) S",
+        "in": "G:Graph|DiGraph, alpha:f64=0.85, weight:str, personalization?, tol:f64, max_iter:int",
+        "op": "x <- alpha*A^T*x + (1-alpha)*p; G -> {shortest paths, centrality, components, communities}",
+        "out": "scores:{node -> f64} | paths | components",
+        "props": [
+          "approx",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "graph",
+        "pagerank",
+        "centrality",
+        "network",
+        "shortest-path"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "networkx-3.7",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "./configure && make && make install (deps: GMP; optional gf2x, GMP)",
+      "domain": "mathematics",
+      "entry": {
+        "header": "NTL/LLL.h",
+        "symbol": "LLL"
+      },
+      "id": "ntl",
+      "iface": [
+        "cpp_lib"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C++"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "LGPL-2.1-or-later",
+      "name": "NTL",
+      "repo_url": "https://github.com/libntl/ntl",
+      "spec": {
+        "cost": "ZZ mul O(n log n) T; poly mul FFT",
+        "in": "a,b:ZZ | f,g in R[X] | B in Z^(m x n)",
+        "op": "ZZ, ZZ_p, GF(p^k), R[X], R^(m x n), LLL/BKZ lattice reduction",
+        "out": "a op b | gcd/factor/resultant | B'",
+        "props": [
+          "!ct",
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "tags": [
+        "number-theory",
+        "polynomial",
+        "finite-field",
+        "lattice",
+        "lll",
+        "linear-algebra"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install paretoset",
+      "core_path": "paretoset/user_interface.py",
+      "core_symbol": "paretoset, paretorank",
+      "domain": "optimization",
+      "entry": {
+        "header": "paretoset",
+        "symbol": "paretoset"
+      },
+      "id": "paretoset",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(ndarray[n,m]|DataFrame) -> bool[n]|int[n]",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "paretoset",
+      "repo_url": "https://github.com/tommyod/paretoset",
+      "role": "codemap.stage4_pareto",
+      "source_tier": "tier3_specialized",
+      "spec": {
+        "cost": "O(m*n^2) T (pairwise); O(n) S (mask)",
+        "in": "costs:ndarray[n,m]|DataFrame, sense:min|max|diff[m], distinct:bool, use_numba:bool",
+        "op": "F:R^(n x m) x sense[m] -> mask[n]{non-dominated} | rank[n]",
+        "out": "mask:bool[n] | rank:int[n]",
+        "props": [
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage4",
+        "pareto",
+        "numpy",
+        "multi-objective",
+        "vectorized",
+        "ranking"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "6f28030",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo test --release --offline",
+      "domain": "cryptography",
+      "entry": {
+        "header": "crate threshold-mldsa-mithril",
+        "symbol": "threshold_sign"
+      },
+      "id": "project-olympus",
+      "iface": [
+        "rust_crate"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "name": "Project Olympus",
+      "refs": [
+        "FIPS 204"
+      ],
+      "repo_url": "https://github.com/HariSeldon1453-cmyk/project-olympus",
+      "spec": {
+        "cost": "O(k l n log n) T per party (NTT n=256, q=8380417)",
+        "in": "seed | shares:{sk_i}, quorum:Q, M:bytes | pk, M, sig",
+        "op": "ML-DSA (FIPS 204) + RSS threshold: (pk, {sk_i}) <- TKeyGen(t,n); sig <- TSign(Q, M), |Q|>=t; Verify(pk, M, sig)",
+        "out": "pk, {sk_i} | sig:bytes | bool",
+        "props": [
+          "lib",
+          "no_std",
+          "vectors"
+        ]
+      },
+      "tags": [
+        "ml-dsa",
+        "threshold",
+        "rss",
+        "replicated-secret-sharing",
+        "post-quantum",
+        "lattice",
+        "fips204",
+        "ntt"
+      ],
+      "visibility": "private"
+    },
+    {
+      "build_or_install": "pip install tree-sitter",
+      "core_path": "tree_sitter/__init__.pyi",
+      "core_symbol": "Parser, Query",
+      "domain": "code_analysis",
+      "entry": {
+        "header": "tree_sitter",
+        "symbol": "Parser"
+      },
+      "id": "py-tree-sitter",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(bytes, Language, S-expr?) -> (Tree, Node[])",
+      "kind": "external_library",
+      "languages": [
+        "Python",
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "py-tree-sitter",
+      "repo_url": "https://github.com/tree-sitter/py-tree-sitter",
+      "role": "codemap.stage1_ast",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "O(n) T (typical); incremental O(delta) T (typical)",
+        "in": "source:bytes, language:Language, old_tree?:Tree, query:S-expr",
+        "op": "source:bytes x Language -> AST; AST x S-expr Query -> captures[]",
+        "out": "Tree, Node[], captures:{name -> Node[]}",
+        "props": [
+          "det",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage1",
+        "tree-sitter",
+        "ast",
+        "parser",
+        "s-expression",
+        "incremental"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "v0.27.0",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install PyDriller",
+      "core_path": "pydriller/repository.py",
+      "core_symbol": "Repository.traverse_commits",
+      "domain": "version_control",
+      "entry": {
+        "header": "pydriller",
+        "symbol": "Repository.traverse_commits"
+      },
+      "id": "pydriller",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "Repository -> Generator<Commit>",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "PyDriller",
+      "repo_url": "https://github.com/ishepard/pydriller",
+      "role": "codemap.stage2_churn",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(|commits| * diff_cost) T",
+        "in": "path_to_repo:str|URL, since?, to?, filepath?, branches?",
+        "op": "git repo x filters -> Commit[]{ModifiedFile[]{path, added_lines, deleted_lines, diff}}",
+        "out": "Generator<Commit>",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "git",
+        "history",
+        "churn",
+        "commits",
+        "mining"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "2.12",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install pymoo",
+      "core_path": "pymoo/util/nds/non_dominated_sorting.py",
+      "core_symbol": "NonDominatedSorting",
+      "domain": "optimization",
+      "entry": {
+        "header": "pymoo.util.nds.non_dominated_sorting",
+        "symbol": "NonDominatedSorting"
+      },
+      "id": "pymoo",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "f64[n][m] -> int[][]",
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "pymoo",
+      "repo_url": "https://github.com/the-dual-space/pymoo",
+      "role": "codemap.stage4_pareto",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "fast non-dominated sort O(m*n^2) T; O(n^2) S",
+        "in": "F:f64[n][m], epsilon?, method:str, dominator?",
+        "op": "F:R^(n x m) -> [P1, P2, ...]; Pi = {x | !exists y in remaining: y dominates x}",
+        "out": "fronts:int[][] | ranks:int[n]",
+        "props": [
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage4",
+        "pareto",
+        "multi-objective",
+        "non-dominated-sorting",
+        "optimization"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "0.6.2.1",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo install ripgrep | apt install ripgrep",
+      "domain": "systems_tooling",
+      "entry": {
+        "binary": "rg",
+        "cmd": "rg --json 'pattern' path/"
+      },
+      "id": "ripgrep",
+      "iface": [
+        "cli_pipe"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Unlicense",
+      "name": "ripgrep",
+      "repo_url": "https://github.com/BurntSushi/ripgrep",
+      "spec": {
+        "cost": "O(n) T (avg, finite automata)",
+        "in": "pattern:regex, path|stdin, flags (-i, -g glob, -t type, --json)",
+        "op": "regex x path -> matches (gitignore-aware, recursive)",
+        "out": "matches:stream | json:stream",
+        "props": [
+          "det",
+          "cli",
+          "simd",
+          "parallel"
+        ]
+      },
+      "tags": [
+        "search",
+        "regex",
+        "grep",
+        "text",
+        "cli"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install rustworkx",
+      "core_path": "src/link_analysis.rs",
+      "core_symbol": "pagerank",
+      "domain": "graphs",
+      "entry": {
+        "header": "rustworkx",
+        "symbol": "pagerank"
+      },
+      "id": "rustworkx",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "(PyDiGraph, alpha:f64) -> {node_index -> f64}",
+      "kind": "external_library",
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "rustworkx",
+      "repo_url": "https://github.com/Qiskit/rustworkx",
+      "role": "codemap.stage2_centrality",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(k*(|V|+|E|)) T; O(|V|) S",
+        "in": "G:PyDiGraph, alpha:f64=0.85, weight_fn?, personalization?, tol:f64, max_iter:int",
+        "op": "r <- (1-alpha)*p + alpha*M^T r; G -> {PageRank, centrality}",
+        "out": "scores:{node_index -> f64}",
+        "props": [
+          "approx",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage2",
+        "graph",
+        "pagerank",
+        "centrality",
+        "ranking"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "0.18.1",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add sem-core",
+      "core_path": "crates/sem-core/src/parser/graph.rs",
+      "core_symbol": "EntityGraph::build, compute_history_analytics",
+      "domain": "code_analysis",
+      "entry": {
+        "header": "sem_core",
+        "symbol": "EntityGraph::build"
+      },
+      "id": "sem-core",
+      "iface": [
+        "rust_crate"
+      ],
+      "io_contract": "(Path, String[], ParserRegistry) -> (EntityGraph, SemanticEntity[]); GitBridge -> HistoryAnalytics",
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT OR Apache-2.0",
+      "license_checked_at": "2026-12-29",
+      "name": "sem-core",
+      "refs": [
+        "https://github.com/Ataraxy-Labs/sem/blob/099315b0edbf26d9214cf15f1d2fb88946d8a1d1/crates/sem-core/src/parser/hotspot.rs#L100"
+      ],
+      "repo_url": "https://github.com/Ataraxy-Labs/sem",
+      "role": "codemap.stage1_ast, codemap.stage2_churn, secondary_rust_alt",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(n + |V| + |E|) T (typical); history O(max_commits * n) T",
+        "in": "root:Path, file_paths:String[], registry:ParserRegistry | GitBridge, max_commits:usize",
+        "op": "files[multi-language] -> EntityGraph=(entities, refs); git history -> entity hotspots + co-change pairs",
+        "out": "(EntityGraph, SemanticEntity[]) | HistoryAnalytics",
+        "props": [
+          "det",
+          "lib",
+          "parallel"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage1",
+        "stage2",
+        "tree-sitter",
+        "dependency-graph",
+        "entities",
+        "git",
+        "churn",
+        "hotspot",
+        "co-change"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "099315b",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install tiktoken",
+      "core_path": "tiktoken/registry.py",
+      "core_symbol": "get_encoding",
+      "domain": "tokenization",
+      "entry": {
+        "header": "tiktoken",
+        "symbol": "get_encoding"
+      },
+      "id": "tiktoken",
+      "iface": [
+        "python_pkg"
+      ],
+      "io_contract": "str -> Encoding; str -> int[]",
+      "kind": "external_library",
+      "languages": [
+        "Python",
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "tiktoken",
+      "repo_url": "https://github.com/openai/tiktoken",
+      "role": "codemap.stage3_tokenizer",
+      "source_tier": "tier1_canonical",
+      "spec": {
+        "cost": "O(n log n) T (typical merge); O(n) S",
+        "in": "encoding_name:str; text:str | tokens:int[]",
+        "op": "text <-> token_ids:int[] (BPE); L = |encode(text)|",
+        "out": "Encoding; token_ids:int[]; L:int",
+        "props": [
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage3",
+        "tokenizer",
+        "bpe",
+        "token-count",
+        "budget",
+        "tiktoken"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "0.14.0",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add tiktoken-rs",
+      "core_path": "tiktoken-rs/src/tiktoken_ext/openai_public.rs",
+      "core_symbol": "cl100k_base, o200k_base",
+      "domain": "tokenization",
+      "entry": {
+        "header": "tiktoken_rs",
+        "symbol": "cl100k_base"
+      },
+      "id": "tiktoken-rs",
+      "iface": [
+        "rust_crate"
+      ],
+      "io_contract": "() -> Result<CoreBPE>; &str -> Vec<u32>",
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "license_checked_at": "2026-12-29",
+      "name": "tiktoken-rs",
+      "repo_url": "https://github.com/zurawiki/tiktoken-rs",
+      "role": "codemap.stage3_tokenizer, secondary_rust_alt",
+      "source_tier": "tier2_ecosystem",
+      "spec": {
+        "cost": "O(n log n) T (typical merge); O(n) S",
+        "in": "text:&str | tokens:&[u32]",
+        "op": "{cl100k_base|o200k_base} -> CoreBPE; text <-> token_ids:u32[]; L = |encode(text)|",
+        "out": "Result<CoreBPE>; Vec<u32>; L:usize",
+        "props": [
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "candidate",
+      "tags": [
+        "code-map",
+        "stage3",
+        "tokenizer",
+        "bpe",
+        "token-count",
+        "budget",
+        "tiktoken"
+      ],
+      "verified_by": "direct_read",
+      "version_pin": "v0.12.1",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "git clone https://github.com/C2SP/wycheproof && cd wycheproof/testvectors_v1",
+      "domain": "cryptography",
+      "entry": {
+        "binary": "wycheproof",
+        "cmd": "testvectors_v1/mldsa_44_verify_test.json"
+      },
+      "id": "wycheproof",
+      "iface": [
+        "json_vectors"
+      ],
+      "kind": "dataset_vectors",
+      "languages": [
+        "JSON",
+        "Java",
+        "Go"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "Apache-2.0",
+      "name": "Wycheproof",
+      "repo_url": "https://github.com/C2SP/wycheproof",
+      "spec": {
+        "cost": "O(|vectors|) T",
+        "in": "testvectors_v1/<alg>_test.json",
+        "op": "alg x testvectors_v1/*.json -> {(tcId, input, expected: valid|invalid|acceptable)}",
+        "out": "testGroups[{tests[{tcId, flags, result}]}]",
+        "props": [
+          "det",
+          "vectors"
+        ]
+      },
+      "tags": [
+        "test-vectors",
+        "cryptography",
+        "validation",
+        "ecdsa",
+        "aes-gcm",
+        "ml-dsa",
+        "edge-cases"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install z3-solver | cmake -S . -B build && cmake --build build",
+      "domain": "formal_methods",
+      "entry": {
+        "binary": "z3",
+        "cmd": "z3 -smt2 file.smt2"
+      },
+      "id": "z3",
+      "iface": [
+        "cli_pipe",
+        "smtlib2",
+        "cpp_lib",
+        "c_abi",
+        "python_pkg"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "C++"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "MIT",
+      "name": "Z3",
+      "repo_url": "https://github.com/Z3Prover/z3",
+      "spec": {
+        "cost": "NP-hard (SAT) .. undecidable (NIA) T",
+        "in": "file.smt2 | stdin (SMT-LIB2)",
+        "op": "SMT-LIB2 -> SAT(model)|UNSAT(core)|UNKNOWN (theories: QF_BV, LIA, LRA, NIA, arrays, UF)",
+        "out": "sat+model | unsat(+core) | unknown",
+        "props": [
+          "det",
+          "cli",
+          "lib"
+        ]
+      },
+      "tags": [
+        "smt",
+        "sat",
+        "solver",
+        "theorem-prover",
+        "smt-lib",
+        "verification",
+        "model"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "make && make install | apt install libzstd-dev zstd",
+      "domain": "dsp_compression",
+      "entry": {
+        "header": "zstd.h",
+        "symbol": "ZSTD_compress"
+      },
+      "id": "zstd",
+      "iface": [
+        "c_abi",
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C"
+      ],
+      "last_verified": "2026-12-29",
+      "license": "BSD-3-Clause OR GPL-2.0-only",
+      "name": "Zstandard",
+      "repo_url": "https://github.com/facebook/zstd",
+      "spec": {
+        "cost": "compress ~O(n) T; decompress ~O(n) T",
+        "in": "src:u8[n], level:int | frame:u8[m]",
+        "op": "bytes -> bytes (LZ77+FSE+Huffman, lvl 1..22); inverse: bytes -> bytes",
+        "out": "frame:u8[m] | src:u8[n]",
+        "props": [
+          "det",
+          "lib",
+          "cli",
+          "simd"
+        ]
+      },
+      "tags": [
+        "compression",
+        "lz77",
+        "fse",
+        "huffman",
+        "lossless",
+        "zstd"
+      ],
+      "visibility": "public"
+    }
+  ],
+  "schema_version": "1",
+  "source_digest": "7e7623df4baf32500b69c1b9175c3fc0bb4ac6ea4efd2df366e02711b1ecb82e"
+}
