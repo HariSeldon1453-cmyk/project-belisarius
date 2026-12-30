@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
+  <title id="title">Plain English to Compact Spec 1-to-1 Mapping</title>
+  <desc id="desc">HiGHS facts shown as plain English on the left and matching Belisarius compact tokens on the right. The mapping is reversible and non-executable.</desc>
+  <rect x="8" y="8" width="904" height="324" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+
+  <text x="36" y="42" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Plain English to Compact Spec</text>
+  <text x="36" y="64" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#475569">Same HiGHS facts, shorter tokens. Lossless, reversible, not executable code.</text>
+
+  <text x="36" y="92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155">Plain English</text>
+  <text x="628" y="92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155">Compact Spec</text>
+
+  <!-- row 1 blue -->
+  <rect x="28" y="104" width="300" height="40" rx="20" fill="#dbeafe"/>
+  <text x="46" y="129" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#1e3a8a">HiGHS is an open-source LP/MIP solver</text>
+  <line x1="340" y1="124" x2="548" y2="124" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="548,124 538,119 538,129" fill="#2563eb"/>
+  <polygon points="340,124 350,119 350,129" fill="#2563eb"/>
+  <text x="430" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#2563eb">⇄</text>
+  <rect x="580" y="104" width="312" height="40" rx="20" fill="#dbeafe"/>
+  <text x="598" y="129" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#1e3a8a">:= HiGHS (LP/MIP)</text>
+
+  <!-- row 2 green -->
+  <rect x="28" y="154" width="300" height="40" rx="20" fill="#d1fae5"/>
+  <text x="46" y="179" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#065f46">C &amp; Python API inputs/outputs</text>
+  <line x1="340" y1="174" x2="548" y2="174" stroke="#059669" stroke-width="2"/>
+  <polygon points="548,174 538,169 538,179" fill="#059669"/>
+  <polygon points="340,174 350,169 350,179" fill="#059669"/>
+  <text x="430" y="168" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#059669">⇄</text>
+  <rect x="580" y="154" width="312" height="40" rx="20" fill="#d1fae5"/>
+  <text x="598" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#065f46">iface: C / Python</text>
+
+  <!-- row 3 amber -->
+  <rect x="28" y="204" width="300" height="40" rx="20" fill="#fef3c7"/>
+  <text x="46" y="229" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#92400e">Deterministic, MIT license</text>
+  <line x1="340" y1="224" x2="548" y2="224" stroke="#d97706" stroke-width="2"/>
+  <polygon points="548,224 538,219 538,229" fill="#d97706"/>
+  <polygon points="340,224 350,219 350,229" fill="#d97706"/>
+  <text x="430" y="218" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#d97706">⇄</text>
+  <rect x="580" y="204" width="312" height="40" rx="20" fill="#fef3c7"/>
+  <text x="598" y="229" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#92400e">props: det, MIT</text>
+
+  <!-- row 4 purple -->
+  <rect x="28" y="254" width="300" height="40" rx="20" fill="#ede9fe"/>
+  <text x="46" y="279" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#5b21b6">Checked by an automated test</text>
+  <line x1="340" y1="274" x2="548" y2="274" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="548,274 538,269 538,279" fill="#7c3aed"/>
+  <polygon points="340,274 350,269 350,279" fill="#7c3aed"/>
+  <text x="430" y="268" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#7c3aed">⇄</text>
+  <rect x="580" y="254" width="312" height="40" rx="20" fill="#ede9fe"/>
+  <text x="598" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#5b21b6">probe: unittest</text>
+
+  <rect x="292" y="304" width="336" height="20" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="460" y="318" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#334155">1:1 Reversible · Non-Executable</text>
+</svg>
