@@ -8,6 +8,7 @@
   },
   "repository": "https://github.com/HariSeldon1453-cmyk/project-belisarius",
   "license": "MIT",
+  "logo": "assets/logo.png",
   "keywords": [
     "belisarius",
     "dictionary",
