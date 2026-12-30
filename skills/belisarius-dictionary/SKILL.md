@@ -1,11 +1,11 @@
 ---
 name: belisarius-dictionary
-description: Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) through exact I/O contracts and a deterministic verification loop. Use when selecting building blocks, staging candidates, or closing the cybernetic feedback loop.
+description: Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) in a token-efficient, zero-prose structured index with exact I/O contracts and a deterministic verification loop. Use when selecting building blocks, staging candidates, or closing the cybernetic feedback loop.
 ---
 
 # Belisarius dictionary
 
-Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) through exact I/O contracts and a deterministic verification loop.
+Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) in a token-efficient, zero-prose structured index with exact I/O contracts and a deterministic verification loop.
 
 ## Search
 
