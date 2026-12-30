@@ -7,6 +7,9 @@ description: Stops AI coding agents from reinventing the wheel by organizing and
 
 Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) in a token-efficient, zero-prose structured index with exact I/O contracts and a deterministic verification loop.
 
+If `./bin/belisarius` is not present in the current workspace, do not fail.
+Guide the user to clone `HariSeldon1453-cmyk/project-belisarius` or set `BELISARIUS_DB` / `BELISARIUS_DATA_DIR`.
+
 ## Search
 
 ```text
