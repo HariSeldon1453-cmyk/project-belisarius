@@ -1,0 +1,22 @@
+{
+  "name": "belisarius",
+  "displayName": "Project Belisarius",
+  "description": "Cybernetic dictionary loop for open-source building blocks: search, stage candidates, verify with validator.py and probe, and apply E_FAIL status transitions.",
+  "version": "0.1.0",
+  "author": {
+    "name": "HariSeldon1453-cmyk"
+  },
+  "repository": "https://github.com/HariSeldon1453-cmyk/project-belisarius",
+  "license": "MIT",
+  "keywords": [
+    "belisarius",
+    "dictionary",
+    "cybernetic",
+    "verify",
+    "probe",
+    "candidate"
+  ],
+  "rules": "rules",
+  "commands": "commands",
+  "skills": "skills"
+}

@@ -1,0 +1,48 @@
+---
+name: belisarius-dictionary
+description: Search the Belisarius dictionary, stage candidate entries, run belisarius verify, and apply status-transition. Use when selecting building blocks or closing the cybernetic feedback loop.
+---
+
+# Belisarius dictionary
+
+## Search
+
+```text
+./bin/belisarius search <query> --json
+./bin/belisarius get <id> --json
+./bin/belisarius sql "SELECT id, status FROM entries" --json
+```
+
+`sql` is read-only (`mode=ro`). Never write SQLite from Archimedes.
+
+## Stage a candidate
+
+1. Write `data/entries/<domain>/<id>.json` with `status: candidate` and an optional `probe` (`cmd` argv, optional `input` / `expect` / `timeout_s`).
+2. Run `./bin/belisarius add <entry.json>` or place the file and run `./bin/belisarius build`.
+3. Keep new entries and writebacks in `candidate` until verify passes.
+
+## Verify
+
+```text
+./bin/belisarius verify <id> --json
+./bin/belisarius verify <id> --apply --json
+./bin/belisarius build
+```
+
+Promotion to `verified` requires `validator.py` and `probe` to pass. Dry-run first. Use `--apply` only after checks pass. A failing candidate probe suggests `rejected`.
+
+## Status transition
+
+```text
+./bin/belisarius status-transition --id <id> --check fail --json
+./bin/belisarius status-transition --id <id> --check fail --consecutive-failures 2 --json
+./bin/belisarius status-transition --id <id> --check pass --json
+```
+
+`status-transition` computes the next status and does not rewrite entries. Write `to` onto the entry JSON, then `belisarius build`.
+
+- `verified` + `check=fail` -> `degraded`
+- `degraded` + consecutive failures -> `quarantined`
+- `degraded|quarantined` + `check=pass` -> `verified`
+
+Classify feedback as `E_FAIL` (apply transition), `E_GAP` (count only), or `E_ENV` (ignore for dictionary status).
