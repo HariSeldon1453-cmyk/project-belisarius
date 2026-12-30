@@ -1,0 +1,22 @@
+{
+  "name": "belisarius",
+  "displayName": "Project Belisarius",
+  "description": "Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) in a token-efficient, zero-prose structured index with exact I/O contracts and a deterministic verification loop.",
+  "version": "0.1.0",
+  "author": {
+    "name": "HariSeldon1453-cmyk"
+  },
+  "repository": "https://github.com/HariSeldon1453-cmyk/project-belisarius",
+  "license": "MIT",
+  "keywords": [
+    "belisarius",
+    "dictionary",
+    "cybernetic",
+    "verify",
+    "probe",
+    "candidate"
+  ],
+  "rules": "rules",
+  "commands": "commands",
+  "skills": "skills"
+}

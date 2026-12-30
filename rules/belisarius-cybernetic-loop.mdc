@@ -1,0 +1,12 @@
+---
+description: Belisarius cybernetic loop — candidate staging, verify gate, read-only SQLite, and E_FAIL/E_GAP/E_ENV feedback
+alwaysApply: true
+---
+
+# Belisarius cybernetic loop
+
+- Search and read the structured dictionary with `belisarius search|list|get|sql`. Treat `data/entries/<domain>/<id>.json` as source of truth.
+- Stage every new entry and writeback as `status: candidate`. Do not write `verified` directly.
+- Promote `candidate` to `verified` only after `belisarius/validator.py` and the entry `probe` both pass via `belisarius verify <id> --json`. Dry-run first; pass `--apply` only after those checks pass.
+- Keep Archimedes and `belisarius sql` read-only (`mode=ro` + `PRAGMA query_only`). Never mutate `data/db/belisarius.sqlite` directly. Persist status on the entry JSON, then `belisarius build`.
+- Classify runtime feedback strictly as `E_FAIL`, `E_GAP`, or `E_ENV`. Apply `E_FAIL` with `belisarius status-transition`. Count `E_GAP`. Ignore `E_ENV` for dictionary status.
