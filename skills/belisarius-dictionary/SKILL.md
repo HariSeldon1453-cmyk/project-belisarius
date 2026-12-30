@@ -1,9 +1,11 @@
 ---
 name: belisarius-dictionary
-description: Search the Belisarius dictionary, stage candidate entries, run belisarius verify, and apply status-transition. Use when selecting building blocks or closing the cybernetic feedback loop.
+description: Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) through exact I/O contracts and a deterministic verification loop. Use when selecting building blocks, staging candidates, or closing the cybernetic feedback loop.
 ---
 
 # Belisarius dictionary
+
+Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) through exact I/O contracts and a deterministic verification loop.
 
 ## Search
 
