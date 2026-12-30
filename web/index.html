@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Belisarius</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Project Belisarius</h1>
+    <p class="lede">A composable dictionary of open-source libraries, tools, and test-vector datasets. Each entry is a building block with a formal spec, interface ports, license, and install command.</p>
+  </header>
+
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <section class="controls">
+    <label>
+      Search
+      <input id="q" type="search" placeholder="id, tag, op, language…" autocomplete="off">
+    </label>
+    <label>
+      Domain
+      <select id="domain">
+        <option value="">All domains</option>
+      </select>
+    </label>
+    <label>
+      Kind
+      <select id="kind">
+        <option value="">All kinds</option>
+      </select>
+    </label>
+  </section>
+
+  <p class="count" id="count"></p>
+  <div class="layout">
+    <ul class="list" id="list"></ul>
+    <article class="detail" id="detail">
+      <p class="muted">Select an entry to see its spec, ports, and install command.</p>
+    </article>
+  </div>
+
+  <footer>
+    <p>Data comes from the compiled dictionary output (<code>data/db/dictionary.json</code>). The CLI still owns build, search, check, and read-only SQL.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
