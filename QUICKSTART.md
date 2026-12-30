@@ -24,3 +24,70 @@ The compact symbolic / zero-prose notation ("semi-language") in this repository 
 | `E_FAIL` | Runtime failure: apply a dictionary `status-transition`. |
 | `E_GAP` | Missing coverage: count only; do not change dictionary status. |
 | `E_ENV` | Environment/setup issue: ignore for dictionary status. |
+
+## Language Transition Bridge
+
+Read top to bottom. Each step keeps the same facts and drops prose.
+
+1. **Stage 0 — Plain English.** Human and AI prose. Easy to write; costly and ambiguous.
+2. **Stage 1 — Structured JSON / Python dict.** Same facts in named fields. The CLI validates them; the model does not self-check.
+3. **Stage 2 — Belisarius compact spec.** Read-first entries using `:=`, `iface`, `props`, `status`, `probe`. Use the glossary above.
+4. **Stage 3 — SieveIR, HGP, PDA.** Optional denser forms for retrieval, agent frames, and paper/math digests.
+
+Same real entry, `data/entries/optimization/highs.json`:
+
+**1. Plain English**
+```text
+HiGHS is an MIT C/C++ solver for LP, MIP, and QP.
+Call it as a C++ library, C ABI, Python package, or CLI.
+It returns a status, solution vector, objective, and duals.
+```
+
+**2. Structured JSON / Python dict**
+```json
+{"id":"highs","kind":"external_library","iface":["cpp_lib","c_abi","python_pkg","cli_pipe"],
+ "spec":{"op":"min c^T x s.t. l<=Ax<=u, x_I in Z (LP|MIP|QP)","props":["det","approx","lib","cli","parallel"]},
+ "entry":{"header":"Highs.h","symbol":"Highs::run"},"license":"MIT"}
+```
+`id` names the entry. `iface` lists ports. `spec.op` is the transform. `entry` is the call site.
+
+**3. Belisarius compact spec**
+```text
+highs := external_library                 # id and kind
+iface := cpp_lib|c_abi|python_pkg|cli_pipe
+spec.op := min c^T x s.t. l<=Ax<=u, x_I in Z (LP|MIP|QP)
+spec.props := det,approx,lib,cli,parallel # det = deterministic
+status := unset                           # optional; candidate|verified|...
+probe := none                             # optional argv check
+```
+
+**4. SieveIR retrieval IR**
+```text
+H v=1 q=highs nsrc=1 nrec=1 asof=2026-12-29   # H = header
+$1 k=highs t=docs d=2026-12-29 host=github.com # $n = interned source
+! $1 attr=op val=LP_MIP_QP c=1                 # ! = kept fact
+^ attr=api a=$1:v1 b=$1:v2 pref=$1 why=drift c=0.6  # ^ = contradiction
+- $1 why=dup of=$1                             # - = prune
+? attr=version lo=1 hi=2 p=0.5                 # ? = uncertain bound
+> $1 supports $1                               # > = relation
+```
+
+**5. HGP v1 agent frame**
+```text
+HGP 1
+TYPE: DIRECTIVE          # DIRECTIVE asks; RESULT answers
+TASK: verify-highs
+OP: belisarius.verify
+STATUS: SUCCESS          # SUCCESS|PARTIAL|FAILURE|REJECTED|ABORTED
+# error_class on failure: E_FAIL | E_GAP | E_ENV
+```
+
+**6. PDA assembly+math digest**
+```text
+.PDA highs                                 # digest block
+.SYM $op := min c^T x s.t. l<=Ax<=u        # local symbol table
+CLM highs solves $op !C @highs.json        # claim; !C = cited; @loc = source
+.FLG none                                  # contradictions, gaps, unknowns
+.LOG facts=1 repairs=0                     # verification counts
+.END
+```
