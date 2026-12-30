@@ -224,6 +224,73 @@ def cmd_sql(args, p: Paths) -> int:
 
 
 
+def _find_entry(p: Paths, eid: str) -> tuple[Path, dict] | tuple[None, None]:
+    loaded, _ = validator.load_entries(p.entries_dir)
+    for path, e in loaded:
+        if isinstance(e, dict) and e.get("id") == eid:
+            return path, e
+    return None, None
+
+
+def _suggested_status(current, passed: bool):
+    if current == "candidate":
+        return "verified" if passed else "rejected"
+    return next_status(current, "pass" if passed else "fail")
+
+
+def _apply_target(suggested) -> str | None:
+    if isinstance(suggested, dict):
+        return suggested.get("to")
+    return suggested
+
+
+def cmd_verify(args, p: Paths) -> int:
+    """Schema-check an entry, optionally run its probe, and stage a status change."""
+    path, e = _find_entry(p, args.id)
+    if path is None or e is None:
+        print(f"error: id not found: {args.id}", file=sys.stderr)
+        return 1
+    rel = str(path.relative_to(p.data_dir))
+    verrs = validator.validate_entry(e, rel)
+    verrs += validator.check_layout(path, e, p.entries_dir)
+    current = e.get("status")
+    passed = False
+    reason = "schema_invalid"
+    if not verrs:
+        probe = e.get("probe")
+        if probe is None:
+            passed, reason = True, "schema_ok"
+        else:
+            passed, reason = validator.run_probe(probe)
+    suggested = _suggested_status(current, passed)
+    applied = False
+    if args.apply:
+        target = _apply_target(suggested)
+        if target is not None and target != current:
+            e["status"] = target
+            path.write_text(json.dumps(e, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+            applied = True
+    result = {
+        "id": args.id,
+        "passed": passed,
+        "reason": reason,
+        "suggested_status": suggested,
+        "from": current,
+        "applied": applied,
+        "errors": verrs,
+    }
+    text = (
+        f"verify: {'pass' if passed else 'fail'} id={args.id} reason={reason} "
+        f"suggested_status={suggested if not isinstance(suggested, dict) else suggested.get('to')} "
+        f"applied={str(applied).lower()}"
+    )
+    if verrs and not args.json:
+        for err in verrs:
+            print(f"error: {err}", file=sys.stderr)
+    _emit(result, args.json, text)
+    return 0 if passed else 1
+
+
 def cmd_status_transition(args, p: Paths) -> int:
     """Compute the next dictionary API-drift status. Does not rewrite entries."""
     current = args.status
@@ -293,6 +360,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("stats", parents=[common]); sp.set_defaults(fn=cmd_stats)
     sp = sub.add_parser("add", parents=[common]); sp.add_argument("path"); sp.set_defaults(fn=cmd_add)
     sp = sub.add_parser("check", parents=[common]); sp.add_argument("--verify-urls", action="store_true"); sp.set_defaults(fn=cmd_check)
+    sp = sub.add_parser("verify", parents=[common], help="schema-check an entry and run its optional probe (dry-run unless --apply)")
+    sp.add_argument("id")
+    sp.add_argument("--apply", action="store_true", help="write suggested status back to the entry JSON")
+    sp.set_defaults(fn=cmd_verify)
     sp = sub.add_parser("sql", parents=[common]); sp.add_argument("statement"); sp.set_defaults(fn=cmd_sql)
 
     def add_transition(name, help_text):
