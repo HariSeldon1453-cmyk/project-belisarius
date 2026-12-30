@@ -63,21 +63,18 @@ probe := none                             # optional argv check
 
 **4. SieveIR retrieval IR**
 ```text
-H v=1 q=highs nsrc=1 nrec=1 asof=2026-12-29   # H = header
-$1 k=highs t=docs d=2026-12-29 host=github.com # $n = interned source
-! $1 attr=op val=LP_MIP_QP c=1                 # ! = kept fact
-^ attr=api a=$1:v1 b=$1:v2 pref=$1 why=drift c=0.6  # ^ = contradiction
-- $1 why=dup of=$1                             # - = prune
-? attr=version lo=1 hi=2 p=0.5                 # ? = uncertain bound
-> $1 supports $1                               # > = relation
+H v=1 q=highs nsrc=1 nrec=1 asof=2026-12-29  # H header
+$1 k=highs t=docs d=2026-12-29 host=github.com  # $n interned source
+! $1 attr=op val=LP_MIP_QP c=1  # ! kept fact
+# ^ contradiction  - prune  ? bound  > relation
 ```
 
 **5. HGP v1 agent frame**
 ```text
 HGP 1
-TYPE: DIRECTIVE          # DIRECTIVE asks; RESULT answers
+TYPE: DIRECTIVE          # DIRECTIVE asks
 TASK: verify-highs
-OP: belisarius.verify
+TYPE: RESULT             # RESULT answers
 STATUS: SUCCESS          # SUCCESS|PARTIAL|FAILURE|REJECTED|ABORTED
 # error_class on failure: E_FAIL | E_GAP | E_ENV
 ```
