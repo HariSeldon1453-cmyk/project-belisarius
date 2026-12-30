@@ -23,7 +23,11 @@ REQUIRED = [
     "iface", "repo_url",
 ]
 OPTIONAL = ["symbols", "refs", "core_path", "core_symbol", "source_tier",
-            "status", "version_pin", "license_checked_at", "role", "io_contract", "verified_by"]
+            "status", "version_pin", "license_checked_at", "role", "io_contract", "verified_by",
+            "probe"]
+PROBE_KEYS = ("cmd", "input", "expect", "timeout_s")
+PROBE_TIMEOUT_DEFAULT = 10
+PROBE_TIMEOUT_MAX = 60
 # Dictionary API-drift status: does the pinned upstream API/license/symbol still match source?
 # Strictly separate from Archimedes workflow run health.
 STATUSES = ["candidate", "verified", "degraded", "quarantined", "rejected"]
@@ -43,6 +47,10 @@ CORE_SYMBOL_RE = re.compile('^[A-Za-z_][A-Za-z0-9_]*(?:(?:::|\\.)[A-Za-z_][A-Za-
 
 def _is_str(v) -> bool:
     return isinstance(v, str) and len(v) > 0
+
+
+def _is_number(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
 def _find_forbidden(obj, path="$") -> list[str]:
@@ -204,7 +212,58 @@ def validate_entry(e, source: str = "<entry>") -> list[str]:
                     errs.append(f"{p}: iface unknown value '{x}'")
             if len(set(map(str, iv))) != len(iv):
                 errs.append(f"{p}: iface duplicate value")
+
+    if "probe" in e:
+        errs.extend(_validate_probe(e["probe"], p))
     return errs
+
+
+def _validate_probe(probe, p: str) -> list[str]:
+    errs: list[str] = []
+    if not isinstance(probe, dict):
+        return [f"{p}: probe must be an object"]
+    for k in probe:
+        if k not in PROBE_KEYS:
+            errs.append(f"{p}: unknown probe field '{k}'")
+    if "cmd" not in probe:
+        errs.append(f"{p}: probe missing 'cmd'")
+    else:
+        cmd = probe["cmd"]
+        if not (isinstance(cmd, list) and cmd and all(_is_str(x) for x in cmd)):
+            errs.append(f"{p}: probe.cmd must be a non-empty argv string array")
+    for k in ("input", "expect"):
+        if k in probe and not isinstance(probe[k], str):
+            errs.append(f"{p}: probe.{k} must be a string")
+    if "timeout_s" in probe:
+        t = probe["timeout_s"]
+        if not (_is_number(t) and 0 < t <= PROBE_TIMEOUT_MAX):
+            errs.append(f"{p}: probe.timeout_s must be a number in (0, {PROBE_TIMEOUT_MAX}]")
+    return errs
+
+
+def run_probe(probe: dict) -> tuple[bool, str]:
+    """Execute probe.cmd with shell=False. Returns (passed, reason)."""
+    timeout = probe.get("timeout_s", PROBE_TIMEOUT_DEFAULT)
+    kwargs = {
+        "shell": False,
+        "timeout": timeout,
+        "capture_output": True,
+        "text": True,
+    }
+    if "input" in probe:
+        kwargs["input"] = probe["input"]
+    try:
+        r = subprocess.run(probe["cmd"], **kwargs)
+    except subprocess.TimeoutExpired:
+        return False, "probe_timeout"
+    except OSError as ex:
+        return False, f"probe_exec_error:{ex.__class__.__name__}"
+    if r.returncode != 0:
+        return False, f"probe_exit_{r.returncode}"
+    expect = probe.get("expect")
+    if expect is not None and expect not in (r.stdout or ""):
+        return False, "probe_expect_mismatch"
+    return True, "probe_ok"
 
 
 def load_entries(entries_dir: Path) -> tuple[list[tuple[Path, dict]], list[str]]:
