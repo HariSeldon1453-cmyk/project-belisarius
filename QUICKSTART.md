@@ -2,13 +2,15 @@
 
 ![Plain English to Compact Spec 1-to-1 Mapping](assets/notation-map.svg)
 
+This semi-language notation is **for AI reference only**—its sole purpose is to improve AI communication efficiency and reduce hallucinations. Agents and humans are free to use plain English, JSON, or any format shown below.
+
 1. Install the `belisarius` plugin in Cursor, or clone `https://github.com/HariSeldon1453-cmyk/project-belisarius`.
 2. Build the local SQLite index with `./bin/belisarius build` (or set `BELISARIUS_DB` / `BELISARIUS_DATA_DIR` to your checkout).
 3. Ask Cursor Agent to search for composable open-source building blocks, or run `/verify-entry` and `/sync-feedback`. Browse the live explorer at https://belisarius.apps.grok.bot.
 
 ## Safety & Transparency
 
-The compact symbolic / zero-prose notation ("semi-language") in this repository is plain static metadata: structured I/O contracts and specs for token-efficient AI indexing. It is not obfuscated or malicious code. The entire CLI is readable Python 3 stdlib with zero third-party dependencies. `belisarius verify` runs probes with `shell=False`, strict timeouts, and dry-run by default, writing only when `--apply` is passed.
+The compact symbolic / zero-prose notation ("semi-language") in this repository is plain static metadata: structured I/O contracts and specs for token-efficient AI indexing. It is not obfuscated or malicious code. This semi-language notation is **for AI reference only**—its sole purpose is to improve AI communication efficiency and reduce hallucinations. Agents and humans are free to use plain English, JSON, or any format shown below. The entire CLI is readable Python 3 stdlib with zero third-party dependencies. `belisarius verify` runs probes with `shell=False`, strict timeouts, and dry-run by default, writing only when `--apply` is passed.
 
 ## Notation Reference & Glossary
 
