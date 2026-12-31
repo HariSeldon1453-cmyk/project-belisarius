@@ -49,6 +49,7 @@ class TestDictionaryLifecycle(Sandbox):
     def test_transition_rules(self):
         self.assertEqual(next_status("candidate", "pass", direct_read=True)["to"], "verified")
         self.assertEqual(next_status("candidate", "pass", direct_read=False)["to"], "candidate")
+        self.assertEqual(next_status("candidate", "fail")["to"], "rejected")
         self.assertEqual(next_status("verified", "fail")["to"], "degraded")
         self.assertEqual(next_status("degraded", "fail", consecutive_failures=1)["to"], "degraded")
         self.assertEqual(next_status("degraded", "fail", consecutive_failures=2)["to"], "quarantined")

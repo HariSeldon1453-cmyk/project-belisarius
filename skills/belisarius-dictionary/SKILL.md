@@ -30,11 +30,11 @@ Guide the user to clone `HariSeldon1453-cmyk/project-belisarius` or set `BELISAR
 
 ```text
 ./bin/belisarius verify <id> --json
+./bin/belisarius verify <id> --direct-read --json
 ./bin/belisarius verify <id> --apply --json
-./bin/belisarius build
 ```
 
-Promotion to `verified` requires `validator.py` and `probe` to pass. Dry-run first. Use `--apply` only after checks pass. A failing candidate probe suggests `rejected`.
+Promotion of `candidate` to `verified` requires schema_ok and either a passing `probe` or `--direct-read` when no probe is present. Dry-run first. Use `--apply` only after checks pass. `--apply` writes the entry JSON and rebuilds SQLite plus `dictionary.json`. A failing candidate probe suggests `rejected`.
 
 ## Status transition
 

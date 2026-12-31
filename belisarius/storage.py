@@ -56,9 +56,51 @@ class StorageBackend(ABC):
     def meta(self) -> dict: ...
 
 
+# Longer tokens first so "!ct" is rewritten before "ct", and "c^T" before leftover pieces.
+SEARCH_TOKEN_MAP = (
+    ("!ct", "not_ct"),
+    ("c^T", "c_transpose"),
+    ("->", "maps_to"),
+    ("<-", "assigned_from"),
+    ("::", "_"),
+)
+
+
+def normalize_search_text(text: str) -> str:
+    """Rewrite notation tokens, then keep original word pieces from the stripped text."""
+    raw = text or ""
+    mapped = raw
+    stripped = raw
+    for src, dst in SEARCH_TOKEN_MAP:
+        # "::" -> "_" joins identifier pieces; other maps become standalone tokens.
+        mapped = mapped.replace(src, dst if src == "::" else f" {dst} ")
+        stripped = stripped.replace(src, " " if src != "::" else " ")
+    tokens: list[str] = []
+    seen: set[str] = set()
+    for tok in re.findall(r"\w+", mapped, flags=re.UNICODE) + re.findall(r"\w+", stripped, flags=re.UNICODE):
+        if tok not in seen:
+            seen.add(tok)
+            tokens.append(tok)
+    return " ".join(tokens)
+
+
 def fts_query(query: str) -> str:
-    tokens = re.findall(r"[\w!]+", query, flags=re.UNICODE)
+    tokens = normalize_search_text(query).split()
     return " ".join('"' + t.replace('"', '""') + '"' for t in tokens)
+
+
+def entry_search_text(e: dict, symbols: list[str]) -> str:
+    spec = e["spec"]
+    parts = [
+        e["id"], e["name"], e["domain"], e["kind"], " ".join(e["languages"]),
+        spec["op"], spec["in"], spec["out"], spec["cost"], " ".join(spec["props"]),
+        " ".join(e["iface"]), " ".join(e["tags"]), " ".join(symbols),
+        " ".join(str(v) for v in e["entry"].values()),
+        e.get("core_path", "") or "", e.get("core_symbol", "") or "",
+        e.get("source_tier", "") or "", e.get("role", "") or "",
+        e.get("io_contract", "") or "",
+    ]
+    return normalize_search_text(" ".join(parts))
 
 
 class SQLiteStorage(StorageBackend):
@@ -152,14 +194,15 @@ class SQLiteStorage(StorageBackend):
                     syms.append(esym)
                 con.executemany("INSERT INTO entry_symbols VALUES (?,?)", [(e["id"], x) for x in syms])
                 con.execute(
-                    "INSERT INTO entries_fts (id,name,domain,kind,languages,spec_op,spec_in,spec_out,spec_cost,props,iface,tags,symbols,entry_text,core_path,core_symbol,source_tier,role,io_contract)"
-                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO entries_fts (id,name,domain,kind,languages,spec_op,spec_in,spec_out,spec_cost,props,iface,tags,symbols,entry_text,core_path,core_symbol,source_tier,role,io_contract,search_text)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         e["id"], e["name"], e["domain"], e["kind"], " ".join(e["languages"]),
                         spec["op"], spec["in"], spec["out"], spec["cost"], " ".join(spec["props"]), " ".join(e["iface"]),
                         " ".join(e["tags"]), " ".join(syms), " ".join(str(v) for v in e["entry"].values()),
                         e.get("core_path", ""), e.get("core_symbol", ""), e.get("source_tier", ""),
                         e.get("role", ""), e.get("io_contract", ""),
+                        entry_search_text(e, syms),
                     ),
                 )
             con.executemany(
@@ -213,13 +256,14 @@ class SQLiteStorage(StorageBackend):
     def search_raw(self, query: str, filters: dict | None = None) -> list[dict]:
         fq = fts_query(query)
         if not fq:
-            return self.list(filters)
+            return []
         where, args = self._filter_sql(filters)
+        col_match = " AND ".join(f'search_text : {tok}' for tok in fq.split())
         sql = (
             "SELECT e.raw_json, bm25(entries_fts) AS rank FROM entries_fts "
             "JOIN entries e ON e.id = entries_fts.id WHERE entries_fts MATCH ?"
         )
-        params: list = [fq]
+        params: list = [col_match]
         if where:
             sql += " AND " + " AND ".join(where)
             params.extend(args)
