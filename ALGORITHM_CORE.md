@@ -52,3 +52,9 @@ Rebuild path: `cli._rebuild()` -> `collect_valid()` -> `SQLiteStorage.build()` w
 `digest_sources()` SHA-256 hashes sorted entry JSON files plus `schema/belisarius.sql`. `SQLiteStorage.build()` stores that digest in `meta.source_digest` and in `dictionary.json`.
 
 `cli.cmd_check()` fails when the live source digest differs from SQLite `meta` or `dictionary.json`, when entry ids or FTS row counts diverge, or when the dictionary file is missing or invalid JSON. On the default data path, the web dictionary is a byte copy of `data/db/dictionary.json` after rebuild; `check` does not hash the web file separately.
+
+## 4. Verbatim sidecar records
+
+Dictionary entries stay under `data/entries/`. Opaque ASCII payloads live under `data/verbatim/` and compile into `verbatim_records` (`schema/belisarius.sql`).
+
+`storage.load_verbatim()` reads each file as UTF-8 bytes with no rewrite. `SQLiteStorage.build()` inserts `id`, `source_path`, `body`, and `sha256`. `cli.source_digest()` includes those files. `cli.cmd_check()` requires SQLite `body` and `sha256` to match the source files. Read the rows with `belisarius sql "SELECT id, body FROM verbatim_records"`.

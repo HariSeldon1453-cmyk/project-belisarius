@@ -12,7 +12,7 @@ from pathlib import Path
 from . import validator
 from .search import SearchEngine
 from .lifecycle import LifecycleError, next_status
-from .storage import ReadOnlyViolation, SQLiteStorage, StorageError, digest_sources
+from .storage import ReadOnlyViolation, SQLiteStorage, StorageError, digest_sources, load_verbatim, verbatim_files
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -68,7 +68,7 @@ def collect_valid(p: Paths) -> tuple[list[tuple[str, dict]], list[str]]:
 
 
 def source_digest(p: Paths) -> str:
-    return digest_sources(p.entries_dir, [p.ddl])
+    return digest_sources(p.entries_dir, [p.ddl, *verbatim_files(p.data_dir)])
 
 
 def _rebuild(p: Paths) -> tuple[int, list[tuple[str, dict]]]:
@@ -78,7 +78,7 @@ def _rebuild(p: Paths) -> tuple[int, list[tuple[str, dict]]]:
             print(f"error: {e}", file=sys.stderr)
         return 1, []
     st, _ = make_engine(p)
-    st.build(records, source_digest(p))
+    st.build(records, source_digest(p), load_verbatim(p.data_dir))
     _sync_web_dictionary(p)
     return 0, records
 
@@ -191,6 +191,17 @@ def cmd_check(args, p: Paths) -> int:
             fts_n = st.query_sql("SELECT count(*) FROM entries_fts")[1][0][0]
             if fts_n != len(records):
                 errs.append(f"fts rows={fts_n} != sources={len(records)}")
+            verbatim = load_verbatim(p.data_dir)
+            vrows = st.query_sql("SELECT id, source_path, body, sha256 FROM verbatim_records ORDER BY id")[1]
+            if len(vrows) != len(verbatim):
+                errs.append(f"verbatim rows={len(vrows)} != sources={len(verbatim)}")
+            by_id = {row[0]: row for row in vrows}
+            for vid, source_path, body, sha256 in verbatim:
+                row = by_id.get(vid)
+                if row is None:
+                    errs.append(f"verbatim missing in db: {vid}")
+                elif row[1] != source_path or row[2] != body or row[3] != sha256:
+                    errs.append(f"verbatim mismatch: {vid}")
         except StorageError as ex:
             errs.append(f"db error: {ex}")
         if not p.dictionary.is_file():
