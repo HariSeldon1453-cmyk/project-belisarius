@@ -4,7 +4,7 @@
 
 Project Belisarius is a compact semi-language dictionary of open-source libraries and tools. It is a plain SQLite + FTS5 CLI plus one skill file. GPT, Claude, and Grok can all search it.
 
-This repository currently holds 41 verified entries. The live catalog is at https://belisarius.apps.grok.bot.
+This repository currently holds 42 verified entries. The live catalog is at https://belisarius.apps.grok.bot.
 
 ## 3 core uses
 

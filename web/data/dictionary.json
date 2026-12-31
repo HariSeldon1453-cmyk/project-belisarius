@@ -1,5 +1,5 @@
 {
-  "count": 41,
+  "count": 42,
   "entries": [
     {
       "build_or_install": "cargo add ark-ff ark-ec ark-poly",
@@ -1100,6 +1100,54 @@
       "visibility": "public"
     },
     {
+      "build_or_install": "git clone https://github.com/HariSeldon1453-cmyk/project-belisarius && cd project-belisarius && ./bin/belisarius build",
+      "domain": "systems_tooling",
+      "entry": {
+        "binary": "belisarius",
+        "cmd": "./bin/belisarius search <query> --json"
+      },
+      "id": "project-belisarius",
+      "iface": [
+        "cli_pipe"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT",
+      "name": "Project Belisarius",
+      "probe": {
+        "cmd": [
+          "./bin/belisarius",
+          "check"
+        ],
+        "expect": "check: ok",
+        "timeout_s": 20
+      },
+      "repo_url": "https://github.com/HariSeldon1453-cmyk/project-belisarius",
+      "spec": {
+        "cost": "local SQLite FTS; O(|entries|) build",
+        "in": "search query | entry JSON | entry id",
+        "op": "query|entry.json -> compact catalog hit | verify result",
+        "out": "matching entries | verify status | dictionary.json",
+        "props": [
+          "det",
+          "cli"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "dictionary",
+        "sqlite",
+        "fts5",
+        "plugin",
+        "skill",
+        "verify"
+      ],
+      "visibility": "public"
+    },
+    {
       "build_or_install": "cargo test --release --offline",
       "domain": "cryptography",
       "entry": {
@@ -2000,5 +2048,5 @@
     }
   ],
   "schema_version": "1",
-  "source_digest": "840f18a631a4a05c80d76ce9a79c2e5d17734f9802b63c90dd9abc081e19ab83"
+  "source_digest": "03bc7301d4ae2032c7cf9b3af8ea6463abb403c80091e8f9a2dea63cf7d1f3a2"
 }

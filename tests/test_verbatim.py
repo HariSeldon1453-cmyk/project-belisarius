@@ -37,7 +37,7 @@ class TestVerbatimRoundTrip(unittest.TestCase):
         self.assertEqual(json.loads(sql.stdout)[0]["body"], body)
         chk = run("check")
         self.assertEqual(chk.returncode, 0, chk.stdout + chk.stderr)
-        self.assertEqual(len(list((ROOT / "data" / "entries").rglob("*.json"))), 41)
+        self.assertEqual(len(list((ROOT / "data" / "entries").rglob("*.json"))), 42)
 
 
 class TestVerbatimSandbox(Sandbox):

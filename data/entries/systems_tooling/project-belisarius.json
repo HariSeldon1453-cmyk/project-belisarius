@@ -1,0 +1,48 @@
+{
+  "id": "project-belisarius",
+  "name": "Project Belisarius",
+  "kind": "external_tool",
+  "domain": "systems_tooling",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "cli_pipe"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "query|entry.json -> compact catalog hit | verify result",
+    "in": "search query | entry JSON | entry id",
+    "out": "matching entries | verify status | dictionary.json",
+    "cost": "local SQLite FTS; O(|entries|) build",
+    "props": [
+      "det",
+      "cli"
+    ]
+  },
+  "entry": {
+    "binary": "belisarius",
+    "cmd": "./bin/belisarius search <query> --json"
+  },
+  "build_or_install": "git clone https://github.com/HariSeldon1453-cmyk/project-belisarius && cd project-belisarius && ./bin/belisarius build",
+  "tags": [
+    "dictionary",
+    "sqlite",
+    "fts5",
+    "plugin",
+    "skill",
+    "verify"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/HariSeldon1453-cmyk/project-belisarius",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "./bin/belisarius",
+      "check"
+    ],
+    "expect": "check: ok",
+    "timeout_s": 20
+  }
+}
