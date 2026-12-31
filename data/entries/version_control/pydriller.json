@@ -39,10 +39,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/ishepard/pydriller",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "2.12",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage2_churn",
   "io_contract": "Repository -> Generator<Commit>",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "from pydriller import Repository; print('pydriller-ok', Repository.__name__)"
+    ],
+    "expect": "pydriller-ok Repository"
+  }
 }

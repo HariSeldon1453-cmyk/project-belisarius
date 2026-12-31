@@ -87,7 +87,7 @@ CREATE VIRTUAL TABLE entries_fts USING fts5(
   role,
   io_contract,
   search_text,
-  tokenize = 'unicode61 tokenchars ''_'''
+  tokenize = 'porter unicode61 tokenchars ''_'''
 );
 
 CREATE INDEX idx_entries_domain ON entries(domain);

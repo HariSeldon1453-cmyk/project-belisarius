@@ -1,0 +1,48 @@
+{
+  "id": "jq",
+  "name": "jq",
+  "kind": "external_tool",
+  "domain": "serialization",
+  "languages": [
+    "C"
+  ],
+  "iface": [
+    "cli_pipe"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "json x filter -> json|text stream",
+    "in": "filter:str, json:stdin|file, flags (-c, -r, -e, --arg)",
+    "out": "json:stream | raw text",
+    "cost": "O(n) T typical; O(n) S",
+    "props": [
+      "det",
+      "cli"
+    ]
+  },
+  "entry": {
+    "binary": "jq",
+    "cmd": "jq -c '.'"
+  },
+  "build_or_install": "apt install jq | ./configure && make && make install",
+  "tags": [
+    "json",
+    "filter",
+    "parser",
+    "query",
+    "cli"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/jqlang/jq",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "jq",
+      "-c",
+      "."
+    ],
+    "input": "{\"ok\":true}",
+    "expect": "{\"ok\":true}"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "fastapi",
+  "name": "FastAPI",
+  "kind": "external_library",
+  "domain": "web_api",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "HTTP request x path ops -> response; OpenAPI schema from type hints",
+    "in": "Request, path params, body:BaseModel",
+    "out": "Response | JSON | OpenAPI",
+    "cost": "O(n) T request-bound",
+    "props": [
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "fastapi",
+    "symbol": "FastAPI"
+  },
+  "build_or_install": "pip install fastapi",
+  "tags": [
+    "http",
+    "api",
+    "web",
+    "openapi",
+    "asgi",
+    "framework"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/fastapi/fastapi",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "from fastapi import FastAPI; app=FastAPI(); print('fastapi-ok', app.__class__.__name__)"
+    ],
+    "expect": "fastapi-ok FastAPI"
+  }
+}

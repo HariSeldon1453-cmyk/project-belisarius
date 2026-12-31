@@ -41,10 +41,10 @@ class TestDictionaryLifecycle(Sandbox):
         entries = []
         for path in sorted((self.data / "entries").rglob("*.json")):
             entries.append(json.loads(path.read_text()))
-        self.assertEqual(len(entries), 26)
-        candidates = [e for e in entries if e.get("status") == "candidate"]
-        self.assertEqual(len(candidates), 13)
-        self.assertTrue(all(e.get("status") in (None, "candidate") for e in entries))
+        self.assertEqual(len(entries), 41)
+        self.assertTrue(all(e.get("status") in validator.STATUSES for e in entries))
+        self.assertTrue(any(e.get("status") == "verified" for e in entries))
+        self.assertFalse(any(e.get("status") is None for e in entries))
 
     def test_transition_rules(self):
         self.assertEqual(next_status("candidate", "pass", direct_read=True)["to"], "verified")
@@ -69,7 +69,7 @@ class TestDictionaryLifecycle(Sandbox):
         r = run("status-transition", "--id", "py-tree-sitter", "--check", "pass", "--direct-read", "--json", data_dir=self.data)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         out = json.loads(r.stdout)
-        self.assertEqual(out["from"], "candidate")
+        self.assertEqual(out["from"], "verified")
         self.assertEqual(out["to"], "verified")
         self.assertEqual(self.entry_path("py-tree-sitter").read_text(), before)
 

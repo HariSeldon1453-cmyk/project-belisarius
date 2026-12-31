@@ -41,5 +41,14 @@
     "model"
   ],
   "last_verified": "2026-12-29",
-  "repo_url": "https://github.com/Z3Prover/z3"
+  "repo_url": "https://github.com/Z3Prover/z3",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import z3; s=z3.Solver(); s.add(z3.BoolVal(True)); print('z3-ok', s.check())"
+    ],
+    "expect": "z3-ok sat"
+  }
 }

@@ -1,0 +1,47 @@
+{
+  "id": "pydantic",
+  "name": "Pydantic",
+  "kind": "external_library",
+  "domain": "schema_cli",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "data x BaseModel -> validated model | ValidationError",
+    "in": "obj|json, model:type[BaseModel]",
+    "out": "BaseModel | ValidationError",
+    "cost": "O(n) T; O(n) S",
+    "props": [
+      "det",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "pydantic",
+    "symbol": "BaseModel"
+  },
+  "build_or_install": "pip install pydantic",
+  "tags": [
+    "schema",
+    "validation",
+    "json",
+    "types",
+    "parser"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/pydantic/pydantic",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "from pydantic import BaseModel\nclass M(BaseModel):\n    x:int\nprint('pydantic-ok', M(x=1).x)"
+    ],
+    "expect": "pydantic-ok 1"
+  }
+}

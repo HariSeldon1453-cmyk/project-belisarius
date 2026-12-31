@@ -40,10 +40,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/tommyod/paretoset",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "6f28030",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage4_pareto",
   "io_contract": "(ndarray[n,m]|DataFrame) -> bool[n]|int[n]",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import paretoset; print('paretoset-ok', hasattr(paretoset, 'paretoset'))"
+    ],
+    "expect": "paretoset-ok True"
+  }
 }

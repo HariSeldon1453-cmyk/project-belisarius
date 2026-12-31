@@ -44,5 +44,6 @@
   "repo_url": "https://github.com/pq-code-package/mldsa-native",
   "refs": [
     "FIPS 204"
-  ]
+  ],
+  "status": "verified"
 }

@@ -1,0 +1,39 @@
+{
+  "id": "hono",
+  "name": "Hono",
+  "kind": "external_library",
+  "domain": "web_api",
+  "languages": [
+    "JavaScript",
+    "TypeScript"
+  ],
+  "iface": [
+    "cli_pipe"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "Request x routes -> Response; Web-standard fetch handler",
+    "in": "Request, Context, middleware[]",
+    "out": "Response",
+    "cost": "O(n) T request-bound",
+    "props": [
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "hono",
+    "symbol": "Hono"
+  },
+  "build_or_install": "npm install hono",
+  "tags": [
+    "http",
+    "api",
+    "web",
+    "javascript",
+    "framework"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/honojs/hono",
+  "status": "verified"
+}

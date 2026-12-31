@@ -41,10 +41,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/tree-sitter/py-tree-sitter",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "v0.27.0",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage1_ast",
   "io_contract": "(bytes, Language, S-expr?) -> (Tree, Node[])",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import tree_sitter; print('tree-sitter-ok', hasattr(tree_sitter, 'Parser'))"
+    ],
+    "expect": "tree-sitter-ok True"
+  }
 }

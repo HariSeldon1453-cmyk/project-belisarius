@@ -40,10 +40,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/Qiskit/rustworkx",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "0.18.1",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage2_centrality",
   "io_contract": "(PyDiGraph, alpha:f64) -> {node_index -> f64}",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import rustworkx as rx; g=rx.PyDiGraph(); g.add_nodes_from([0,1]); print('rustworkx-ok', g.num_nodes())"
+    ],
+    "expect": "rustworkx-ok 2"
+  }
 }

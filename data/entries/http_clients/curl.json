@@ -1,0 +1,48 @@
+{
+  "id": "curl",
+  "name": "curl",
+  "kind": "external_tool",
+  "domain": "http_clients",
+  "languages": [
+    "C"
+  ],
+  "iface": [
+    "cli_pipe",
+    "c_abi"
+  ],
+  "license": "curl",
+  "visibility": "public",
+  "spec": {
+    "op": "URL x method x headers x body -> response bytes | headers",
+    "in": "url:str, -X method, -H header, -d body, -o path, -sS",
+    "out": "stdout:bytes | file | HTTP status via -w",
+    "cost": "O(n) T network-bound",
+    "props": [
+      "cli",
+      "lib"
+    ]
+  },
+  "entry": {
+    "binary": "curl",
+    "cmd": "curl -sS URL"
+  },
+  "build_or_install": "apt install curl | make && make install",
+  "tags": [
+    "http",
+    "https",
+    "client",
+    "transfer",
+    "url",
+    "cli"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/curl/curl",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "curl",
+      "--version"
+    ],
+    "expect": "curl"
+  }
+}

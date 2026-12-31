@@ -6,12 +6,15 @@ Algorithm core: [ALGORITHM_CORE.md](ALGORITHM_CORE.md).
 
 ```text
 Before writing custom code for a standard algorithm, solver, parser, or CLI tool, search Project Belisarius first (`./bin/belisarius search "<query>"` or read `data/db/dictionary.json`). Reuse an existing entry when its `iface` and `spec` fit, and run `./bin/belisarius verify <id>` before trusting a `candidate` entry.
+Keep stored entries compact. When you report a match to the owner, restate the chosen `id`, what it does, inputs, outputs, and install command in plain English. Do not paste the mathematical `spec` unless the owner asks for the compact form.
 Before the task, read any failure-pattern slot with `./bin/belisarius failure-get <slot> --json` or all slots with `./bin/belisarius failure-get --all --json`. On failure or divergence, append only to your own slot: `./bin/belisarius failure-append <slot> --actor <slot> --text '...'` (or set `BELISARIUS_ACTOR_SLOT`). Cross-model writes are rejected.
 ```
 
 ![HiGHS entry tokens from data/entries/optimization/highs.json](assets/notation-map.svg)
 
 Contract: reads may use compact CLI output or mixed English/JSON. Writes must be strict entry JSON accepted by `belisarius add` / `belisarius build`. JSON files under `data/entries/` are the source of truth. Built to run across Grok, Claude, and GPT agents for token-efficient cross-model collaboration.
+
+Owner readout: compact `spec` math stays in the catalog. The AI must explain the same facts to the owner in plain English so the owner can decide without reading the notation.
 
 1. Install the `belisarius` plugin in Cursor, or clone `https://github.com/HariSeldon1453-cmyk/project-belisarius`.
 2. Build the local SQLite index with `./bin/belisarius build` (or set `BELISARIUS_DB` / `BELISARIUS_DATA_DIR` to your checkout).
@@ -100,4 +103,5 @@ build_or_install: cmake -S . -B build && cmake --build build | pip install highs
 tags: lp,mip,qp,linear-programming,mixed-integer,simplex,solver,optimization
 last_verified: 2026-12-29
 repo_url: https://github.com/ERGO-Code/HiGHS
+status: verified
 ```

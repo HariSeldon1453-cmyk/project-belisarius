@@ -49,7 +49,7 @@ class TestBuildAndQuery(Sandbox):
     def test_build_outputs(self):
         self.assertTrue((self.data / "db" / "belisarius.sqlite").is_file())
         d = json.loads((self.data / "db" / "dictionary.json").read_text())
-        self.assertEqual(d["count"], 26)
+        self.assertEqual(d["count"], 41)
         ids = [e["id"] for e in d["entries"]]
         self.assertEqual(ids, sorted(ids))
 
@@ -91,7 +91,7 @@ class TestBuildAndQuery(Sandbox):
         self.assertEqual([e["id"] for e in res], ["mldsa-native"])
         r = run("list", "--iface", "rust_crate", "--json", data_dir=self.data)
         res = json.loads(r.stdout)
-        self.assertEqual(sorted(e["id"] for e in res), ["arkworks-algebra", "ast-grep", "gitoxide", "project-olympus", "sem-core", "tiktoken-rs"])
+        self.assertEqual(sorted(e["id"] for e in res), ["arkworks-algebra", "ast-grep", "axum", "clap", "gitoxide", "project-olympus", "reqwest", "sem-core", "serde-json", "tiktoken-rs"])
         r = run("search", "solver", "--iface", "smtlib2", "--json", data_dir=self.data)
         self.assertEqual([e["id"] for e in json.loads(r.stdout)], ["z3"])
         r = run("list", "--kind", "dataset_vectors", "--json", data_dir=self.data)
@@ -111,14 +111,14 @@ class TestBuildAndQuery(Sandbox):
     def test_stats(self):
         r = run("stats", "--json", data_dir=self.data)
         s = json.loads(r.stdout)
-        self.assertEqual(s["total"], 26)
-        self.assertEqual(s["by_kind"], {"dataset_vectors": 1, "external_library": 22, "external_tool": 3})
+        self.assertEqual(s["total"], 41)
+        self.assertEqual(s["by_kind"], {"dataset_vectors": 1, "external_library": 35, "external_tool": 5})
         self.assertIn("by_iface", s)
 
     def test_compact_output(self):
         r = run("list", data_dir=self.data)
         self.assertEqual(r.returncode, 0)
-        self.assertEqual(len(r.stdout.strip().splitlines()), 26)
+        self.assertEqual(len(r.stdout.strip().splitlines()), 41)
         self.assertIn("iface:", r.stdout)
 
 
@@ -129,7 +129,7 @@ class TestSql(Sandbox):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout), [
             {"id": eid, "iface": "rust_crate"}
-            for eid in ("arkworks-algebra", "ast-grep", "gitoxide", "project-olympus", "sem-core", "tiktoken-rs")
+            for eid in ("arkworks-algebra", "ast-grep", "axum", "clap", "gitoxide", "project-olympus", "reqwest", "sem-core", "serde-json", "tiktoken-rs")
         ])
         r = run("sql", "WITH c AS (SELECT domain, count(*) n FROM entries GROUP BY domain) SELECT * FROM c",
                 data_dir=self.data)
@@ -145,7 +145,7 @@ class TestSql(Sandbox):
             self.assertNotEqual(r.returncode, 0, stmt)
             self.assertIn("read-only", r.stderr, stmt)
         con = sqlite3.connect(self.data / "db" / "belisarius.sqlite")
-        self.assertEqual(con.execute("SELECT count(*) FROM entries").fetchone()[0], 26)
+        self.assertEqual(con.execute("SELECT count(*) FROM entries").fetchone()[0], 41)
         con.close()
 
 
@@ -245,7 +245,7 @@ class TestPathsAndRepo(unittest.TestCase):
             r = run("build", env_extra={"BELISARIUS_DATA_DIR": str(tmp)})
             self.assertEqual(r.returncode, 0, r.stderr)
             r = run("stats", "--json", env_extra={"BELISARIUS_DATA_DIR": str(tmp)})
-            self.assertEqual(json.loads(r.stdout)["total"], 26)
+            self.assertEqual(json.loads(r.stdout)["total"], 41)
             db = tmp / "custom.sqlite"
             r = run("build", env_extra={"BELISARIUS_DATA_DIR": str(tmp), "BELISARIUS_DB": str(db)})
             self.assertEqual(r.returncode, 0, r.stderr)
@@ -256,7 +256,7 @@ class TestPathsAndRepo(unittest.TestCase):
     def test_repo_entries_valid_and_no_prose(self):
         loaded, errs = validator.load_entries(ROOT / "data" / "entries")
         self.assertEqual(errs, [])
-        self.assertEqual(len(loaded), 26)
+        self.assertEqual(len(loaded), 41)
         for path, e in loaded:
             self.assertEqual(validator.validate_entry(e, str(path)), [], path)
             self.assertNotIn("summary", e)

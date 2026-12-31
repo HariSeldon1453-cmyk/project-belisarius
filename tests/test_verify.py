@@ -26,9 +26,12 @@ class TestProbeSchema(unittest.TestCase):
         self.assertIn("probe", validator.OPTIONAL)
         loaded, errs = validator.load_entries(ROOT / "data" / "entries")
         self.assertEqual(errs, [])
+        probed = 0
         for path, e in loaded:
-            self.assertNotIn("probe", e, path)
             self.assertEqual(validator.validate_entry(e, str(path)), [], path)
+            if "probe" in e:
+                probed += 1
+        self.assertGreater(probed, 0)
 
     def test_valid_probe_accepted(self):
         e = copy.deepcopy(self.base)
@@ -54,12 +57,11 @@ class TestProbeSchema(unittest.TestCase):
 
 
 class TestVerifyCli(Sandbox):
-    def _write_probe(self, eid, probe, status=None):
+    def _write_probe(self, eid, probe, status="candidate"):
         path = self.entry_path(eid)
         e = json.loads(path.read_text())
         e["probe"] = probe
-        if status is not None:
-            e["status"] = status
+        e["status"] = status
         path.write_text(json.dumps(e, indent=2) + "\n")
         return path
 

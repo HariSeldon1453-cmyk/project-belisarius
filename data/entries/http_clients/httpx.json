@@ -1,0 +1,49 @@
+{
+  "id": "httpx",
+  "name": "HTTPX",
+  "kind": "external_library",
+  "domain": "http_clients",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg",
+    "cli_pipe"
+  ],
+  "license": "BSD-3-Clause",
+  "visibility": "public",
+  "spec": {
+    "op": "HTTP request(method, url, headers, body) -> response(status, headers, body)",
+    "in": "method:str, url:str, headers?, content|json|data?, timeout:f64",
+    "out": "Response{status_code:int, headers, content:bytes, text:str}",
+    "cost": "O(n) T network-bound; O(n) S body",
+    "props": [
+      "lib",
+      "cli"
+    ]
+  },
+  "entry": {
+    "header": "httpx",
+    "symbol": "request"
+  },
+  "build_or_install": "pip install httpx",
+  "tags": [
+    "http",
+    "https",
+    "client",
+    "asyncio",
+    "http2",
+    "request"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/encode/httpx",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import httpx; print('httpx-ok', httpx.__name__)"
+    ],
+    "expect": "httpx-ok httpx"
+  }
+}

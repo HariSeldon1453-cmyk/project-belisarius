@@ -35,7 +35,7 @@ class TestFailurePatternsRepo(unittest.TestCase):
         self.assertEqual(got.returncode, 0, got.stderr)
         self.assertEqual(json.loads(got.stdout)["body"], verbatim)
         self.assertEqual(run("check").returncode, 0)
-        self.assertEqual(len(list((ROOT / "data" / "entries").rglob("*.json"))), 26)
+        self.assertEqual(len(list((ROOT / "data" / "entries").rglob("*.json"))), 41)
 
 
 class TestFailurePatternLoop(Sandbox):

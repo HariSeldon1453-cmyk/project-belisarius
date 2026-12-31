@@ -4,7 +4,7 @@ This note describes only behavior present in the current tree. JSON files under 
 
 ## 1. Normalized FTS5 symbolic retrieval
 
-`schema/belisarius.sql` creates `entries_fts` with a `search_text` column and `tokenize = 'unicode61 tokenchars ''_'''`.
+`schema/belisarius.sql` creates `entries_fts` with a `search_text` column and `tokenize = 'porter unicode61 tokenchars ''_'''`. Porter stemming lets morphological queries such as `tokenize` match indexed tokens such as `tokenizer`.
 
 `belisarius/storage.py`:
 

@@ -1,0 +1,53 @@
+{
+  "id": "sqlite3",
+  "name": "SQLite",
+  "kind": "external_library",
+  "domain": "databases",
+  "languages": [
+    "C",
+    "Python"
+  ],
+  "iface": [
+    "c_abi",
+    "cli_pipe",
+    "python_pkg"
+  ],
+  "license": "blessing",
+  "visibility": "public",
+  "spec": {
+    "op": "SQL x db -> rows | changes; ACID embedded relational store",
+    "in": "sql:str, params?, path:':memory:'|file",
+    "out": "rows:tuple[] | rowcount:int",
+    "cost": "query-plan dependent T; O(|db|) S disk",
+    "props": [
+      "det",
+      "exact",
+      "lib",
+      "cli"
+    ]
+  },
+  "entry": {
+    "header": "sqlite3.h",
+    "symbol": "sqlite3_exec"
+  },
+  "build_or_install": "apt install sqlite3 libsqlite3-dev | python3 -c 'import sqlite3'",
+  "tags": [
+    "sql",
+    "sqlite",
+    "embedded",
+    "relational",
+    "database",
+    "acid"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/sqlite/sqlite",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "sqlite3",
+      ":memory:",
+      "select 'sqlite-ok';"
+    ],
+    "expect": "sqlite-ok"
+  }
+}

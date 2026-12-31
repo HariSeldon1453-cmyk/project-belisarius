@@ -1,0 +1,40 @@
+{
+  "id": "serde-json",
+  "name": "serde_json",
+  "kind": "external_library",
+  "domain": "serialization",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "T <-> json:str|bytes|Value; Value = Null|Bool|Number|String|Array|Object",
+    "in": "T:Serialize | json:&str|&[u8]",
+    "out": "String|Vec<u8>|Value | T:Deserialize",
+    "cost": "O(n) T; O(n) S",
+    "props": [
+      "det",
+      "exact",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "serde_json",
+    "symbol": "to_string"
+  },
+  "build_or_install": "cargo add serde_json",
+  "tags": [
+    "json",
+    "serialize",
+    "deserialize",
+    "parser",
+    "serde"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/serde-rs/json",
+  "status": "verified"
+}

@@ -43,10 +43,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/ast-grep/ast-grep",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "0.51.4",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage1_ast",
   "io_contract": "(AST, Matcher) -> Iterator<NodeMatch>",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import ast_grep_py; print('ast-grep-ok')"
+    ],
+    "expect": "ast-grep-ok"
+  }
 }
