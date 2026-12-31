@@ -1,5 +1,11 @@
 # Quick Start (Cursor Plugin)
 
+## Copy-Paste Starter Prompt
+
+```text
+Before writing custom code for a standard algorithm, solver, parser, or CLI tool, search Project Belisarius first (`./bin/belisarius search "<query>"` or read `data/db/dictionary.json`). Reuse an existing entry when its `iface` and `spec` fit, and run `./bin/belisarius verify <id>` before trusting a `candidate` entry.
+```
+
 ![HiGHS entry tokens from data/entries/optimization/highs.json](assets/notation-map.svg)
 
 Contract: reads may use compact CLI output or mixed English/JSON. Writes must be strict entry JSON accepted by `belisarius add` / `belisarius build`. JSON files under `data/entries/` are the source of truth. Built to run across Grok, Claude, and GPT agents for token-efficient cross-model collaboration.
