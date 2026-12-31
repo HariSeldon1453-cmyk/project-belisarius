@@ -1,0 +1,57 @@
+{
+  "id": "fips-180-4",
+  "name": "FIPS 180-4 SHS",
+  "kind": "external_library",
+  "domain": "cryptography",
+  "languages": [
+    "C",
+    "Python"
+  ],
+  "iface": [
+    "c_abi",
+    "python_pkg",
+    "cli_pipe"
+  ],
+  "license": "public-domain-USGov",
+  "visibility": "public",
+  "spec": {
+    "op": "M:bits -> digest: SHA-1|SHA-224|SHA-256|SHA-384|SHA-512|SHA-512/224|SHA-512/256",
+    "in": "message:bytes; alg in {SHA-1,SHA-224,SHA-256,SHA-384,SHA-512,SHA-512/224,SHA-512/256}",
+    "out": "digest: 160|224|256|384|512 bits",
+    "cost": "O(|M|) T; O(1) S digest",
+    "props": [
+      "det",
+      "exact",
+      "lib",
+      "cli"
+    ]
+  },
+  "entry": {
+    "header": "hashlib",
+    "symbol": "sha256"
+  },
+  "build_or_install": "python3 -c 'import hashlib' | openssl dgst -sha256",
+  "tags": [
+    "sha256",
+    "sha512",
+    "sha1",
+    "hash",
+    "fips180",
+    "digest"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+  "status": "verified",
+  "refs": [
+    "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+    "FIPS 180-4"
+  ],
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import hashlib; print(hashlib.sha256(b'abc').hexdigest())"
+    ],
+    "expect": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  }
+}

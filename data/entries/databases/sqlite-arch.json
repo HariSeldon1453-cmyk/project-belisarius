@@ -1,0 +1,54 @@
+{
+  "id": "sqlite-arch",
+  "name": "SQLite",
+  "kind": "external_library",
+  "domain": "databases",
+  "languages": [
+    "C"
+  ],
+  "iface": [
+    "c_abi",
+    "cli_pipe"
+  ],
+  "license": "blessing",
+  "visibility": "public",
+  "spec": {
+    "op": "SQL text -> bytecode -> rows; db file = B-trees of pages",
+    "in": "sql:str | db path; page_size: 512..65536",
+    "out": "rows | changes; bytecode via sqlite3_prepare_v2/sqlite3_step",
+    "cost": "query-plan dependent T; page I/O S",
+    "props": [
+      "det",
+      "exact",
+      "lib",
+      "cli"
+    ]
+  },
+  "entry": {
+    "header": "sqlite3.h",
+    "symbol": "sqlite3_prepare_v2"
+  },
+  "build_or_install": "apt install sqlite3 libsqlite3-dev",
+  "tags": [
+    "sql",
+    "sqlite",
+    "btree",
+    "bytecode",
+    "pager",
+    "vfs"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/sqlite/sqlite",
+  "status": "verified",
+  "refs": [
+    "https://www.sqlite.org/arch.html"
+  ],
+  "probe": {
+    "cmd": [
+      "sqlite3",
+      ":memory:",
+      "select 'sqlite-ok';"
+    ],
+    "expect": "sqlite-ok"
+  }
+}

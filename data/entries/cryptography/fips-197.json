@@ -1,0 +1,53 @@
+{
+  "id": "fips-197",
+  "name": "FIPS 197 AES",
+  "kind": "external_tool",
+  "domain": "cryptography",
+  "languages": [
+    "C"
+  ],
+  "iface": [
+    "cli_pipe"
+  ],
+  "license": "public-domain-USGov",
+  "visibility": "public",
+  "spec": {
+    "op": "AES-128|AES-192|AES-256: (in:128b, key) <-> out:128b; Nr=10|12|14",
+    "in": "block:u8[16], key:u8[16|24|32], Nr, round keys from KEYEXPANSION",
+    "out": "block:u8[16]",
+    "cost": "O(Nr) T per 16-byte block; O(Nr) S key schedule",
+    "props": [
+      "det",
+      "exact",
+      "cli"
+    ]
+  },
+  "entry": {
+    "binary": "openssl",
+    "cmd": "openssl enc -aes-128-cbc -K <hex> -iv <hex>"
+  },
+  "build_or_install": "apt install openssl",
+  "tags": [
+    "aes",
+    "aes-128",
+    "aes-256",
+    "block-cipher",
+    "fips197",
+    "rijndael"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://csrc.nist.gov/pubs/fips/197/final",
+  "status": "verified",
+  "refs": [
+    "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+    "FIPS 197"
+  ],
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import subprocess; key='000102030405060708090a0b0c0d0e0f'; iv='0'*32; pt=b'aes-ok-plain-16b'; ct=subprocess.check_output(['openssl','enc','-aes-128-cbc','-K',key,'-iv',iv,'-nopad'], input=pt); out=subprocess.check_output(['openssl','enc','-d','-aes-128-cbc','-K',key,'-iv',iv,'-nopad'], input=ct); print(out.decode())"
+    ],
+    "expect": "aes-ok-plain-16b"
+  }
+}

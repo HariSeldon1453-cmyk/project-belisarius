@@ -41,7 +41,7 @@ class TestDictionaryLifecycle(Sandbox):
         entries = []
         for path in sorted((self.data / "entries").rglob("*.json")):
             entries.append(json.loads(path.read_text()))
-        self.assertEqual(len(entries), 42)
+        self.assertEqual(len(entries), 45)
         self.assertTrue(all(e.get("status") in validator.STATUSES for e in entries))
         self.assertTrue(any(e.get("status") == "verified" for e in entries))
         self.assertFalse(any(e.get("status") is None for e in entries))
