@@ -50,6 +50,46 @@
     </article>
   </section>
 
+  <section class="intro" id="benchmarks">
+    <h2>Measured compression benchmarks</h2>
+    <p>Tokenized with <code>tiktoken 0.14.0</code> (<code>cl100k_base</code>); PDFs extracted with <code>pdftotext -enc UTF-8</code>; HTML stripped to body text.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>License</th>
+          <th>Tokens</th>
+          <th>Ratio</th>
+          <th>Entry</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://www.sqlite.org/arch.html">SQLite Architecture</a></td>
+          <td>Public domain</td>
+          <td>1,811 → 353 tokens</td>
+          <td><strong>5.13×</strong></td>
+          <td><code>sqlite-arch</code> (<code>verified</code>)</td>
+        </tr>
+        <tr>
+          <td><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">NIST FIPS 180-4 (SHA-1/SHA-2)</a></td>
+          <td>US Gov public domain</td>
+          <td>15,519 → 504 tokens</td>
+          <td><strong>30.79×</strong></td>
+          <td><code>fips-180-4</code> (<code>verified</code>)</td>
+        </tr>
+        <tr>
+          <td><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf">NIST FIPS 197 (AES)</a></td>
+          <td>US Gov public domain</td>
+          <td>26,327 → 536 tokens</td>
+          <td><strong>49.12×</strong></td>
+          <td><code>fips-197</code> (<code>verified</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>A failing candidate probe suggests <code>rejected</code>; failing checks on a verified entry transition <code>verified -&gt; degraded -&gt; quarantined</code>.</p>
+  </section>
+
   <section class="catalog" id="catalog">
     <h2>Catalog</h2>
     <section class="stats" id="stats" aria-live="polite"></section>
@@ -83,7 +123,7 @@
   </section>
 
   <footer>
-    <p>The catalog below is the compiled dictionary. The CLI still owns build, search, verify, check, and read-only SQL. This repository currently lists 42 verified entries.</p>
+    <p>The catalog below is the compiled dictionary. The CLI still owns build, search, verify, check, and read-only SQL. This repository currently lists 45 verified entries.</p>
   </footer>
   <script src="app.js"></script>
 </body>

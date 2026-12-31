@@ -49,7 +49,7 @@ class TestBuildAndQuery(Sandbox):
     def test_build_outputs(self):
         self.assertTrue((self.data / "db" / "belisarius.sqlite").is_file())
         d = json.loads((self.data / "db" / "dictionary.json").read_text())
-        self.assertEqual(d["count"], 42)
+        self.assertEqual(d["count"], 45)
         ids = [e["id"] for e in d["entries"]]
         self.assertEqual(ids, sorted(ids))
 
@@ -111,14 +111,14 @@ class TestBuildAndQuery(Sandbox):
     def test_stats(self):
         r = run("stats", "--json", data_dir=self.data)
         s = json.loads(r.stdout)
-        self.assertEqual(s["total"], 42)
-        self.assertEqual(s["by_kind"], {"dataset_vectors": 1, "external_library": 35, "external_tool": 6})
+        self.assertEqual(s["total"], 45)
+        self.assertEqual(s["by_kind"], {"dataset_vectors": 1, "external_library": 37, "external_tool": 7})
         self.assertIn("by_iface", s)
 
     def test_compact_output(self):
         r = run("list", data_dir=self.data)
         self.assertEqual(r.returncode, 0)
-        self.assertEqual(len(r.stdout.strip().splitlines()), 42)
+        self.assertEqual(len(r.stdout.strip().splitlines()), 45)
         self.assertIn("iface:", r.stdout)
 
 
@@ -145,7 +145,7 @@ class TestSql(Sandbox):
             self.assertNotEqual(r.returncode, 0, stmt)
             self.assertIn("read-only", r.stderr, stmt)
         con = sqlite3.connect(self.data / "db" / "belisarius.sqlite")
-        self.assertEqual(con.execute("SELECT count(*) FROM entries").fetchone()[0], 42)
+        self.assertEqual(con.execute("SELECT count(*) FROM entries").fetchone()[0], 45)
         con.close()
 
 
@@ -245,7 +245,7 @@ class TestPathsAndRepo(unittest.TestCase):
             r = run("build", env_extra={"BELISARIUS_DATA_DIR": str(tmp)})
             self.assertEqual(r.returncode, 0, r.stderr)
             r = run("stats", "--json", env_extra={"BELISARIUS_DATA_DIR": str(tmp)})
-            self.assertEqual(json.loads(r.stdout)["total"], 42)
+            self.assertEqual(json.loads(r.stdout)["total"], 45)
             db = tmp / "custom.sqlite"
             r = run("build", env_extra={"BELISARIUS_DATA_DIR": str(tmp), "BELISARIUS_DB": str(db)})
             self.assertEqual(r.returncode, 0, r.stderr)
@@ -256,12 +256,12 @@ class TestPathsAndRepo(unittest.TestCase):
     def test_repo_entries_valid_and_no_prose(self):
         loaded, errs = validator.load_entries(ROOT / "data" / "entries")
         self.assertEqual(errs, [])
-        self.assertEqual(len(loaded), 42)
+        self.assertEqual(len(loaded), 45)
         for path, e in loaded:
             self.assertEqual(validator.validate_entry(e, str(path)), [], path)
             self.assertNotIn("summary", e)
             self.assertNotIn("description", e)
-            self.assertTrue(e["repo_url"].startswith("https://github.com/"))
+            self.assertTrue(e["repo_url"].startswith("https://"))
 
     def test_no_local_c_sources(self):
         for d in ("include", "src", "tests/c"):
@@ -282,8 +282,8 @@ class TestPathsAndRepo(unittest.TestCase):
         web = (ROOT / "web" / "data" / "dictionary.json").read_bytes()
         self.assertEqual(web, compiled)
         data = json.loads(web)
-        self.assertEqual(data["count"], 42)
-        self.assertEqual(len(data["entries"]), 42)
+        self.assertEqual(data["count"], 45)
+        self.assertEqual(len(data["entries"]), 45)
         self.assertTrue(all(e.get("status") == "verified" for e in data["entries"]))
 
     def test_project_belisarius_searchable_and_verified(self):
@@ -298,6 +298,25 @@ class TestPathsAndRepo(unittest.TestCase):
         self.assertEqual(entry["status"], "verified")
         self.assertEqual(entry["domain"], "systems_tooling")
         self.assertEqual(entry["kind"], "external_tool")
+
+    def test_public_domain_benchmark_entries_searchable_and_verified(self):
+        expected = {
+            "sqlite-arch": ("databases", "external_library"),
+            "fips-180-4": ("cryptography", "external_library"),
+            "fips-197": ("cryptography", "external_tool"),
+        }
+        for eid, (domain, kind) in expected.items():
+            r = run("search", eid, "--json")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            hits = json.loads(r.stdout)
+            self.assertIn(eid, {e["id"] for e in hits})
+            got = run("get", eid, "--json")
+            self.assertEqual(got.returncode, 0, got.stderr)
+            entry = json.loads(got.stdout)
+            self.assertEqual(entry["id"], eid)
+            self.assertEqual(entry["status"], "verified")
+            self.assertEqual(entry["domain"], domain)
+            self.assertEqual(entry["kind"], kind)
 
 
 if __name__ == "__main__":

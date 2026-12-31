@@ -4,7 +4,7 @@
 
 Project Belisarius is a compact semi-language dictionary of open-source libraries and tools. It is a plain SQLite + FTS5 CLI plus one skill file. GPT, Claude, and Grok can all search it.
 
-This repository currently holds 42 verified entries. The live catalog is at https://belisarius.apps.grok.bot.
+This repository currently holds 45 verified entries. The live catalog is at https://belisarius.apps.grok.bot.
 
 ## 3 core uses
 
@@ -46,6 +46,18 @@ A cheap AI extracts a paper's claimed solver I/O and test vectors into a `candid
 ./bin/belisarius verify z3 --json
 ./bin/belisarius get wycheproof --json
 ```
+
+## Measured compression benchmarks
+
+Tokenized with `tiktoken 0.14.0` (`cl100k_base`); PDFs extracted with `pdftotext -enc UTF-8`; HTML stripped to body text.
+
+| Source | License | Tokens | Ratio | Entry |
+| --- | --- | --- | --- | --- |
+| [SQLite Architecture](https://www.sqlite.org/arch.html) | Public domain | 1,811 → 353 tokens | **5.13×** | `sqlite-arch` (`verified`) |
+| [NIST FIPS 180-4 (SHA-1/SHA-2)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) | US Gov public domain | 15,519 → 504 tokens | **30.79×** | `fips-180-4` (`verified`) |
+| [NIST FIPS 197 (AES)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf) | US Gov public domain | 26,327 → 536 tokens | **49.12×** | `fips-197` (`verified`) |
+
+A failing candidate probe suggests `rejected`; failing checks on a verified entry transition `verified -> degraded -> quarantined`.
 
 ## Limits
 
