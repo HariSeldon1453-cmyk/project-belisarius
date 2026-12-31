@@ -82,6 +82,7 @@ schema/belisarius.sql := entries, entry_languages, entry_iface, entry_props, ent
 ```text
 .cursor-plugin/plugin.json   # Cursor / Grok Build plugin manifest (name: belisarius)
 rules/ commands/ skills/     # cybernetic-loop rules, /verify-entry, /sync-feedback, dictionary skill
+.cursor/skills/ .agents/skills/  # discoverable belisarius-dictionary skill
 LICENSE                      # MIT
 ```
 
