@@ -42,10 +42,19 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/openai/tiktoken",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "0.14.0",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage3_tokenizer",
   "io_contract": "str -> Encoding; str -> int[]",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import tiktoken; enc=tiktoken.get_encoding('cl100k_base'); ids=enc.encode('hello'); assert enc.decode(ids)=='hello'; print('tiktoken-ok')"
+    ],
+    "expect": "tiktoken-ok",
+    "timeout_s": 20
+  }
 }

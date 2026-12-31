@@ -58,12 +58,16 @@ class TestCodeMapEntries(Sandbox):
                     e = self.load(eid)
                     self.assertEqual(validator.validate_entry(e), [])
                     self.assertEqual(self.query("get", eid), e)
+                    self.assertEqual(e["status"], "verified")
                     for field in FIELDS:
+                        if field == "status":
+                            continue
                         self.assertNotIn(field, e)
                     row = con.execute(
                         "SELECT " + ",".join(FIELDS) + " FROM entries WHERE id=?", (eid,)
                     ).fetchone()
-                    self.assertEqual(row, (None,) * len(FIELDS))
+                    expected = tuple("verified" if field == "status" else None for field in FIELDS)
+                    self.assertEqual(row, expected)
 
     def test_new_entries_round_trip(self):
         dictionary = json.loads((self.data / "db" / "dictionary.json").read_text())
@@ -75,7 +79,7 @@ class TestCodeMapEntries(Sandbox):
                     e = self.load(eid)
                     self.assertEqual((e["core_path"], e["core_symbol"]), (path, symbol))
                     self.assertIn(e["source_tier"], validator.SOURCE_TIERS)
-                    self.assertEqual(e["status"], "candidate")
+                    self.assertEqual(e["status"], "verified")
                     self.assertEqual(e["verified_by"], "direct_read")
                     self.assertEqual(e["license_checked_at"], "2026-12-29")
                     self.assertEqual(validator.validate_entry(e), [])
@@ -168,11 +172,12 @@ class TestCodeMapEntries(Sandbox):
                 self.assertIn(("flint",), rows)
 
     def test_filters_and_text_output(self):
-        candidates = self.query("list", "--status", "candidate")
-        self.assertEqual({e["id"] for e in candidates}, set(NEW))
+        verified = self.query("list", "--status", "verified")
+        self.assertTrue(set(NEW) <= {e["id"] for e in verified})
+        self.assertEqual(self.query("list", "--status", "candidate"), [])
         specialized = self.query("list", "--source-tier", "tier3_specialized")
         self.assertEqual({e["id"] for e in specialized}, {"kneed", "paretoset"})
-        filtered = self.query("search", "pagerank", "--source-tier", "tier1_canonical", "--status", "candidate")
+        filtered = self.query("search", "pagerank", "--source-tier", "tier1_canonical", "--status", "verified")
         self.assertEqual([e["id"] for e in filtered], ["networkx"])
         r = run("get", "pymoo", data_dir=self.data)
         self.assertEqual(r.returncode, 0, r.stderr)

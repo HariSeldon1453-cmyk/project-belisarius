@@ -1,0 +1,40 @@
+{
+  "id": "zod",
+  "name": "Zod",
+  "kind": "external_library",
+  "domain": "schema_cli",
+  "languages": [
+    "TypeScript",
+    "JavaScript"
+  ],
+  "iface": [
+    "cli_pipe"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "data x ZodType -> parsed T | ZodError",
+    "in": "unknown, schema:ZodType",
+    "out": "T | ZodError",
+    "cost": "O(n) T; O(n) S",
+    "props": [
+      "det",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "zod",
+    "symbol": "ZodType"
+  },
+  "build_or_install": "npm install zod",
+  "tags": [
+    "schema",
+    "validation",
+    "typescript",
+    "parser",
+    "json"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/colinhacks/zod",
+  "status": "verified"
+}

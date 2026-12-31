@@ -40,10 +40,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/arvkevi/kneed",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "v0.9.0",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage4_pareto",
   "io_contract": "(f64[n], f64[n]) -> f64|None",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "from kneed import KneeLocator; print('kneed-ok', KneeLocator.__name__)"
+    ],
+    "expect": "kneed-ok KneeLocator"
+  }
 }

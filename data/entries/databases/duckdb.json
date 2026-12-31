@@ -1,0 +1,52 @@
+{
+  "id": "duckdb",
+  "name": "DuckDB",
+  "kind": "external_library",
+  "domain": "databases",
+  "languages": [
+    "C++",
+    "Python"
+  ],
+  "iface": [
+    "cpp_lib",
+    "python_pkg",
+    "cli_pipe"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "SQL x tables|files -> rows; columnar OLAP embedded engine",
+    "in": "sql:str, path:':memory:'|file, parquet|csv?",
+    "out": "rows | relation",
+    "cost": "vectorized O(n) T typical; O(n) S",
+    "props": [
+      "lib",
+      "cli",
+      "parallel"
+    ]
+  },
+  "entry": {
+    "header": "duckdb",
+    "symbol": "connect"
+  },
+  "build_or_install": "pip install duckdb | cmake -S . -B build && cmake --build build",
+  "tags": [
+    "sql",
+    "olap",
+    "embedded",
+    "columnar",
+    "database",
+    "analytics"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/duckdb/duckdb",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import duckdb; print('duckdb-ok', duckdb.connect(':memory:').execute('select 1').fetchone()[0])"
+    ],
+    "expect": "duckdb-ok 1"
+  }
+}

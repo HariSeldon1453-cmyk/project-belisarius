@@ -38,5 +38,14 @@
     "zstd"
   ],
   "last_verified": "2026-12-29",
-  "repo_url": "https://github.com/facebook/zstd"
+  "repo_url": "https://github.com/facebook/zstd",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import zstandard as z; c=z.ZstdCompressor(level=1); raw=b'abc'; assert z.ZstdDecompressor().decompress(c.compress(raw))==raw; print('zstd-ok')"
+    ],
+    "expect": "zstd-ok"
+  }
 }

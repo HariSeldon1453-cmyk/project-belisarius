@@ -1,0 +1,38 @@
+{
+  "id": "axum",
+  "name": "axum",
+  "kind": "external_library",
+  "domain": "web_api",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate"
+  ],
+  "license": "MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "Request x Router -> Response; extractors -> handler -> IntoResponse",
+    "in": "Router, Request, extractors, State",
+    "out": "Response",
+    "cost": "O(n) T request-bound",
+    "props": [
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "axum",
+    "symbol": "Router"
+  },
+  "build_or_install": "cargo add axum",
+  "tags": [
+    "http",
+    "api",
+    "web",
+    "tokio",
+    "framework"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/tokio-rs/axum",
+  "status": "verified"
+}

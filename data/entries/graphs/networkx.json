@@ -40,10 +40,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/networkx/networkx",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "networkx-3.7",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage2_centrality",
   "io_contract": "(Graph|DiGraph, alpha:f64) -> {node -> f64}",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import networkx as nx; G=nx.path_graph(3); print('networkx-ok', nx.number_connected_components(G))"
+    ],
+    "expect": "networkx-ok 1"
+  }
 }

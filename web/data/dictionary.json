@@ -1,5 +1,5 @@
 {
-  "count": 26,
+  "count": 41,
   "entries": [
     {
       "build_or_install": "cargo add ark-ff ark-ec ark-poly",
@@ -32,6 +32,7 @@
           "exact"
         ]
       },
+      "status": "verified",
       "tags": [
         "finite-field",
         "elliptic-curve",
@@ -67,6 +68,14 @@
       "license": "MIT",
       "license_checked_at": "2026-12-29",
       "name": "ast-grep",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import ast_grep_py; print('ast-grep-ok')"
+        ],
+        "expect": "ast-grep-ok"
+      },
       "repo_url": "https://github.com/ast-grep/ast-grep",
       "role": "codemap.stage1_ast",
       "source_tier": "tier1_canonical",
@@ -80,7 +89,7 @@
           "cli"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage1",
@@ -92,6 +101,231 @@
       ],
       "verified_by": "direct_read",
       "version_pin": "0.51.4",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add axum",
+      "domain": "web_api",
+      "entry": {
+        "header": "axum",
+        "symbol": "Router"
+      },
+      "id": "axum",
+      "iface": [
+        "rust_crate"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT",
+      "name": "axum",
+      "repo_url": "https://github.com/tokio-rs/axum",
+      "spec": {
+        "cost": "O(n) T request-bound",
+        "in": "Router, Request, extractors, State",
+        "op": "Request x Router -> Response; extractors -> handler -> IntoResponse",
+        "out": "Response",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "http",
+        "api",
+        "web",
+        "tokio",
+        "framework"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add clap",
+      "domain": "schema_cli",
+      "entry": {
+        "header": "clap",
+        "symbol": "Parser"
+      },
+      "id": "clap",
+      "iface": [
+        "rust_crate"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT OR Apache-2.0",
+      "name": "clap",
+      "repo_url": "https://github.com/clap-rs/clap",
+      "spec": {
+        "cost": "O(|argv|) T",
+        "in": "argv:OsString[], Command | derive(Parser)",
+        "op": "argv x Command|Parser -> matches | error; help/usage generation",
+        "out": "ArgMatches | T | Error",
+        "props": [
+          "det",
+          "lib",
+          "cli"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "cli",
+        "parser",
+        "argv",
+        "flags",
+        "help"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install curl | make && make install",
+      "domain": "http_clients",
+      "entry": {
+        "binary": "curl",
+        "cmd": "curl -sS URL"
+      },
+      "id": "curl",
+      "iface": [
+        "cli_pipe",
+        "c_abi"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "C"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "curl",
+      "name": "curl",
+      "probe": {
+        "cmd": [
+          "curl",
+          "--version"
+        ],
+        "expect": "curl"
+      },
+      "repo_url": "https://github.com/curl/curl",
+      "spec": {
+        "cost": "O(n) T network-bound",
+        "in": "url:str, -X method, -H header, -d body, -o path, -sS",
+        "op": "URL x method x headers x body -> response bytes | headers",
+        "out": "stdout:bytes | file | HTTP status via -w",
+        "props": [
+          "cli",
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "http",
+        "https",
+        "client",
+        "transfer",
+        "url",
+        "cli"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install duckdb | cmake -S . -B build && cmake --build build",
+      "domain": "databases",
+      "entry": {
+        "header": "duckdb",
+        "symbol": "connect"
+      },
+      "id": "duckdb",
+      "iface": [
+        "cpp_lib",
+        "python_pkg",
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C++",
+        "Python"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT",
+      "name": "DuckDB",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import duckdb; print('duckdb-ok', duckdb.connect(':memory:').execute('select 1').fetchone()[0])"
+        ],
+        "expect": "duckdb-ok 1"
+      },
+      "repo_url": "https://github.com/duckdb/duckdb",
+      "spec": {
+        "cost": "vectorized O(n) T typical; O(n) S",
+        "in": "sql:str, path:':memory:'|file, parquet|csv?",
+        "op": "SQL x tables|files -> rows; columnar OLAP embedded engine",
+        "out": "rows | relation",
+        "props": [
+          "lib",
+          "cli",
+          "parallel"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "sql",
+        "olap",
+        "embedded",
+        "columnar",
+        "database",
+        "analytics"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install fastapi",
+      "domain": "web_api",
+      "entry": {
+        "header": "fastapi",
+        "symbol": "FastAPI"
+      },
+      "id": "fastapi",
+      "iface": [
+        "python_pkg"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT",
+      "name": "FastAPI",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "from fastapi import FastAPI; app=FastAPI(); print('fastapi-ok', app.__class__.__name__)"
+        ],
+        "expect": "fastapi-ok FastAPI"
+      },
+      "repo_url": "https://github.com/fastapi/fastapi",
+      "spec": {
+        "cost": "O(n) T request-bound",
+        "in": "Request, path params, body:BaseModel",
+        "op": "HTTP request x path ops -> response; OpenAPI schema from type hints",
+        "out": "Response | JSON | OpenAPI",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "http",
+        "api",
+        "web",
+        "openapi",
+        "asgi",
+        "framework"
+      ],
       "visibility": "public"
     },
     {
@@ -125,6 +359,7 @@
           "lib"
         ]
       },
+      "status": "verified",
       "tags": [
         "number-theory",
         "polynomial",
@@ -170,6 +405,7 @@
           "cli"
         ]
       },
+      "status": "verified",
       "tags": [
         "lattice",
         "lll",
@@ -215,7 +451,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage2",
@@ -265,6 +501,7 @@
           "parallel"
         ]
       },
+      "status": "verified",
       "tags": [
         "lp",
         "mip",
@@ -274,6 +511,94 @@
         "simplex",
         "solver",
         "optimization"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "npm install hono",
+      "domain": "web_api",
+      "entry": {
+        "header": "hono",
+        "symbol": "Hono"
+      },
+      "id": "hono",
+      "iface": [
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT",
+      "name": "Hono",
+      "repo_url": "https://github.com/honojs/hono",
+      "spec": {
+        "cost": "O(n) T request-bound",
+        "in": "Request, Context, middleware[]",
+        "op": "Request x routes -> Response; Web-standard fetch handler",
+        "out": "Response",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "http",
+        "api",
+        "web",
+        "javascript",
+        "framework"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install httpx",
+      "domain": "http_clients",
+      "entry": {
+        "header": "httpx",
+        "symbol": "request"
+      },
+      "id": "httpx",
+      "iface": [
+        "python_pkg",
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "BSD-3-Clause",
+      "name": "HTTPX",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import httpx; print('httpx-ok', httpx.__name__)"
+        ],
+        "expect": "httpx-ok httpx"
+      },
+      "repo_url": "https://github.com/encode/httpx",
+      "spec": {
+        "cost": "O(n) T network-bound; O(n) S body",
+        "in": "method:str, url:str, headers?, content|json|data?, timeout:f64",
+        "op": "HTTP request(method, url, headers, body) -> response(status, headers, body)",
+        "out": "Response{status_code:int, headers, content:bytes, text:str}",
+        "props": [
+          "lib",
+          "cli"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "http",
+        "https",
+        "client",
+        "asyncio",
+        "http2",
+        "request"
       ],
       "visibility": "public"
     },
@@ -306,6 +631,7 @@
           "rand"
         ]
       },
+      "status": "verified",
       "tags": [
         "benchmark",
         "timing",
@@ -344,6 +670,7 @@
           "lib"
         ]
       },
+      "status": "verified",
       "tags": [
         "graph",
         "shortest-path",
@@ -351,6 +678,54 @@
         "centrality",
         "community",
         "network"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install jq | ./configure && make && make install",
+      "domain": "serialization",
+      "entry": {
+        "binary": "jq",
+        "cmd": "jq -c '.'"
+      },
+      "id": "jq",
+      "iface": [
+        "cli_pipe"
+      ],
+      "kind": "external_tool",
+      "languages": [
+        "C"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT",
+      "name": "jq",
+      "probe": {
+        "cmd": [
+          "jq",
+          "-c",
+          "."
+        ],
+        "expect": "{\"ok\":true}",
+        "input": "{\"ok\":true}"
+      },
+      "repo_url": "https://github.com/jqlang/jq",
+      "spec": {
+        "cost": "O(n) T typical; O(n) S",
+        "in": "filter:str, json:stdin|file, flags (-c, -r, -e, --arg)",
+        "op": "json x filter -> json|text stream",
+        "out": "json:stream | raw text",
+        "props": [
+          "det",
+          "cli"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "json",
+        "filter",
+        "parser",
+        "query",
+        "cli"
       ],
       "visibility": "public"
     },
@@ -376,6 +751,14 @@
       "license": "BSD-3-Clause",
       "license_checked_at": "2026-12-29",
       "name": "kneed",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "from kneed import KneeLocator; print('kneed-ok', KneeLocator.__name__)"
+        ],
+        "expect": "kneed-ok KneeLocator"
+      },
       "repo_url": "https://github.com/arvkevi/kneed",
       "role": "codemap.stage4_pareto",
       "source_tier": "tier3_specialized",
@@ -389,7 +772,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage4",
@@ -426,6 +809,14 @@
       "license": "MIT",
       "license_checked_at": "2026-12-29",
       "name": "lizard",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import lizard; print('lizard-ok', hasattr(lizard, 'analyze'))"
+        ],
+        "expect": "lizard-ok True"
+      },
       "repo_url": "https://github.com/terryyin/lizard",
       "role": "codemap.stage2_complexity",
       "source_tier": "tier2_ecosystem",
@@ -440,7 +831,7 @@
           "parallel"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage2",
@@ -491,6 +882,7 @@
           "vectors"
         ]
       },
+      "status": "verified",
       "tags": [
         "ml-dsa",
         "dilithium",
@@ -524,6 +916,14 @@
       "license": "BSD-3-Clause",
       "license_checked_at": "2026-12-29",
       "name": "NetworkX",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import networkx as nx; G=nx.path_graph(3); print('networkx-ok', nx.number_connected_components(G))"
+        ],
+        "expect": "networkx-ok 1"
+      },
       "repo_url": "https://github.com/networkx/networkx",
       "role": "codemap.stage2_centrality",
       "source_tier": "tier1_canonical",
@@ -537,7 +937,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage2",
@@ -582,6 +982,7 @@
           "lib"
         ]
       },
+      "status": "verified",
       "tags": [
         "number-theory",
         "polynomial",
@@ -589,6 +990,55 @@
         "lattice",
         "lll",
         "linear-algebra"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install orjson",
+      "domain": "serialization",
+      "entry": {
+        "header": "orjson",
+        "symbol": "dumps"
+      },
+      "id": "orjson",
+      "iface": [
+        "python_pkg"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Python",
+        "Rust"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "Apache-2.0 OR MIT",
+      "name": "orjson",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import orjson; print(orjson.dumps({'a':1}).decode())"
+        ],
+        "expect": "{\"a\":1}"
+      },
+      "repo_url": "https://github.com/ijl/orjson",
+      "spec": {
+        "cost": "O(n) T; O(n) S",
+        "in": "obj:Any | data:bytes|str, option:int",
+        "op": "obj -> json:bytes; json:bytes|str -> obj",
+        "out": "bytes | Any",
+        "props": [
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "json",
+        "serialize",
+        "deserialize",
+        "parser",
+        "utf-8"
       ],
       "visibility": "public"
     },
@@ -614,6 +1064,14 @@
       "license": "MIT",
       "license_checked_at": "2026-12-29",
       "name": "paretoset",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import paretoset; print('paretoset-ok', hasattr(paretoset, 'paretoset'))"
+        ],
+        "expect": "paretoset-ok True"
+      },
       "repo_url": "https://github.com/tommyod/paretoset",
       "role": "codemap.stage4_pareto",
       "source_tier": "tier3_specialized",
@@ -627,7 +1085,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage4",
@@ -674,6 +1132,7 @@
           "vectors"
         ]
       },
+      "status": "verified",
       "tags": [
         "ml-dsa",
         "threshold",
@@ -685,6 +1144,52 @@
         "ntt"
       ],
       "visibility": "private"
+    },
+    {
+      "build_or_install": "pip install 'psycopg[binary]'",
+      "domain": "databases",
+      "entry": {
+        "header": "psycopg",
+        "symbol": "connect"
+      },
+      "id": "psycopg",
+      "iface": [
+        "python_pkg"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "LGPL-3.0-only",
+      "name": "psycopg",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import psycopg; print('psycopg-ok', psycopg.__name__)"
+        ],
+        "expect": "psycopg-ok psycopg"
+      },
+      "repo_url": "https://github.com/psycopg/psycopg",
+      "spec": {
+        "cost": "O(n) T network+server; O(n) S",
+        "in": "conninfo:str, sql:str, params?",
+        "op": "SQL x params x Connection -> rows | status; PostgreSQL client",
+        "out": "rows:tuple[] | status",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "sql",
+        "postgresql",
+        "client",
+        "relational",
+        "database"
+      ],
+      "visibility": "public"
     },
     {
       "build_or_install": "pip install tree-sitter",
@@ -709,6 +1214,14 @@
       "license": "MIT",
       "license_checked_at": "2026-12-29",
       "name": "py-tree-sitter",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import tree_sitter; print('tree-sitter-ok', hasattr(tree_sitter, 'Parser'))"
+        ],
+        "expect": "tree-sitter-ok True"
+      },
       "repo_url": "https://github.com/tree-sitter/py-tree-sitter",
       "role": "codemap.stage1_ast",
       "source_tier": "tier1_canonical",
@@ -722,7 +1235,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage1",
@@ -734,6 +1247,53 @@
       ],
       "verified_by": "direct_read",
       "version_pin": "v0.27.0",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "pip install pydantic",
+      "domain": "schema_cli",
+      "entry": {
+        "header": "pydantic",
+        "symbol": "BaseModel"
+      },
+      "id": "pydantic",
+      "iface": [
+        "python_pkg"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Python"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT",
+      "name": "Pydantic",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "from pydantic import BaseModel\nclass M(BaseModel):\n    x:int\nprint('pydantic-ok', M(x=1).x)"
+        ],
+        "expect": "pydantic-ok 1"
+      },
+      "repo_url": "https://github.com/pydantic/pydantic",
+      "spec": {
+        "cost": "O(n) T; O(n) S",
+        "in": "obj|json, model:type[BaseModel]",
+        "op": "data x BaseModel -> validated model | ValidationError",
+        "out": "BaseModel | ValidationError",
+        "props": [
+          "det",
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "schema",
+        "validation",
+        "json",
+        "types",
+        "parser"
+      ],
       "visibility": "public"
     },
     {
@@ -758,6 +1318,14 @@
       "license": "Apache-2.0",
       "license_checked_at": "2026-12-29",
       "name": "PyDriller",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "from pydriller import Repository; print('pydriller-ok', Repository.__name__)"
+        ],
+        "expect": "pydriller-ok Repository"
+      },
       "repo_url": "https://github.com/ishepard/pydriller",
       "role": "codemap.stage2_churn",
       "source_tier": "tier2_ecosystem",
@@ -770,7 +1338,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage2",
@@ -806,6 +1374,14 @@
       "license": "Apache-2.0",
       "license_checked_at": "2026-12-29",
       "name": "pymoo",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "from pymoo.util.nds.non_dominated_sorting import NonDominatedSorting; print('pymoo-ok', NonDominatedSorting.__name__)"
+        ],
+        "expect": "pymoo-ok NonDominatedSorting"
+      },
       "repo_url": "https://github.com/the-dual-space/pymoo",
       "role": "codemap.stage4_pareto",
       "source_tier": "tier1_canonical",
@@ -819,7 +1395,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage4",
@@ -830,6 +1406,44 @@
       ],
       "verified_by": "direct_read",
       "version_pin": "0.6.2.1",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add reqwest",
+      "domain": "http_clients",
+      "entry": {
+        "header": "reqwest",
+        "symbol": "Client"
+      },
+      "id": "reqwest",
+      "iface": [
+        "rust_crate"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT OR Apache-2.0",
+      "name": "reqwest",
+      "repo_url": "https://github.com/seanmonstar/reqwest",
+      "spec": {
+        "cost": "O(n) T network-bound",
+        "in": "Client, Method, Url, HeaderMap, Body",
+        "op": "Request(method, url, headers, body) -> Response(status, headers, body)",
+        "out": "Result<Response>",
+        "props": [
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "http",
+        "https",
+        "client",
+        "async",
+        "request"
+      ],
       "visibility": "public"
     },
     {
@@ -850,6 +1464,13 @@
       "last_verified": "2026-12-29",
       "license": "MIT OR Unlicense",
       "name": "ripgrep",
+      "probe": {
+        "cmd": [
+          "rg",
+          "--version"
+        ],
+        "expect": "ripgrep"
+      },
       "repo_url": "https://github.com/BurntSushi/ripgrep",
       "spec": {
         "cost": "O(n) T (avg, finite automata)",
@@ -863,6 +1484,7 @@
           "parallel"
         ]
       },
+      "status": "verified",
       "tags": [
         "search",
         "regex",
@@ -895,6 +1517,14 @@
       "license": "Apache-2.0",
       "license_checked_at": "2026-12-29",
       "name": "rustworkx",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import rustworkx as rx; g=rx.PyDiGraph(); g.add_nodes_from([0,1]); print('rustworkx-ok', g.num_nodes())"
+        ],
+        "expect": "rustworkx-ok 2"
+      },
       "repo_url": "https://github.com/Qiskit/rustworkx",
       "role": "codemap.stage2_centrality",
       "source_tier": "tier2_ecosystem",
@@ -908,7 +1538,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage2",
@@ -960,7 +1590,7 @@
           "parallel"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage1",
@@ -975,6 +1605,99 @@
       ],
       "verified_by": "direct_read",
       "version_pin": "099315b",
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "cargo add serde_json",
+      "domain": "serialization",
+      "entry": {
+        "header": "serde_json",
+        "symbol": "to_string"
+      },
+      "id": "serde-json",
+      "iface": [
+        "rust_crate"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "Rust"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT OR Apache-2.0",
+      "name": "serde_json",
+      "repo_url": "https://github.com/serde-rs/json",
+      "spec": {
+        "cost": "O(n) T; O(n) S",
+        "in": "T:Serialize | json:&str|&[u8]",
+        "op": "T <-> json:str|bytes|Value; Value = Null|Bool|Number|String|Array|Object",
+        "out": "String|Vec<u8>|Value | T:Deserialize",
+        "props": [
+          "det",
+          "exact",
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "json",
+        "serialize",
+        "deserialize",
+        "parser",
+        "serde"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "apt install sqlite3 libsqlite3-dev | python3 -c 'import sqlite3'",
+      "domain": "databases",
+      "entry": {
+        "header": "sqlite3.h",
+        "symbol": "sqlite3_exec"
+      },
+      "id": "sqlite3",
+      "iface": [
+        "c_abi",
+        "cli_pipe",
+        "python_pkg"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "C",
+        "Python"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "blessing",
+      "name": "SQLite",
+      "probe": {
+        "cmd": [
+          "sqlite3",
+          ":memory:",
+          "select 'sqlite-ok';"
+        ],
+        "expect": "sqlite-ok"
+      },
+      "repo_url": "https://github.com/sqlite/sqlite",
+      "spec": {
+        "cost": "query-plan dependent T; O(|db|) S disk",
+        "in": "sql:str, params?, path:':memory:'|file",
+        "op": "SQL x db -> rows | changes; ACID embedded relational store",
+        "out": "rows:tuple[] | rowcount:int",
+        "props": [
+          "det",
+          "exact",
+          "lib",
+          "cli"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "sql",
+        "sqlite",
+        "embedded",
+        "relational",
+        "database",
+        "acid"
+      ],
       "visibility": "public"
     },
     {
@@ -1000,6 +1723,15 @@
       "license": "MIT",
       "license_checked_at": "2026-12-29",
       "name": "tiktoken",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import tiktoken; enc=tiktoken.get_encoding('cl100k_base'); ids=enc.encode('hello'); assert enc.decode(ids)=='hello'; print('tiktoken-ok')"
+        ],
+        "expect": "tiktoken-ok",
+        "timeout_s": 20
+      },
       "repo_url": "https://github.com/openai/tiktoken",
       "role": "codemap.stage3_tokenizer",
       "source_tier": "tier1_canonical",
@@ -1014,7 +1746,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage3",
@@ -1064,7 +1796,7 @@
           "lib"
         ]
       },
-      "status": "candidate",
+      "status": "verified",
       "tags": [
         "code-map",
         "stage3",
@@ -1109,6 +1841,7 @@
           "vectors"
         ]
       },
+      "status": "verified",
       "tags": [
         "test-vectors",
         "cryptography",
@@ -1142,6 +1875,14 @@
       "last_verified": "2026-12-29",
       "license": "MIT",
       "name": "Z3",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import z3; s=z3.Solver(); s.add(z3.BoolVal(True)); print('z3-ok', s.check())"
+        ],
+        "expect": "z3-ok sat"
+      },
       "repo_url": "https://github.com/Z3Prover/z3",
       "spec": {
         "cost": "NP-hard (SAT) .. undecidable (NIA) T",
@@ -1154,6 +1895,7 @@
           "lib"
         ]
       },
+      "status": "verified",
       "tags": [
         "smt",
         "sat",
@@ -1162,6 +1904,46 @@
         "smt-lib",
         "verification",
         "model"
+      ],
+      "visibility": "public"
+    },
+    {
+      "build_or_install": "npm install zod",
+      "domain": "schema_cli",
+      "entry": {
+        "header": "zod",
+        "symbol": "ZodType"
+      },
+      "id": "zod",
+      "iface": [
+        "cli_pipe"
+      ],
+      "kind": "external_library",
+      "languages": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "last_verified": "2026-12-31",
+      "license": "MIT",
+      "name": "Zod",
+      "repo_url": "https://github.com/colinhacks/zod",
+      "spec": {
+        "cost": "O(n) T; O(n) S",
+        "in": "unknown, schema:ZodType",
+        "op": "data x ZodType -> parsed T | ZodError",
+        "out": "T | ZodError",
+        "props": [
+          "det",
+          "lib"
+        ]
+      },
+      "status": "verified",
+      "tags": [
+        "schema",
+        "validation",
+        "typescript",
+        "parser",
+        "json"
       ],
       "visibility": "public"
     },
@@ -1184,6 +1966,14 @@
       "last_verified": "2026-12-29",
       "license": "BSD-3-Clause OR GPL-2.0-only",
       "name": "Zstandard",
+      "probe": {
+        "cmd": [
+          "python3",
+          "-c",
+          "import zstandard as z; c=z.ZstdCompressor(level=1); raw=b'abc'; assert z.ZstdDecompressor().decompress(c.compress(raw))==raw; print('zstd-ok')"
+        ],
+        "expect": "zstd-ok"
+      },
       "repo_url": "https://github.com/facebook/zstd",
       "spec": {
         "cost": "compress ~O(n) T; decompress ~O(n) T",
@@ -1197,6 +1987,7 @@
           "simd"
         ]
       },
+      "status": "verified",
       "tags": [
         "compression",
         "lz77",
@@ -1209,5 +2000,5 @@
     }
   ],
   "schema_version": "1",
-  "source_digest": "1724e5f6075a7a46abbce5471a321150e775f55aeb3f5685d22dd263226e5fed"
+  "source_digest": "840f18a631a4a05c80d76ce9a79c2e5d17734f9802b63c90dd9abc081e19ab83"
 }

@@ -37,5 +37,6 @@
     "snark"
   ],
   "last_verified": "2026-12-29",
-  "repo_url": "https://github.com/arkworks-rs/algebra"
+  "repo_url": "https://github.com/arkworks-rs/algebra",
+  "status": "verified"
 }

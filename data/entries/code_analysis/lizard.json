@@ -42,10 +42,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/terryyin/lizard",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "1.26.2",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage2_complexity",
   "io_contract": "str[] -> Iterator<FileInformation>",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import lizard; print('lizard-ok', hasattr(lizard, 'analyze'))"
+    ],
+    "expect": "lizard-ok True"
+  }
 }

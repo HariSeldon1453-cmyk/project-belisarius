@@ -1,0 +1,38 @@
+{
+  "id": "reqwest",
+  "name": "reqwest",
+  "kind": "external_library",
+  "domain": "http_clients",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "Request(method, url, headers, body) -> Response(status, headers, body)",
+    "in": "Client, Method, Url, HeaderMap, Body",
+    "out": "Result<Response>",
+    "cost": "O(n) T network-bound",
+    "props": [
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "reqwest",
+    "symbol": "Client"
+  },
+  "build_or_install": "cargo add reqwest",
+  "tags": [
+    "http",
+    "https",
+    "client",
+    "async",
+    "request"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/seanmonstar/reqwest",
+  "status": "verified"
+}

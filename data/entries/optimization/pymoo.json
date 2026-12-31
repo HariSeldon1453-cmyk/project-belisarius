@@ -39,10 +39,18 @@
   ],
   "last_verified": "2026-12-29",
   "repo_url": "https://github.com/the-dual-space/pymoo",
-  "status": "candidate",
+  "status": "verified",
   "version_pin": "0.6.2.1",
   "license_checked_at": "2026-12-29",
   "role": "codemap.stage4_pareto",
   "io_contract": "f64[n][m] -> int[][]",
-  "verified_by": "direct_read"
+  "verified_by": "direct_read",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "from pymoo.util.nds.non_dominated_sorting import NonDominatedSorting; print('pymoo-ok', NonDominatedSorting.__name__)"
+    ],
+    "expect": "pymoo-ok NonDominatedSorting"
+  }
 }

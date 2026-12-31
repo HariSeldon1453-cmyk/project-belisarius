@@ -20,6 +20,8 @@ Guide the user to clone `HariSeldon1453-cmyk/project-belisarius` or set `BELISAR
 
 `sql` is read-only (`mode=ro`). Never write SQLite from Archimedes.
 
+Keep catalog entries compact. When reporting a match to the owner, restate `id`, purpose, inputs, outputs, and install command in plain English. Do not paste mathematical `spec` notation unless the owner asks for the compact form.
+
 ## Stage a candidate
 
 1. Write `data/entries/<domain>/<id>.json` with `status: candidate` and an optional `probe` (`cmd` argv, optional `input` / `expect` / `timeout_s`).

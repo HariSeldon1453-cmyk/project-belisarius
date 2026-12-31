@@ -1,0 +1,49 @@
+{
+  "id": "orjson",
+  "name": "orjson",
+  "kind": "external_library",
+  "domain": "serialization",
+  "languages": [
+    "Python",
+    "Rust"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "Apache-2.0 OR MIT",
+  "visibility": "public",
+  "spec": {
+    "op": "obj -> json:bytes; json:bytes|str -> obj",
+    "in": "obj:Any | data:bytes|str, option:int",
+    "out": "bytes | Any",
+    "cost": "O(n) T; O(n) S",
+    "props": [
+      "det",
+      "exact",
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "orjson",
+    "symbol": "dumps"
+  },
+  "build_or_install": "pip install orjson",
+  "tags": [
+    "json",
+    "serialize",
+    "deserialize",
+    "parser",
+    "utf-8"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/ijl/orjson",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import orjson; print(orjson.dumps({'a':1}).decode())"
+    ],
+    "expect": "{\"a\":1}"
+  }
+}

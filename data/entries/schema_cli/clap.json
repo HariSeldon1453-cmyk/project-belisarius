@@ -1,0 +1,40 @@
+{
+  "id": "clap",
+  "name": "clap",
+  "kind": "external_library",
+  "domain": "schema_cli",
+  "languages": [
+    "Rust"
+  ],
+  "iface": [
+    "rust_crate"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "visibility": "public",
+  "spec": {
+    "op": "argv x Command|Parser -> matches | error; help/usage generation",
+    "in": "argv:OsString[], Command | derive(Parser)",
+    "out": "ArgMatches | T | Error",
+    "cost": "O(|argv|) T",
+    "props": [
+      "det",
+      "lib",
+      "cli"
+    ]
+  },
+  "entry": {
+    "header": "clap",
+    "symbol": "Parser"
+  },
+  "build_or_install": "cargo add clap",
+  "tags": [
+    "cli",
+    "parser",
+    "argv",
+    "flags",
+    "help"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/clap-rs/clap",
+  "status": "verified"
+}

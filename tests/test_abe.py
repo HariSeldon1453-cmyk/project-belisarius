@@ -80,7 +80,7 @@ class TestSearchRender(Sandbox):
     def test_search_maps_to_and_transpose(self):
         mapped = json.loads(run("search", "--json", "--", "->", data_dir=self.data).stdout)
         self.assertTrue(mapped)
-        self.assertLess(len(mapped), 26)
+        self.assertLess(len(mapped), 41)
         transposed = {e["id"] for e in json.loads(run("search", "c^T", "--json", data_dir=self.data).stdout)}
         self.assertEqual(transposed, {"highs"})
 
@@ -118,6 +118,11 @@ class TestLifecycleCli(Sandbox):
         self.assertEqual(added["status"], "candidate")
 
     def test_verify_candidate_without_probe_needs_direct_read(self):
+        path = self.entry_path("pymoo")
+        entry = json.loads(path.read_text())
+        entry["status"] = "candidate"
+        entry.pop("probe", None)
+        path.write_text(json.dumps(entry, indent=2) + "\n")
         r = run("verify", "pymoo", "--json", data_dir=self.data)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         out = json.loads(r.stdout)
@@ -129,6 +134,7 @@ class TestLifecycleCli(Sandbox):
     def test_verify_apply_rebuilds_index(self):
         path = self.entry_path("pymoo")
         entry = json.loads(path.read_text())
+        entry["status"] = "candidate"
         entry["probe"] = {"cmd": [sys.executable, "-c", "print('ok')"], "expect": "ok"}
         path.write_text(json.dumps(entry, indent=2) + "\n")
         r = run("verify", "pymoo", "--apply", "--json", data_dir=self.data)
@@ -140,6 +146,7 @@ class TestLifecycleCli(Sandbox):
     def test_verify_and_status_transition_agree_on_candidate_fail(self):
         path = self.entry_path("pymoo")
         entry = json.loads(path.read_text())
+        entry["status"] = "candidate"
         entry["probe"] = {"cmd": [sys.executable, "-c", "raise SystemExit(2)"]}
         path.write_text(json.dumps(entry, indent=2) + "\n")
         verify = json.loads(run("verify", "pymoo", "--json", data_dir=self.data).stdout)

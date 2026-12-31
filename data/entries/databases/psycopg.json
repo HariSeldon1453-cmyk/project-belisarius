@@ -1,0 +1,46 @@
+{
+  "id": "psycopg",
+  "name": "psycopg",
+  "kind": "external_library",
+  "domain": "databases",
+  "languages": [
+    "Python"
+  ],
+  "iface": [
+    "python_pkg"
+  ],
+  "license": "LGPL-3.0-only",
+  "visibility": "public",
+  "spec": {
+    "op": "SQL x params x Connection -> rows | status; PostgreSQL client",
+    "in": "conninfo:str, sql:str, params?",
+    "out": "rows:tuple[] | status",
+    "cost": "O(n) T network+server; O(n) S",
+    "props": [
+      "lib"
+    ]
+  },
+  "entry": {
+    "header": "psycopg",
+    "symbol": "connect"
+  },
+  "build_or_install": "pip install 'psycopg[binary]'",
+  "tags": [
+    "sql",
+    "postgresql",
+    "client",
+    "relational",
+    "database"
+  ],
+  "last_verified": "2026-12-31",
+  "repo_url": "https://github.com/psycopg/psycopg",
+  "status": "verified",
+  "probe": {
+    "cmd": [
+      "python3",
+      "-c",
+      "import psycopg; print('psycopg-ok', psycopg.__name__)"
+    ],
+    "expect": "psycopg-ok psycopg"
+  }
+}
