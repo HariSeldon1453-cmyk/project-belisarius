@@ -1,7 +1,7 @@
 {
   "name": "belisarius",
   "displayName": "Project Belisarius",
-  "description": "Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) in a token-efficient, zero-prose structured index with exact I/O contracts and a deterministic verification loop. Built for cross-model AI collaboration across Grok, Claude, and GPT.",
+  "description": "Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) in a token-efficient, zero-prose structured index with exact I/O contracts and a deterministic verification loop. Built for cross-model AI collaboration across Grok, Claude, and GPT. Algorithm core: normalized FTS5 retrieval, a candidate-to-verified state machine, and read-only digest-checked SQLite. See ALGORITHM_CORE.md.",
   "version": "0.1.0",
   "author": {
     "name": "HariSeldon1453-cmyk"

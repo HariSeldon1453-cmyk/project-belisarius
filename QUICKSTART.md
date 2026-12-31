@@ -1,5 +1,7 @@
 # Quick Start (Cursor Plugin)
 
+Algorithm core: [ALGORITHM_CORE.md](ALGORITHM_CORE.md).
+
 ## Copy-Paste Starter Prompt
 
 ```text
