@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from .storage import StorageBackend
 
 
@@ -35,10 +37,12 @@ class SearchEngine:
     @staticmethod
     def compact(e: dict) -> str:
         s = e["spec"]
-        return (
-            f"{e['id']} | {e['kind']} | {e['domain']} | {','.join(e['languages'])} | iface:{','.join(e['iface'])} | "
-            f"{s['op']} | in:{s['in']} | out:{s['out']} | {s['cost']} | [{','.join(s['props'])}]"
-        )
+        return "\t".join((
+            e["id"], e["kind"], e["domain"], ",".join(e["languages"]),
+            "iface:" + ",".join(e["iface"]),
+            s["op"], "in:" + s["in"], "out:" + s["out"], s["cost"],
+            "[" + ",".join(s["props"]) + "]",
+        ))
 
     @staticmethod
     def compact_full(e: dict) -> str:
@@ -63,8 +67,14 @@ class SearchEngine:
             f"last_verified: {e['last_verified']}",
         ]
         for k in ("repo_url", "core_path", "core_symbol", "source_tier", "status", "version_pin",
-              "license_checked_at", "role", "io_contract", "verified_by", "symbols", "refs"):
+              "license_checked_at", "role", "io_contract", "verified_by", "symbols", "refs", "probe"):
             if k in e:
                 v = e[k]
-                lines.append(f"{k}: {','.join(v) if isinstance(v, list) else v}")
+                if isinstance(v, list):
+                    rendered = ",".join(v)
+                elif isinstance(v, dict):
+                    rendered = json.dumps(v, sort_keys=True, ensure_ascii=True)
+                else:
+                    rendered = v
+                lines.append(f"{k}: {rendered}")
         return "\n".join(lines)

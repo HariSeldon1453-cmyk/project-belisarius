@@ -32,7 +32,9 @@ def next_status(
     """Return the next dictionary status without mutating stored entries.
 
     Rules:
-    - direct-read pass on candidate -> verified
+    - candidate pass + direct_read -> verified
+    - candidate pass without direct_read -> candidate
+    - candidate fail -> rejected
     - 1st automated failure on verified -> degraded
     - consecutive automated failures (>= 2) on degraded -> quarantined
     - automated recovery pass on degraded / quarantined -> verified
@@ -114,7 +116,7 @@ def next_status(
     elif current == "quarantined":
         nxt, reason = "quarantined", "still_quarantined"
     elif current == "candidate":
-        nxt, reason = "candidate", "candidate_failure_unchanged"
+        nxt, reason = "rejected", "candidate_failure_rejected"
     else:
         nxt, reason = current, "unset_status_unchanged"
 

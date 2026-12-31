@@ -71,17 +71,32 @@ def source_digest(p: Paths) -> str:
     return digest_sources(p.entries_dir, [p.ddl])
 
 
-def cmd_build(args, p: Paths) -> int:
+def _rebuild(p: Paths) -> tuple[int, list[tuple[str, dict]]]:
     records, errs = collect_valid(p)
     if errs:
         for e in errs:
             print(f"error: {e}", file=sys.stderr)
-        return 1
+        return 1, []
     st, _ = make_engine(p)
     st.build(records, source_digest(p))
+    _sync_web_dictionary(p)
+    return 0, records
+
+
+def cmd_build(args, p: Paths) -> int:
+    rc, records = _rebuild(p)
+    if rc != 0:
+        return rc
     _emit({"built": len(records), "db": str(p.db), "dictionary": str(p.dictionary)},
           args.json, f"build: ok entries={len(records)} db={p.db}")
     return 0
+
+
+def _sync_web_dictionary(p: Paths) -> None:
+    default_dict = (REPO_ROOT / "data" / "db" / "dictionary.json").resolve()
+    web_dict = REPO_ROOT / "web" / "data" / "dictionary.json"
+    if p.dictionary.resolve() == default_dict and web_dict.parent.is_dir() and p.dictionary.is_file():
+        shutil.copyfile(p.dictionary, web_dict)
 
 
 def _filters(args) -> dict:
@@ -136,6 +151,8 @@ def cmd_add(args, p: Paths) -> int:
     except (OSError, json.JSONDecodeError) as ex:
         print(f"error: cannot read {src}: {ex}", file=sys.stderr)
         return 1
+    if isinstance(e, dict):
+        e["status"] = "candidate"
     errs = validator.validate_entry(e, str(src))
     if errs:
         for x in errs:
@@ -147,7 +164,7 @@ def cmd_add(args, p: Paths) -> int:
             print(f"error: duplicate id '{e['id']}' at {existing}", file=sys.stderr)
             return 1
     dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(src, dest)
+    dest.write_text(json.dumps(e, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
     rc = cmd_build(argparse.Namespace(json=args.json), p)
     if rc == 0 and not args.json:
         print(f"add: ok {dest.relative_to(p.data_dir)}")
@@ -232,10 +249,11 @@ def _find_entry(p: Paths, eid: str) -> tuple[Path, dict] | tuple[None, None]:
     return None, None
 
 
-def _suggested_status(current, passed: bool):
+def _suggested_status(current, passed: bool, *, direct_read: bool = False):
+    result = next_status(current, "pass" if passed else "fail", direct_read=direct_read)
     if current == "candidate":
-        return "verified" if passed else "rejected"
-    return next_status(current, "pass" if passed else "fail")
+        return result["to"]
+    return result
 
 
 def _apply_target(suggested) -> str | None:
@@ -256,13 +274,18 @@ def cmd_verify(args, p: Paths) -> int:
     current = e.get("status")
     passed = False
     reason = "schema_invalid"
+    probe_ok = False
     if not verrs:
         probe = e.get("probe")
         if probe is None:
             passed, reason = True, "schema_ok"
         else:
             passed, reason = validator.run_probe(probe)
-    suggested = _suggested_status(current, passed)
+            probe_ok = passed
+    # Candidate promotion: schema_ok AND (probe_pass OR --direct-read).
+    # A present failing probe cannot be overridden by --direct-read.
+    promote_direct = bool(probe_ok or (e.get("probe") is None and getattr(args, "direct_read", False)))
+    suggested = _suggested_status(current, passed, direct_read=promote_direct)
     applied = False
     if args.apply:
         target = _apply_target(suggested)
@@ -270,6 +293,9 @@ def cmd_verify(args, p: Paths) -> int:
             e["status"] = target
             path.write_text(json.dumps(e, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
             applied = True
+            build_rc, _ = _rebuild(p)
+            if build_rc != 0:
+                return build_rc
     result = {
         "id": args.id,
         "passed": passed,
@@ -363,6 +389,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("verify", parents=[common], help="schema-check an entry and run its optional probe (dry-run unless --apply)")
     sp.add_argument("id")
     sp.add_argument("--apply", action="store_true", help="write suggested status back to the entry JSON")
+    sp.add_argument("--direct-read", action="store_true", help="allow candidate promotion after schema_ok when no probe is present")
     sp.set_defaults(fn=cmd_verify)
     sp = sub.add_parser("sql", parents=[common]); sp.add_argument("statement"); sp.set_defaults(fn=cmd_sql)
 
