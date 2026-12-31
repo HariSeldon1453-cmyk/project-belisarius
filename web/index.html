@@ -8,41 +8,82 @@
 </head>
 <body>
   <header>
+    <p class="models">Built for GPT, Claude, and Grok</p>
     <h1>Project Belisarius</h1>
-    <p class="lede">A composable dictionary of open-source libraries, tools, and test-vector datasets. Each entry is a building block with a formal spec, interface ports, license, and install command.</p>
+    <p class="lede">A compact semi-language dictionary of open-source libraries and tools. It is a plain SQLite + FTS5 CLI plus one skill file. Any of those models can search it.</p>
   </header>
 
-  <section class="stats" id="stats" aria-live="polite"></section>
-
-  <section class="controls">
-    <label>
-      Search
-      <input id="q" type="search" placeholder="id, tag, op, language…" autocomplete="off">
-    </label>
-    <label>
-      Domain
-      <select id="domain">
-        <option value="">All domains</option>
-      </select>
-    </label>
-    <label>
-      Kind
-      <select id="kind">
-        <option value="">All kinds</option>
-      </select>
-    </label>
+  <section class="intro" id="uses">
+    <h2>3 core uses</h2>
+    <ol>
+      <li><strong>Cut frontier-model token cost.</strong> Cheap models convert open-source repos into compact semi-language specs (I/O, interface, license, install). GPT, Claude, or Grok reads the short spec.</li>
+      <li><strong>Fast first-pass paper screening.</strong> Turn claimed algorithms into formal I/O specs and runnable probes. Entries that fail or lack reproducible checks stay <code>candidate</code> or get <code>quarantined</code>. This is a fast pre-screen, not a final verdict.</li>
+      <li><strong>Closed-loop training for specialist AIs.</strong> Every entry moves through <code>candidate -&gt; verified / degraded / quarantined / rejected</code> based on deterministic probe results, giving task-specific models status feedback from checks.</li>
+    </ol>
   </section>
 
-  <p class="count" id="count"></p>
-  <div class="layout">
-    <ul class="list" id="list"></ul>
-    <article class="detail" id="detail">
-      <p class="muted">Select an entry to see its spec, ports, and install command.</p>
+  <section class="intro" id="workflow">
+    <h2>4-step workflow</h2>
+    <ol>
+      <li>A cheap AI reads a repo or paper and writes a <code>candidate</code> semi-language entry.</li>
+      <li>A local probe runs with <code>./bin/belisarius verify &lt;id&gt;</code>. A pass can promote the entry to <code>verified</code>. Failures can flag <code>degraded</code> or <code>quarantined</code>. <code>./bin/belisarius check</code> confirms the compiled catalog matches the source files.</li>
+      <li>GPT, Claude, or Grok runs <code>./bin/belisarius search &lt;query&gt; --json</code>.</li>
+      <li>The frontier AI composes from verified building blocks and explains the pick in plain language.</li>
+    </ol>
+  </section>
+
+  <section class="intro" id="examples">
+    <h2>Examples</h2>
+    <article>
+      <h3>Code reuse</h3>
+      <p>A cheap AI distills <code>tiktoken</code> or <code>httpx</code> into a compact semi-language card. GPT, Claude, or Grok searches <code>tokenize</code> or <code>http</code>, reads the contract and install command, and integrates that library from the card.</p>
+      <pre>./bin/belisarius search tokenize --json
+./bin/belisarius get tiktoken --json
+./bin/belisarius search http --json
+./bin/belisarius get httpx --json</pre>
     </article>
-  </div>
+    <article>
+      <h3>Paper pre-screen</h3>
+      <p>A cheap AI extracts a paper's claimed solver I/O and test vectors into a <code>candidate</code> entry. A local probe tests known inputs. <code>z3</code> has a recorded probe. <code>wycheproof</code> stores JSON test vectors. A mismatch stays visible before a human or frontier model spends hours auditing the paper. This is a pre-screen, not a final verdict.</p>
+      <pre>./bin/belisarius verify z3 --json
+./bin/belisarius get wycheproof --json</pre>
+    </article>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <h2>Catalog</h2>
+    <section class="stats" id="stats" aria-live="polite"></section>
+
+    <section class="controls">
+      <label>
+        Search
+        <input id="q" type="search" placeholder="id, tag, op, language" autocomplete="off">
+      </label>
+      <label>
+        Domain
+        <select id="domain">
+          <option value="">All domains</option>
+        </select>
+      </label>
+      <label>
+        Kind
+        <select id="kind">
+          <option value="">All kinds</option>
+        </select>
+      </label>
+    </section>
+
+    <p class="count" id="count"></p>
+    <div class="layout">
+      <ul class="list" id="list"></ul>
+      <article class="detail" id="detail">
+        <p class="muted">Select an entry to see its spec, ports, and install command.</p>
+      </article>
+    </div>
+  </section>
 
   <footer>
-    <p>Data comes from the compiled dictionary output (<code>data/db/dictionary.json</code>). The CLI still owns build, search, check, and read-only SQL.</p>
+    <p>The catalog below is the compiled dictionary. The CLI still owns build, search, verify, check, and read-only SQL. This repository currently lists 41 verified entries.</p>
   </footer>
   <script src="app.js"></script>
 </body>

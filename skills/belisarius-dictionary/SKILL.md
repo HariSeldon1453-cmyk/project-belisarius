@@ -1,11 +1,11 @@
 ---
 name: belisarius-dictionary
-description: Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) in a token-efficient, zero-prose structured index with exact I/O contracts and a deterministic verification loop. Use when selecting building blocks, staging candidates, or closing the cybernetic feedback loop.
+description: Built for GPT, Claude, and Grok: a compact semi-language dictionary of open-source libraries and tools. Use it to (1) have cheap models compress code so frontier models spend fewer tokens analyzing programs, (2) run fast first-pass checks for paper fabrication via I/O contracts and local probes, and (3) train task-specific AIs in a closed-loop verify/quarantine workflow.
 ---
 
 # Belisarius dictionary
 
-Stops AI coding agents from reinventing the wheel by organizing and composing available open-source resources (libraries, tools, and test vectors) in a token-efficient, zero-prose structured index with exact I/O contracts and a deterministic verification loop.
+Built for GPT, Claude, and Grok: a compact semi-language dictionary of open-source libraries and tools.
 
 If `./bin/belisarius` is not present in the current workspace, do not fail.
 Guide the user to clone `HariSeldon1453-cmyk/project-belisarius` or set `BELISARIUS_DB` / `BELISARIUS_DATA_DIR`.
