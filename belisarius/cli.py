@@ -12,7 +12,17 @@ from pathlib import Path
 from . import validator
 from .search import SearchEngine
 from .lifecycle import LifecycleError, next_status
-from .storage import ReadOnlyViolation, SQLiteStorage, StorageError, digest_sources, load_verbatim, verbatim_files
+from .storage import (
+    FAILURE_SLOTS,
+    ReadOnlyViolation,
+    SQLiteStorage,
+    StorageError,
+    digest_sources,
+    failure_pattern_files,
+    load_failure_patterns,
+    load_verbatim,
+    verbatim_files,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -68,7 +78,7 @@ def collect_valid(p: Paths) -> tuple[list[tuple[str, dict]], list[str]]:
 
 
 def source_digest(p: Paths) -> str:
-    return digest_sources(p.entries_dir, [p.ddl, *verbatim_files(p.data_dir)])
+    return digest_sources(p.entries_dir, [p.ddl, *verbatim_files(p.data_dir), *failure_pattern_files(p.data_dir)])
 
 
 def _rebuild(p: Paths) -> tuple[int, list[tuple[str, dict]]]:
@@ -78,7 +88,7 @@ def _rebuild(p: Paths) -> tuple[int, list[tuple[str, dict]]]:
             print(f"error: {e}", file=sys.stderr)
         return 1, []
     st, _ = make_engine(p)
-    st.build(records, source_digest(p), load_verbatim(p.data_dir))
+    st.build(records, source_digest(p), load_verbatim(p.data_dir), load_failure_patterns(p.data_dir))
     _sync_web_dictionary(p)
     return 0, records
 
@@ -202,6 +212,19 @@ def cmd_check(args, p: Paths) -> int:
                     errs.append(f"verbatim missing in db: {vid}")
                 elif row[1] != source_path or row[2] != body or row[3] != sha256:
                     errs.append(f"verbatim mismatch: {vid}")
+            patterns = load_failure_patterns(p.data_dir)
+            frows = st.query_sql("SELECT model_slot, status, body, source_path, sha256 FROM failure_patterns ORDER BY model_slot")[1]
+            if patterns and {row[0] for row in frows} != set(FAILURE_SLOTS):
+                errs.append("failure_patterns slots != grok,claude,gpt,gemini,deepseek,other")
+            if len(frows) != len(patterns):
+                errs.append(f"failure_patterns rows={len(frows)} != sources={len(patterns)}")
+            by_slot = {row[0]: row for row in frows}
+            for slot, status, body, source_path, sha256 in patterns:
+                row = by_slot.get(slot)
+                if row is None:
+                    errs.append(f"failure_patterns missing in db: {slot}")
+                elif row[1] != status or row[2] != body or row[3] != source_path or row[4] != sha256:
+                    errs.append(f"failure_patterns mismatch: {slot}")
         except StorageError as ex:
             errs.append(f"db error: {ex}")
         if not p.dictionary.is_file():
@@ -233,6 +256,58 @@ def cmd_check(args, p: Paths) -> int:
         print(f"check: {'ok' if not errs else 'fail'} entries={len(records)} errors={len(errs)}"
               + (f" urls_checked={len(url_results)}" if args.verify_urls else ""))
     return 0 if not errs else 1
+
+
+def _failure_path(p: Paths, slot: str) -> Path:
+    return p.data_dir / "failure_patterns" / f"{slot}.json"
+
+
+def cmd_failure_get(args, p: Paths) -> int:
+    if args.slot not in FAILURE_SLOTS:
+        print(f"error: unknown model slot: {args.slot}", file=sys.stderr)
+        return 1
+    _, eng = make_engine(p)
+    try:
+        cols, rows = eng.sql(
+            "SELECT model_slot, status, body, source_path, sha256 FROM failure_patterns "
+            f"WHERE model_slot = '{args.slot}'"
+        )
+    except StorageError as ex:
+        print(f"error: {ex}", file=sys.stderr)
+        return 1
+    if not rows:
+        print(f"error: failure pattern not found: {args.slot}", file=sys.stderr)
+        return 1
+    rec = dict(zip(cols, rows[0]))
+    _emit(rec, args.json, rec["body"] if rec["body"] else f"{args.slot}: {rec['status']}")
+    return 0
+
+
+def cmd_failure_append(args, p: Paths) -> int:
+    if args.slot not in FAILURE_SLOTS:
+        print(f"error: unknown model slot: {args.slot}", file=sys.stderr)
+        return 1
+    path = _failure_path(p, args.slot)
+    if not path.is_file():
+        print(f"error: failure pattern file missing: {path}", file=sys.stderr)
+        return 1
+    addition = args.text if args.text is not None else sys.stdin.read()
+    if addition == "":
+        print("error: empty failure pattern append", file=sys.stderr)
+        return 1
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    body = doc.get("body") or ""
+    doc["body"] = body + (("" if body.endswith("\n") or body == "" else "\n") + addition)
+    if not doc["body"].endswith("\n"):
+        doc["body"] += "\n"
+    doc["status"] = "populated"
+    doc["model_slot"] = args.slot
+    path.write_text(json.dumps(doc, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    rc, _ = _rebuild(p)
+    if rc != 0:
+        return rc
+    _emit({"model_slot": args.slot, "status": "populated", "appended": True}, args.json, f"failure-append: ok {args.slot}")
+    return 0
 
 
 def cmd_sql(args, p: Paths) -> int:
@@ -403,6 +478,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--direct-read", action="store_true", help="allow candidate promotion after schema_ok when no probe is present")
     sp.set_defaults(fn=cmd_verify)
     sp = sub.add_parser("sql", parents=[common]); sp.add_argument("statement"); sp.set_defaults(fn=cmd_sql)
+    sp = sub.add_parser("failure-get", parents=[common], help="read one model-slot failure pattern from SQLite")
+    sp.add_argument("slot", choices=list(FAILURE_SLOTS))
+    sp.set_defaults(fn=cmd_failure_get)
+    sp = sub.add_parser("failure-append", parents=[common], help="append verbatim text to one model-slot form and rebuild")
+    sp.add_argument("slot", choices=list(FAILURE_SLOTS))
+    sp.add_argument("--text", help="verbatim failure/fork pattern; reads stdin when omitted")
+    sp.set_defaults(fn=cmd_failure_append)
 
     def add_transition(name, help_text):
         sp = sub.add_parser(name, parents=[common], help=help_text)

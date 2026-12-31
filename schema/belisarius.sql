@@ -107,3 +107,11 @@ CREATE TABLE verbatim_records (
   body        TEXT NOT NULL,
   sha256      TEXT NOT NULL CHECK (length(sha256) = 64)
 );
+
+CREATE TABLE failure_patterns (
+  model_slot  TEXT PRIMARY KEY CHECK (model_slot IN ('grok','claude','gpt','gemini','deepseek','other')),
+  status      TEXT NOT NULL CHECK (status IN ('empty_ready','populated')),
+  body        TEXT NOT NULL,
+  source_path TEXT NOT NULL UNIQUE,
+  sha256      TEXT NOT NULL CHECK (length(sha256) = 64)
+);
