@@ -262,11 +262,29 @@ def _failure_path(p: Paths, slot: str) -> Path:
     return p.data_dir / "failure_patterns" / f"{slot}.json"
 
 
+def _actor_slot(args) -> str | None:
+    actor = getattr(args, "actor", None) or os.environ.get("BELISARIUS_ACTOR_SLOT")
+    if actor is None or actor == "":
+        return None
+    return actor
+
+
 def cmd_failure_get(args, p: Paths) -> int:
-    if args.slot not in FAILURE_SLOTS:
-        print(f"error: unknown model slot: {args.slot}", file=sys.stderr)
-        return 1
     _, eng = make_engine(p)
+    if getattr(args, "all", False):
+        try:
+            cols, rows = eng.sql(
+                "SELECT model_slot, status, body, source_path, sha256 FROM failure_patterns ORDER BY model_slot"
+            )
+        except StorageError as ex:
+            print(f"error: {ex}", file=sys.stderr)
+            return 1
+        recs = [dict(zip(cols, row)) for row in rows]
+        _emit(recs, args.json, "\n".join(f"{r['model_slot']}: {r['status']}" for r in recs) if recs else "(no matches)")
+        return 0
+    if not args.slot or args.slot not in FAILURE_SLOTS:
+        print("error: failure-get requires a model slot or --all", file=sys.stderr)
+        return 1
     try:
         cols, rows = eng.sql(
             "SELECT model_slot, status, body, source_path, sha256 FROM failure_patterns "
@@ -287,6 +305,19 @@ def cmd_failure_append(args, p: Paths) -> int:
     if args.slot not in FAILURE_SLOTS:
         print(f"error: unknown model slot: {args.slot}", file=sys.stderr)
         return 1
+    actor = _actor_slot(args)
+    if actor is None:
+        print("error: failure-append requires --actor <model_slot> or BELISARIUS_ACTOR_SLOT", file=sys.stderr)
+        return 2
+    if actor not in FAILURE_SLOTS:
+        print(f"error: unknown actor slot: {actor}", file=sys.stderr)
+        return 2
+    if actor != args.slot:
+        print(
+            f"error: cross-model write forbidden: actor={actor} cannot modify slot={args.slot}",
+            file=sys.stderr,
+        )
+        return 2
     path = _failure_path(p, args.slot)
     if not path.is_file():
         print(f"error: failure pattern file missing: {path}", file=sys.stderr)
@@ -478,11 +509,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--direct-read", action="store_true", help="allow candidate promotion after schema_ok when no probe is present")
     sp.set_defaults(fn=cmd_verify)
     sp = sub.add_parser("sql", parents=[common]); sp.add_argument("statement"); sp.set_defaults(fn=cmd_sql)
-    sp = sub.add_parser("failure-get", parents=[common], help="read one model-slot failure pattern from SQLite")
-    sp.add_argument("slot", choices=list(FAILURE_SLOTS))
+    sp = sub.add_parser("failure-get", parents=[common], help="read one or all model-slot failure patterns from SQLite")
+    sp.add_argument("slot", nargs="?", choices=list(FAILURE_SLOTS))
+    sp.add_argument("--all", action="store_true", help="read all six model-slot forms")
     sp.set_defaults(fn=cmd_failure_get)
-    sp = sub.add_parser("failure-append", parents=[common], help="append verbatim text to one model-slot form and rebuild")
+    sp = sub.add_parser("failure-append", parents=[common], help="append verbatim text to the actor's own model-slot form and rebuild")
     sp.add_argument("slot", choices=list(FAILURE_SLOTS))
+    sp.add_argument("--actor", choices=list(FAILURE_SLOTS), help="acting model slot; or set BELISARIUS_ACTOR_SLOT")
     sp.add_argument("--text", help="verbatim failure/fork pattern; reads stdin when omitted")
     sp.set_defaults(fn=cmd_failure_append)
 

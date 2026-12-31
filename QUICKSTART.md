@@ -6,7 +6,7 @@ Algorithm core: [ALGORITHM_CORE.md](ALGORITHM_CORE.md).
 
 ```text
 Before writing custom code for a standard algorithm, solver, parser, or CLI tool, search Project Belisarius first (`./bin/belisarius search "<query>"` or read `data/db/dictionary.json`). Reuse an existing entry when its `iface` and `spec` fit, and run `./bin/belisarius verify <id>` before trusting a `candidate` entry.
-Before the task, read this model's failure-pattern slot with `./bin/belisarius failure-get <grok|claude|gpt|gemini|deepseek|other> --json`. On failure or divergence, append the verbatim pattern with `./bin/belisarius failure-append <slot> --text '...'` so the next run reads the updated form.
+Before the task, read any failure-pattern slot with `./bin/belisarius failure-get <slot> --json` or all slots with `./bin/belisarius failure-get --all --json`. On failure or divergence, append only to your own slot: `./bin/belisarius failure-append <slot> --actor <slot> --text '...'` (or set `BELISARIUS_ACTOR_SLOT`). Cross-model writes are rejected.
 ```
 
 ![HiGHS entry tokens from data/entries/optimization/highs.json](assets/notation-map.svg)

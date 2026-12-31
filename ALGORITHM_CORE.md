@@ -61,4 +61,4 @@ Dictionary entries stay under `data/entries/`. Opaque ASCII payloads live under 
 
 ## 5. Per-model failure-pattern slots
 
-Editable forms live at `data/failure_patterns/{grok,claude,gpt,gemini,deepseek,other}.json` and compile into `failure_patterns`. `cli.cmd_failure_get()` reads one slot from SQLite. `cli.cmd_failure_append()` appends verbatim text to that slot's source JSON, then `_rebuild()`. `cli.cmd_check()` requires the six slots and matching `body`/`sha256`.
+Editable forms live at `data/failure_patterns/{grok,claude,gpt,gemini,deepseek,other}.json` and compile into `failure_patterns`. `cli.cmd_failure_get()` reads one slot or `--all` from SQLite. `cli.cmd_failure_append()` requires `--actor` or `BELISARIUS_ACTOR_SLOT` to equal the target slot, then appends verbatim text to that slot's source JSON and `_rebuild()`. A mismatched actor exits nonzero. `cli.cmd_check()` requires the six slots and matching `body`/`sha256`.
