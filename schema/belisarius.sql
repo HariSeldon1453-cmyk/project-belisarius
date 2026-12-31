@@ -100,3 +100,18 @@ CREATE INDEX idx_tags_tag ON entry_tags(tag);
 CREATE INDEX idx_symbols_symbol ON entry_symbols(symbol);
 CREATE INDEX idx_entries_source_tier ON entries(source_tier);
 CREATE INDEX idx_entries_status ON entries(status);
+
+CREATE TABLE verbatim_records (
+  id          TEXT PRIMARY KEY,
+  source_path TEXT NOT NULL UNIQUE,
+  body        TEXT NOT NULL,
+  sha256      TEXT NOT NULL CHECK (length(sha256) = 64)
+);
+
+CREATE TABLE failure_patterns (
+  model_slot  TEXT PRIMARY KEY CHECK (model_slot IN ('grok','claude','gpt','gemini','deepseek','other')),
+  status      TEXT NOT NULL CHECK (status IN ('empty_ready','populated')),
+  body        TEXT NOT NULL,
+  source_path TEXT NOT NULL UNIQUE,
+  sha256      TEXT NOT NULL CHECK (length(sha256) = 64)
+);

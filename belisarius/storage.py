@@ -32,7 +32,7 @@ class StorageBackend(ABC):
     """Abstract storage contract used by SearchEngine."""
 
     @abstractmethod
-    def build(self, records: list[tuple[str, dict]], source_digest: str) -> None: ...
+    def build(self, records: list[tuple[str, dict]], source_digest: str, verbatim: list[tuple[str, str, str, str]] | None = None, failure_patterns: list[tuple[str, str, str, str, str]] | None = None) -> None: ...
 
     @abstractmethod
     def exists(self) -> bool: ...
@@ -160,7 +160,7 @@ class SQLiteStorage(StorageBackend):
         return where, args
 
     # ---------- write ----------
-    def build(self, records: list[tuple[str, dict]], source_digest: str) -> None:
+    def build(self, records: list[tuple[str, dict]], source_digest: str, verbatim: list[tuple[str, str, str, str]] | None = None, failure_patterns: list[tuple[str, str, str, str, str]] | None = None) -> None:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.db_path.with_suffix(".sqlite.tmp")
         if tmp.exists():
@@ -205,9 +205,25 @@ class SQLiteStorage(StorageBackend):
                         entry_search_text(e, syms),
                     ),
                 )
+            for vid, source_path, body, sha256 in verbatim or []:
+                con.execute(
+                    "INSERT INTO verbatim_records (id, source_path, body, sha256) VALUES (?,?,?,?)",
+                    (vid, source_path, body, sha256),
+                )
+            for slot, status, body, source_path, sha256 in failure_patterns or []:
+                con.execute(
+                    "INSERT INTO failure_patterns (model_slot, status, body, source_path, sha256) VALUES (?,?,?,?,?)",
+                    (slot, status, body, source_path, sha256),
+                )
             con.executemany(
                 "INSERT INTO meta VALUES (?,?)",
-                [("schema_version", SCHEMA_VERSION), ("source_digest", source_digest), ("entry_count", str(len(records)))],
+                [
+                    ("schema_version", SCHEMA_VERSION),
+                    ("source_digest", source_digest),
+                    ("entry_count", str(len(records))),
+                    ("verbatim_count", str(len(verbatim or []))),
+                    ("failure_pattern_count", str(len(failure_patterns or []))),
+                ],
             )
             con.commit()
         finally:
@@ -341,3 +357,46 @@ def digest_sources(entries_dir: Path, extra_files: list[Path] | None = None) -> 
         h.update(p.name.encode())
         h.update(p.read_bytes())
     return h.hexdigest()
+
+
+def verbatim_files(data_dir: Path) -> list[Path]:
+    root = Path(data_dir) / "verbatim"
+    if not root.is_dir():
+        return []
+    return sorted(p for p in root.rglob("*") if p.is_file())
+
+
+def load_verbatim(data_dir: Path) -> list[tuple[str, str, str, str]]:
+    records: list[tuple[str, str, str, str]] = []
+    for path in verbatim_files(data_dir):
+        raw = path.read_bytes()
+        body = raw.decode("utf-8")
+        records.append((path.stem, str(path.relative_to(data_dir)), body, hashlib.sha256(raw).hexdigest()))
+    return records
+
+
+FAILURE_SLOTS = ("grok", "claude", "gpt", "gemini", "deepseek", "other")
+FAILURE_STATUSES = ("empty_ready", "populated")
+
+
+def failure_pattern_files(data_dir: Path) -> list[Path]:
+    root = Path(data_dir) / "failure_patterns"
+    if not root.is_dir():
+        return []
+    return sorted(p for p in root.glob("*.json") if p.is_file())
+
+
+def load_failure_patterns(data_dir: Path) -> list[tuple[str, str, str, str, str]]:
+    records: list[tuple[str, str, str, str, str]] = []
+    for path in failure_pattern_files(data_dir):
+        raw = path.read_bytes()
+        doc = json.loads(raw.decode("utf-8"))
+        slot = doc.get("model_slot")
+        status = doc.get("status")
+        body = doc.get("body")
+        if slot not in FAILURE_SLOTS or path.stem != slot:
+            raise StorageError(f"failure pattern slot mismatch: {path}")
+        if status not in FAILURE_STATUSES or not isinstance(body, str):
+            raise StorageError(f"failure pattern invalid: {path}")
+        records.append((slot, status, body, str(path.relative_to(data_dir)), hashlib.sha256(raw).hexdigest()))
+    return records
