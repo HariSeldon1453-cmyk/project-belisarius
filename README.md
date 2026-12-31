@@ -1,5 +1,63 @@
 # Project Belisarius
 
+**Built for GPT, Claude, and Grok**
+
+Project Belisarius is a compact semi-language dictionary of open-source libraries and tools. It is a plain SQLite + FTS5 CLI plus one skill file. GPT, Claude, and Grok can all search it.
+
+This repository currently holds 41 verified entries. The live catalog is at https://belisarius.apps.grok.bot.
+
+## 3 core uses
+
+1. **Cut frontier-model token cost.** Cheap models convert open-source repos into compact semi-language specs (I/O, interface, license, install). GPT, Claude, or Grok reads the short spec.
+2. **Fast first-pass paper screening.** Turn claimed algorithms into formal I/O specs and runnable probes. Entries that fail or lack reproducible checks stay `candidate` or get `quarantined`. This is a fast pre-screen, not a final verdict.
+3. **Closed-loop training for specialist AIs.** Every entry moves through `candidate -> verified / degraded / quarantined / rejected` based on deterministic probe results, giving task-specific models status feedback from checks.
+
+## 4-step workflow
+
+1. A cheap AI reads a repo or paper and writes a `candidate` semi-language entry.
+2. A local probe runs with `./bin/belisarius verify <id>`. A pass can promote the entry to `verified`. Failures can flag `degraded` or `quarantined`. `./bin/belisarius check` confirms the compiled catalog matches the source files.
+3. GPT, Claude, or Grok runs `./bin/belisarius search <query> --json`.
+4. The frontier AI composes from verified building blocks and explains the pick in plain language.
+
+New entries stay `candidate` until verify passes. `belisarius sql` is read-only.
+
+## Examples
+
+These examples use entries and commands that exist in this repository. They describe the intended workflow. They are not a recorded benchmark.
+
+### Code reuse
+
+A cheap AI distills `tiktoken` or `httpx` into a compact semi-language card. GPT, Claude, or Grok searches `tokenize` or `http`, reads the contract and install command, and integrates that library from the card.
+
+```text
+./bin/belisarius search tokenize --json
+./bin/belisarius get tiktoken --json
+./bin/belisarius search http --json
+./bin/belisarius get httpx --json
+```
+
+`tiktoken` installs with `pip install tiktoken`. `httpx` installs with `pip install httpx`. Search `http` also returns `curl` and `reqwest`; pick the entry whose interface matches the task.
+
+### Paper pre-screen
+
+A cheap AI extracts a paper's claimed solver I/O and test vectors into a `candidate` entry. A local probe tests known inputs. `z3` has a recorded probe. `wycheproof` stores JSON test vectors. A mismatch stays visible before a human or frontier model spends hours auditing the paper. This is a pre-screen, not a final verdict.
+
+```text
+./bin/belisarius verify z3 --json
+./bin/belisarius get wycheproof --json
+```
+
+## Limits
+
+- The catalog stores compact contracts. Full API detail still lives in the upstream project.
+- An entry is trusted for reuse after it is `verified`. A `candidate` still needs `belisarius verify`.
+- `belisarius check` validates the catalog files and compiled index. Probes run through `belisarius verify`.
+- Probe commands need the named package or binary installed in the local environment.
+- Search covers the entries in this repository. A missing result means the catalog has no matching entry yet.
+- Status feedback and per-model failure-pattern slots are the training loop in this repo. There is no separate model trainer.
+
+## Entry grammar
+
 ```text
 belisarius := composable open-source building-block dictionary
 resource   := external_library | external_tool | dataset_vectors
@@ -12,8 +70,6 @@ engine     := belisarius/storage.py (StorageBackend, SQLiteStorage)
               belisarius/cli.py + bin/belisarius (thin CLI)
 paths      := --data-dir | BELISARIUS_DATA_DIR ; --db | BELISARIUS_DB
 ```
-
-## Entry grammar
 
 ```text
 entry   := {id, name, kind, domain, languages[], iface[], license, visibility,

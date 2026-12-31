@@ -277,6 +277,15 @@ class TestPathsAndRepo(unittest.TestCase):
         for t in ("entries", "entry_languages", "entry_iface", "entry_props", "entry_tags", "entries_fts"):
             self.assertIn(t, ddl)
 
+    def test_web_dictionary_matches_compiled_catalog(self):
+        compiled = (ROOT / "data" / "db" / "dictionary.json").read_bytes()
+        web = (ROOT / "web" / "data" / "dictionary.json").read_bytes()
+        self.assertEqual(web, compiled)
+        data = json.loads(web)
+        self.assertEqual(data["count"], 41)
+        self.assertEqual(len(data["entries"]), 41)
+        self.assertTrue(all(e.get("status") == "verified" for e in data["entries"]))
+
 
 if __name__ == "__main__":
     unittest.main()
