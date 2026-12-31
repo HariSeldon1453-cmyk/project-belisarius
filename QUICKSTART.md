@@ -2,7 +2,7 @@
 
 ![HiGHS entry tokens from data/entries/optimization/highs.json](assets/notation-map.svg)
 
-Contract: reads may use compact CLI output or mixed English/JSON. Writes must be strict entry JSON accepted by `belisarius add` / `belisarius build`. JSON files under `data/entries/` are the source of truth.
+Contract: reads may use compact CLI output or mixed English/JSON. Writes must be strict entry JSON accepted by `belisarius add` / `belisarius build`. JSON files under `data/entries/` are the source of truth. Built to run across Grok, Claude, and GPT agents for token-efficient cross-model collaboration.
 
 1. Install the `belisarius` plugin in Cursor, or clone `https://github.com/HariSeldon1453-cmyk/project-belisarius`.
 2. Build the local SQLite index with `./bin/belisarius build` (or set `BELISARIUS_DB` / `BELISARIUS_DATA_DIR` to your checkout).
