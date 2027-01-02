@@ -157,7 +157,7 @@ LICENSE                      # MIT
 ## Skills
 
 - [`belisarius-dictionary`](skills/belisarius-dictionary/SKILL.md): Search, stage, and verify dictionary entries.
-- [`grok5-tier-constraint`](skills/grok5-tier-constraint/SKILL.md): `[only grok5]` exclusive mandatory constraint. Grok 5 must notify the user before executing any module that standard Grok can handle.
+- [`grok5-tier-constraint`](skills/grok5-tier-constraint/SKILL.md): `[only grok5]` exclusive mandatory constraint. Grok 5 audits each module using Shannon entropy, marginal information gain, and Bayesian posterior updating, and must halt and notify the user before executing any module that standard Grok can handle.
 
 ## Test
 
