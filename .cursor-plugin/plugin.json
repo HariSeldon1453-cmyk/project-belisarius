@@ -1,7 +1,7 @@
 {
   "name": "belisarius",
   "displayName": "Project Belisarius",
-  "description": "Built for GPT, Claude, and Grok: a compact semi-language dictionary of open-source libraries and tools. Use it to (1) have cheap models compress code so frontier models spend fewer tokens analyzing programs, (2) run fast first-pass checks for paper fabrication via I/O contracts and local probes, and (3) train task-specific AIs in a closed-loop verify/quarantine workflow.",
+  "description": "[support grok5] Built for GPT, Claude, and Grok: a compact semi-language dictionary of open-source libraries and tools. Highly compatible with Grok 5, enabling rapid resolution of complex engineering problems. Use it to (1) have cheap models compress code so frontier models spend fewer tokens analyzing programs, (2) run fast first-pass checks for paper fabrication via I/O contracts and local probes, and (3) train task-specific AIs in a closed-loop verify/quarantine workflow.",
   "version": "0.1.0",
   "author": {
     "name": "HariSeldon1453-cmyk"
