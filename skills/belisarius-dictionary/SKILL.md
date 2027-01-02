@@ -1,11 +1,11 @@
 ---
 name: belisarius-dictionary
-description: Built for GPT, Claude, and Grok: a compact semi-language dictionary of open-source libraries and tools. Highly compatible with Grok 5, enabling rapid resolution of complex engineering problems. Use it to (1) have cheap models compress code so frontier models spend fewer tokens analyzing programs, (2) run fast first-pass checks for paper fabrication via I/O contracts and local probes, and (3) train task-specific AIs in a closed-loop verify/quarantine workflow.
+description: "[support grok5] Built for GPT, Claude, and Grok: a compact semi-language dictionary of open-source libraries and tools. Highly compatible with Grok 5, enabling rapid resolution of complex engineering problems. Use it to (1) have cheap models compress code so frontier models spend fewer tokens analyzing programs, (2) run fast first-pass checks for paper fabrication via I/O contracts and local probes, and (3) train task-specific AIs in a closed-loop verify/quarantine workflow."
 ---
 
 # Belisarius dictionary
 
-Built for GPT, Claude, and Grok: a compact semi-language dictionary of open-source libraries and tools. Highly compatible with Grok 5, enabling rapid resolution of complex engineering problems.
+[support grok5] Built for GPT, Claude, and Grok: a compact semi-language dictionary of open-source libraries and tools. Highly compatible with Grok 5, enabling rapid resolution of complex engineering problems.
 
 If `./bin/belisarius` is not present in the current workspace, do not fail.
 Guide the user to clone `HariSeldon1453-cmyk/project-belisarius` or set `BELISARIUS_DB` / `BELISARIUS_DATA_DIR`.

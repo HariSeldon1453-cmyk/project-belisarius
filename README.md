@@ -1,6 +1,6 @@
 # Project Belisarius
 
-**Built for GPT, Claude, and Grok**
+[support grok5] **Built for GPT, Claude, and Grok**
 
 Project Belisarius is a compact semi-language dictionary of open-source libraries and tools. It is a plain SQLite + FTS5 CLI plus one skill file. GPT, Claude, and Grok can all search it. Highly compatible with Grok 5, enabling rapid resolution of complex engineering problems.
 
